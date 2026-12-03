@@ -45,4 +45,306 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Manual Hero Header -->
+    <section class="terminal-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-emerald-500 text-slate-950">
+          PRACTICE SESSION
+        </span>
+        <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300">
+          LINUX CLI &bull; PYTHON 3 VENV &bull; VS CODE &bull; GIT
+        </span>
+      </div>
+      <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white mb-3">
+        Familiarization with Linux Terminal, Vim/VS Code, Git, and Python 3 Virtual Environments
+      </h1>
+      <p class="text-slate-300 text-sm leading-relaxed max-w-3xl">
+        Before writing automated EDA scripts and waveform parsers, engineers configure an isolated, reproducible Linux + Python workspace. This practice manual walks through setting up Ubuntu (native or Windows WSL2), essential shell commands, Python virtual environments (<code>venv</code>), scientific packages, and basic Git version control.
+      </p>
+    </section>
+
+    <!-- 1. Aim & Software Requirements -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-2 h-5 rounded-full bg-emerald-500"></span>
+          1. Aim &amp; Learning Objectives
+        </h2>
+        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li>Access a Linux Bash shell environment on laboratory workstations (Ubuntu LTS) or personal laptops (Windows WSL2 / macOS / Linux).</li>
+          <li>Create, navigate, inspect, and manage project directories and permissions using core Linux CLI commands.</li>
+          <li>Verify Python 3 installation and create an isolated virtual environment (<code>venv</code>) to install packages (<code>numpy</code>, <code>matplotlib</code>, <code>pandas</code>) without system conflicts.</li>
+          <li>Write, execute, and track a sample Python hardware-parameter script using VS Code / Vim and Git.</li>
+        </ul>
+      </div>
+
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 text-white shadow-md">
+        <h2 class="text-base font-bold text-emerald-300 mb-3 font-mono">
+          2. Environment Stack
+        </h2>
+        <ul class="space-y-2.5 text-xs text-slate-300">
+          <li class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">OS / Shell:</span>
+            <span class="font-mono font-semibold text-white">Ubuntu 24.04 / 26.04 LTS (Bash)</span>
+          </li>
+          <li class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Windows Option:</span>
+            <span class="font-mono font-semibold text-white">WSL2 (Ubuntu)</span>
+          </li>
+          <li class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Runtime:</span>
+            <span class="font-mono font-semibold text-white">Python 3.12 – 3.15</span>
+          </li>
+          <li class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Editors:</span>
+            <span class="font-mono font-semibold text-white">VS Code / Vim / Nano</span>
+          </li>
+          <li class="flex justify-between">
+            <span class="text-slate-400">Version Control:</span>
+            <span class="font-mono font-semibold text-white">Git CLI</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Step-by-Step Setup Procedure -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">3. Step-by-Step Setup Procedure</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Execute each stage sequentially in your terminal and verify the expected output.</p>
+      </div>
+
+      <!-- Part A: Linux Setup -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200">PART A</span>
+          <h3 class="text-base font-bold text-slate-900">Linux Terminal Access &amp; System Package Update</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          <strong>On KIIT Lab Linux Systems:</strong> Press <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">Alt</kbd> + <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">T</kbd> to open the Bash terminal.<br/>
+          <strong>On Personal Windows 10/11 Laptops:</strong> Open PowerShell as Administrator, run <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">wsl --install</code>, reboot, and launch the <strong>Ubuntu</strong> app from the Start menu.
+        </p>
+
+        <!-- Code Block 1 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — update package index &amp; install core tools</span>
+            <button onclick="copyCode('code-part-a', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-part-a" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y python3 python3-pip python3-venv git vim tree</pre>
+        </div>
+      </div>
+
+      <!-- Part B: Directory Navigation -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200">PART B</span>
+          <h3 class="text-base font-bold text-slate-900">Workspace Creation &amp; Essential Linux Navigation</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Create a dedicated course workspace inside your home directory (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">~</code>) and inspect the directory hierarchy.
+        </p>
+
+        <!-- Code Block 2 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — directory hierarchy &amp; file permissions</span>
+            <button onclick="copyCode('code-part-b', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-part-b" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">cd ~
+mkdir -p ev29006_lab/{practice0,expt01,expt02,reports}
+cd ev29006_lab/practice0
+pwd
+ls -la ..</pre>
+        </div>
+
+        <!-- Quick Reference Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-800 font-semibold border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-4 font-mono">Command</th>
+                <th class="py-2.5 px-4">Purpose</th>
+                <th class="py-2.5 px-4 font-mono">Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">pwd</td>
+                <td class="py-2 px-4">Print current working directory path</td>
+                <td class="py-2 px-4 font-mono text-xs">pwd</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">ls -lh</td>
+                <td class="py-2 px-4">List files with human-readable sizes &amp; permissions</td>
+                <td class="py-2 px-4 font-mono text-xs">ls -lh ~/ev29006_lab</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">mkdir -p</td>
+                <td class="py-2 px-4">Create nested directories in one command</td>
+                <td class="py-2 px-4 font-mono text-xs">mkdir -p rtl/sim/logs</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">chmod +x</td>
+                <td class="py-2 px-4">Grant execute permission to a script</td>
+                <td class="py-2 px-4 font-mono text-xs">chmod +x run_sim.sh</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">man &lt;cmd&gt;</td>
+                <td class="py-2 px-4">Open built-in manual page (press <code>q</code> to quit)</td>
+                <td class="py-2 px-4 font-mono text-xs">man grep</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Part C: Python Virtual Environment -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">PART C</span>
+          <h3 class="text-base font-bold text-slate-900">Python 3 Virtual Environment (<code>venv</code>) &amp; Scientific Packages</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Modern Ubuntu releases block global <code>pip install</code> commands (PEP 668) to protect system tools. Always create a virtual environment inside your lab folder before installing third-party libraries.
+        </p>
+
+        <!-- Code Block 3 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — create, activate, and populate Python venv</span>
+            <button onclick="copyCode('code-part-c', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-part-c" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">cd ~/ev29006_lab
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Notice (.venv) appears in your terminal prompt
+pip install --upgrade pip
+pip install numpy matplotlib pandas
+pip list</pre>
+        </div>
+      </div>
+
+      <!-- Part D: Editor & Verification Script -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-purple-100 text-purple-800 border border-purple-200">PART D</span>
+          <h3 class="text-base font-bold text-slate-900">Write &amp; Run a Verification Script (VS Code / Vim) + Git Init</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Launch VS Code from the terminal using <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">code .</code> (or create the file with <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">vim env_check.py</code>), save the following verification script inside <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">practice0/env_check.py</code>, and run it.
+        </p>
+
+        <!-- Code Block 4 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-amber-300">practice0/env_check.py</span>
+            <button onclick="copyCode('code-part-d', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-part-d" class="p-4 text-xs sm:text-sm text-slate-100 overflow-x-auto leading-relaxed">import sys
+import platform
+import numpy as np
+import matplotlib
+
+# Verify environment &amp; compute CMOS inverter switching threshold (ideal Vdd/2)
+vdd = 1.8  # Supply voltage in Volts (180nm CMOS node)
+vin = np.linspace(0, vdd, 5)
+
+print(f"OS Platform    : {platform.system()} {platform.release()}")
+print(f"Python Version : {sys.version.split()[0]}")
+print(f"NumPy Version  : {np.__version__}")
+print(f"Matplotlib     : {matplotlib.__version__}")
+print(f"Sweep Voltages : {vin} V")
+print("STATUS         : EV29006 Python Environment Ready!")</pre>
+        </div>
+
+        <!-- Run & Git Commands -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — execute script &amp; initialize Git tracking</span>
+            <button onclick="copyCode('code-part-d-run', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-part-d-run" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">cd ~/ev29006_lab/practice0
+python env_check.py
+
+# Initialize local Git repository
+cd ~/ev29006_lab
+echo ".venv/" &gt; .gitignore
+git init
+git add .
+git status</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Expected Terminal Output -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 text-white shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white">4. Expected Terminal Output</h2>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+          Verification Check
+        </span>
+      </div>
+      <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-200 overflow-x-auto leading-relaxed">(.venv) student@kiit-vlsi:~/ev29006_lab/practice0$ python env_check.py
+OS Platform    : Linux 6.8.0-generic
+Python Version : 3.12.3
+NumPy Version  : 2.1.3
+Matplotlib     : 3.9.2
+Sweep Voltages : [0.   0.45 0.9  1.35 1.8 ] V
+STATUS         : EV29006 Python Environment Ready!</pre>
+    </section>
+
+    <!-- 5. Lab Viva & Self-Check Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">5. Viva-Voce &amp; Self-Check Questions</h2>
+      <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
+        <li><strong>Why is a Python virtual environment (<code>python3 -m venv .venv</code>) preferred over installing packages globally?</strong><br/>
+        <span class="text-slate-500 text-xs">Hint: Explain dependency isolation across projects and PEP 668 OS package protection.</span></li>
+        <li><strong>What is the difference between <code>python3</code> and <code>python</code> inside an activated <code>.venv</code>?</strong><br/>
+        <span class="text-slate-500 text-xs">Hint: Compare system <code>/usr/bin/python3</code> with <code>.venv/bin/python</code> in <code>$PATH</code>.</span></li>
+        <li><strong>Why do we add <code>.venv/</code> to <code>.gitignore</code> before running <code>git add .</code>?</strong><br/>
+        <span class="text-slate-500 text-xs">Hint: Consider repository size, OS-specific binaries, and recreating environments via <code>requirements.txt</code>.</span></li>
+        <li><strong>How do you exit Vim after editing a script and saving your changes?</strong><br/>
+        <span class="text-slate-500 text-xs">Hint: Switch to Normal mode (<kbd class="px-1 py-0.5 bg-slate-100 border rounded text-[11px]">Esc</kbd>) and type <code>:wq</code>.</span></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>EV29006 — Scripting Language &amp; Python Laboratory &bull; School of Electronics Engineering, KIIT Deemed to be University</p>
+  </footer>
+
+  <!-- Copy-to-Clipboard Script -->
+  <script>
+    function copyCode(elementId, btn) {
+      const codeText = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'Copied!';
+        btn.classList.add('bg-emerald-600', 'text-white');
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('bg-emerald-600', 'text-white');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
