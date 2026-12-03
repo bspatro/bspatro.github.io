@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expt-01: Linux Pipes, Redirection &amp; Text Processing | EV29006 Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .terminal-grid {
+      background-color: #09111e;
+      background-image: 
+        radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>Course Index</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          EV29006 — Scripting Language &amp; Python Lab
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="practice0.html" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg font-semibold border border-slate-700 transition">
+          &larr; Practice
+        </a>
+        <a href="expt2.html" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg font-semibold transition">
+          Next: Expt-02 &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Experiment Hero Header -->
+    <section class="terminal-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-sky-500 text-slate-950">
+          EXPERIMENT 01
+        </span>
+        <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300">
+          BASH SHELL &bull; PIPES &bull; GREP &bull; SED &bull; AWK
+        </span>
+      </div>
+      <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white mb-3">
+        Linux File Management, Pipes, Redirection, and Text Processing using <code>grep</code>, <code>sed</code>, and <code>awk</code>
+      </h1>
+      <p class="text-slate-300 text-sm leading-relaxed max-w-3xl">
+        EDA synthesis and simulation tools generate massive plain-text logs, netlists, and timing reports. In this experiment, you will combine standard I/O redirection, command pipelines (<code>|</code>), and the three foundational Unix text utilities—<code>grep</code>, <code>sed</code>, and <code>awk</code>—to filter errors, transform netlist parameters, and compute timing/power metrics directly from the Linux command line.
+      </p>
+    </section>
+
+    <!-- 1. Aim & Core Utilities Reference -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-2 h-5 rounded-full bg-sky-500"></span>
+          1. Aim &amp; Learning Objectives
+        </h2>
+        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li>Control standard input (<code>stdin</code>), standard output (<code>stdout</code>), and standard error (<code>stderr</code>) using redirection operators (<code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>, <code>&amp;&gt;</code>) and pipes (<code>|</code>).</li>
+          <li>Search and filter simulation logs for errors, warnings, and specific module instances using <code>grep</code> with regular expressions.</li>
+          <li>Perform non-interactive stream editing, pattern substitution, and comment removal on SPICE/Verilog files using <code>sed</code>.</li>
+          <li>Extract structured columns, filter numeric thresholds (e.g., negative setup slack), and compute averages/totals from timing reports using <code>awk</code>.</li>
+        </ul>
+      </div>
+
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 text-white shadow-md">
+        <h2 class="text-base font-bold text-sky-300 mb-3 font-mono">
+          2. Core Text Triad
+        </h2>
+        <ul class="space-y-3 text-xs text-slate-300">
+          <li class="border-b border-slate-800 pb-2">
+            <span class="font-mono font-bold text-emerald-300 block">grep (Search &amp; Filter)</span>
+            <span>Prints lines matching a regex pattern across single or recursive directories.</span>
+          </li>
+          <li class="border-b border-slate-800 pb-2">
+            <span class="font-mono font-bold text-amber-300 block">sed (Stream Editor)</span>
+            <span>Substitutes text (<code>s/old/new/g</code>), deletes lines (<code>/pat/d</code>), and edits files in-place (<code>-i</code>).</span>
+          </li>
+          <li>
+            <span class="font-mono font-bold text-sky-300 block">awk (Column &amp; Math Engine)</span>
+            <span>Splits each line into fields (<code>$1, $2, ... $NF</code>), evaluates conditions, and aggregates numbers.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Step-by-Step Laboratory Procedure -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">3. Laboratory Procedure &amp; Command Exercises</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Create the sample EDA dataset files first, then run each processing pipeline.</p>
+      </div>
+
+      <!-- Part A: Create Sample Dataset -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200">PART A</span>
+          <h3 class="text-base font-bold text-slate-900">Generate Sample EDA Simulation Log &amp; Timing Report Files</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Navigate to your <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">~/ev29006_lab/expt01</code> directory and use <strong>Here-Document redirection (<code>cat &lt;&lt; 'EOF' &gt; file</code>)</strong> to generate two realistic EDA output files: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">sim_run.log</code> and <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">timing_report.txt</code>.
+        </p>
+
+        <!-- Code Block 1 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — create workspace &amp; sample EDA dataset files</span>
+            <button onclick="copyCode('code-expt1-a', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-expt1-a" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">mkdir -p ~/ev29006_lab/expt01 &amp;&amp; cd ~/ev29006_lab/expt01
+
+cat &lt;&lt; 'EOF' &gt; sim_run.log
+[INFO]  0ns   : Initializing Cadence Xcelium simulation for ALU_4bit
+[INFO]  10ns  : Reset de-asserted; clock period = 2.0ns
+[WARN]  24ns  : Signal 'carry_out' uninitialized at cycle 2
+[INFO]  40ns  : Test vector #12 PASSED (SUM=1011, COUT=0)
+[ERROR] 56ns  : Setup timing violation on reg_out[3] (slack = -0.14ns)
+[WARN]  72ns  : Floating net 'debug_bus[1]' detected in module alu_core
+[INFO]  90ns  : Test vector #28 PASSED (SUM=1111, COUT=1)
+[ERROR] 115ns : Bus contention on data_io[0] at t=115ns
+[INFO]  150ns : Simulation finished with 2 errors, 2 warnings
+EOF
+
+cat &lt;&lt; 'EOF' &gt; timing_report.txt
+# Path_ID   Startpoint        Endpoint          Delay_ns   Slack_ns   Power_uW
+PATH_01     clk_gen/Q         alu_reg[0]/D      1.42       0.58       12.4
+PATH_02     alu_reg[0]/Q      alu_reg[3]/D      2.14      -0.14       18.9
+PATH_03     in_buf[2]/Y       mux_out/A         0.85       1.15        6.2
+PATH_04     alu_reg[1]/Q      shifter_reg[2]/D  2.05      -0.05       15.7
+PATH_05     ctrl_fsm/state    out_latch/D       1.10       0.90        9.8
+EOF</pre>
+        </div>
+      </div>
+
+      <!-- Part B: I/O Redirection & Pipes -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200">PART B</span>
+          <h3 class="text-base font-bold text-slate-900">Standard I/O Redirection &amp; Pipeline Chaining</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Test output overwrite (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">&gt;</code>), append (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">&gt;&gt;</code>), error stream capture (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">2&gt;</code>), and multi-stage command pipes (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">|</code>).
+        </p>
+
+        <!-- Code Block 2 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — redirection &amp; pipeline filtering</span>
+            <button onclick="copyCode('code-expt1-b', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-expt1-b" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"># 1. Redirect stdout and stderr separately when listing valid &amp; non-existent files
+ls sim_run.log missing_file.v &gt; valid_files.txt 2&gt; error_messages.txt
+cat error_messages.txt
+
+# 2. Count total lines, words, and error occurrences using pipes
+wc -l sim_run.log
+grep -E "ERROR|WARN" sim_run.log | tee critical_events.log | wc -l</pre>
+        </div>
+      </div>
+
+      <!-- Part C: Pattern Searching with grep -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">PART C</span>
+          <h3 class="text-base font-bold text-slate-900">Log Diagnostics using <code>grep</code></h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Use <code>grep</code> flags (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">-n</code> line numbers, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">-i</code> case-insensitive, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">-v</code> invert match, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">-E</code> extended regex) to isolate simulation issues.
+        </p>
+
+        <!-- Code Block 3 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — grep commands on simulation logs</span>
+            <button onclick="copyCode('code-expt1-c', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-expt1-c" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"># Show line numbers for all ERROR entries
+grep -n "\[ERROR\]" sim_run.log
+
+# Print all lines EXCEPT routine [INFO] messages
+grep -v "\[INFO\]" sim_run.log
+
+# Match any negative slack value using regex
+grep -E "slack = -[0-9]+\.[0-9]+" sim_run.log</pre>
+        </div>
+      </div>
+
+      <!-- Part D: Stream Editing with sed -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-amber-100 text-amber-800 border border-amber-200">PART D</span>
+          <h3 class="text-base font-bold text-slate-900">Automated Netlist &amp; Report Cleanup using <code>sed</code></h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Use <code>sed</code> to strip comment lines starting with <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">#</code>, rename signal hierarchies, and save a clean CSV-ready file without modifying the original report.
+        </p>
+
+        <!-- Code Block 4 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — stream editing &amp; substitution with sed</span>
+            <button onclick="copyCode('code-expt1-d', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-expt1-d" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"># 1. Delete comment lines starting with '#' and rename 'alu_reg' to 'alu_ff'
+sed -e '/^#/d' -e 's/alu_reg/alu_ff/g' timing_report.txt
+
+# 2. Convert multiple whitespace columns into comma-separated values (CSV)
+sed -e '/^#/d' -e 's/[[:space:]]\+/,/g' timing_report.txt &gt; timing_clean.csv
+cat timing_clean.csv</pre>
+        </div>
+      </div>
+
+      <!-- Part E: Numeric & Column Processing with awk -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-purple-100 text-purple-800 border border-purple-200">PART E</span>
+          <h3 class="text-base font-bold text-slate-900">Timing Violation Analysis &amp; Power Aggregation using <code>awk</code></h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Use <code>awk</code> to inspect specific columns (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">$1</code> = Path_ID, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">$4</code> = Delay_ns, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">$5</code> = Slack_ns, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">$6</code> = Power_uW), flag failing paths where <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">Slack_ns &lt; 0</code>, and compute total and average dynamic power across all paths.
+        </p>
+
+        <!-- Code Block 5 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — column filtering &amp; statistical aggregation with awk</span>
+            <button onclick="copyCode('code-expt1-e', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
+              Copy
+            </button>
+          </div>
+          <pre id="code-expt1-e" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"># 1. Print only paths with negative setup slack (Slack_ns &lt; 0), skipping comments
+awk '!/^#/ &amp;&amp; $5 &lt; 0 { printf "VIOLATION: %-8s | Endpoint: %-16s | Slack: %6.2f ns\n", $1, $3, $5 }' timing_report.txt
+
+# 2. Compute Total Power, Average Path Delay, and Worst Negative Slack (WNS)
+awk '!/^#/ {
+    total_pwr += $6;
+    total_dly += $4;
+    count++;
+    if (NR == 2 || $5 &lt; wns) wns = $5;
+}
+END {
+    printf "Paths Analyzed : %d\n", count;
+    printf "Total Power    : %.2f uW\n", total_pwr;
+    printf "Average Delay  : %.3f ns\n", total_dly / count;
+    printf "Worst Slack    : %.2f ns\n", wns;
+}' timing_report.txt</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Expected Terminal Output -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 text-white shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white">4. Expected Terminal Output (Part E Verification)</h2>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+          Sample Output
+        </span>
+      </div>
+      <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-200 overflow-x-auto leading-relaxed">student@kiit-vlsi:~/ev29006_lab/expt01$ awk '!/^#/ &amp;&amp; $5 &lt; 0 { printf "VIOLATION: %-8s | Endpoint: %-16s | Slack: %6.2f ns\n", $1, $3, $5 }' timing_report.txt
+VIOLATION: PATH_02  | Endpoint: alu_reg[3]/D     | Slack:  -0.14 ns
+VIOLATION: PATH_04  | Endpoint: shifter_reg[2]/D | Slack:  -0.05 ns
+
+student@kiit-vlsi:~/ev29006_lab/expt01$ # Aggregation summary output:
+Paths Analyzed : 5
+Total Power    : 63.00 uW
+Average Delay  : 1.512 ns
+Worst Slack    : -0.14 ns</pre>
+    </section>
+
+    <!-- 5. Lab Assignment & Viva Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 mb-2">5. Lab Exercise &amp; Viva-Voce Questions</h2>
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950">
+          <strong>Lab Assignment Task:</strong> Write a single one-line Bash pipeline combining <code>grep</code>, <code>sed</code>, and <code>awk</code> that extracts all <code>[ERROR]</code> lines from <code>sim_run.log</code>, strips the square brackets around <code>[ERROR]</code>, and prints only the timestamp (e.g., <code>56ns</code>) and error description separated by <code>-&gt;</code>.
+        </div>
+      </div>
+
+      <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
+        <li><strong>What is the difference between <code>command &gt; file.txt</code> and <code>command &gt;&gt; file.txt</code>?</strong><br/>
+        <span class="text-slate-500 text-xs">Hint: Compare truncating/overwriting an existing file versus appending new lines to the end.</span></li>
+        <li><strong>How do you redirect both <code>stdout</code> (file descriptor 1) and <code>stderr</code> (file descriptor 2) into the same log file in Bash?</strong><br/>
+        <span class="text-slate-500 text-xs">Hint: Explain <code>command &gt; run.log 2&gt;&amp;1</code> or the Bash shorthand <code>command &amp;&gt; run.log</code>.</span></li>
+        <li><strong>In <code>awk</code>, what do the built-in variables <code>NR</code>, <code>NF</code>, <code>$0</code>, and <code>$NF</code> represent?</strong><br/>
+        <span class="text-slate-500 text-xs">Hint: Current record (line) number, number of fields on the current line, entire line, and the last column.</span></li>
+        <li><strong>Why do we use single quotes (<code>'...'</code>) around <code>awk</code> and <code>sed</code> expressions instead of double quotes (<code>"..."</code>)?</strong><br/>
+        <span class="text-slate-500 text-xs">Hint: Prevent Bash from expanding <code>$1</code>, <code>$5</code>, or regex backslashes before <code>awk</code>/<code>sed</code> receives them.</span></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>EV29006 — Scripting Language &amp; Python Laboratory &bull; School of Electronics Engineering, KIIT Deemed to be University</p>
+  </footer>
+
+  <!-- Copy-to-Clipboard Script -->
+  <script>
+    function copyCode(elementId, btn) {
+      const codeText = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'Copied!';
+        btn.classList.add('bg-emerald-600', 'text-white');
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('bg-emerald-600', 'text-white');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
