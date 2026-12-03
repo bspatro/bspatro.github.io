@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course Index | EV29006 Scripting Language &amp; Python Lab</title>
+  <title>EV29006 — Scripting Language &amp; Python Lab | Dr. B. Shivalal Patro</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -19,177 +19,166 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
 
   <!-- Top Navigation Bar -->
   <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
-    <div class="max-w-5xl mx-auto flex items-center justify-between">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <span class="px-2 py-1 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold">
-          &gt;_ py
-        </span>
-        <a href="index.html" class="font-bold text-base sm:text-lg tracking-tight hover:text-emerald-300 transition">
+        <a href="../../index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>Faculty Home</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
           EV29006 — Scripting Language &amp; Python Lab
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#outcomes" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg font-semibold border border-slate-700 transition">
+          Outcomes
+        </a>
+        <a href="#experiments" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg font-semibold transition">
+          Lab Manuals
         </a>
       </div>
-      <p class="text-[11px] text-slate-400 hidden md:block">
-        School of Electronics Engineering, KIIT Deemed to be University
-      </p>
-      <a href="index.html" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-lg font-semibold transition shadow-sm">
-        Course Index
-      </a>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
 
-    <!-- Hero Header Card -->
-    <section class="terminal-grid rounded-2xl p-6 sm:p-10 text-white shadow-xl border border-slate-800 relative overflow-hidden">
-      <!-- Subtle Decorative Code Window Dots -->
-      <div class="flex items-center gap-1.5 mb-5 opacity-75">
-        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-        <span class="ml-2 font-mono text-[11px] text-slate-400">~/kiit/soee/ev29006_scripting_lab</span>
+    <!-- Hero Banner -->
+    <section class="terminal-grid rounded-2xl p-6 sm:p-10 text-white shadow-xl border border-slate-800">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-emerald-500 text-slate-950">
+          COURSE CODE: EV29006
+        </span>
+        <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300">
+          LINUX CLI &bull; TCL SCRIPTING &bull; PYTHON &amp; OOP
+        </span>
       </div>
-
-      <div class="relative z-10 max-w-3xl">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-semibold mb-4">
-          <span>COURSE CODE: EV29006</span>
-          <span>&bull;</span>
-          <span>B.TECH ELECTRONICS (VLSI DESIGN &amp; TECH)</span>
-        </div>
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
-          Scripting Language &amp; Python Laboratory
-        </h1>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-          Hands-on laboratory portal covering <strong>Linux Command-Line &amp; Bash Shell Scripting</strong>, modular <strong>Python 3 Programming</strong>, automated <strong>EDA Log &amp; Netlist Parsing (Regex)</strong>, and scientific data visualization using <strong>NumPy &amp; Matplotlib</strong> for VLSI workflows.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="practice0.html" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center gap-2">
-            <span>Start Practice Session</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-            </svg>
-          </a>
-          <a href="#experiments-directory" onclick="document.getElementById('experiments-directory').scrollIntoView({behavior:'smooth'}); return false;" class="px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
-            Browse All Experiments
-          </a>
-        </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+        Scripting Language &amp; Python Laboratory
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
+        School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar. Hands-on laboratory manual portal covering Linux shell basics, Tool Command Language (TCL) automation for VLSI/EDA workflows, and Python programming with Object-Oriented design and scientific data visualization.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="practice0.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-md">
+          <span>Start Practice Session</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <a href="expt1.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700 transition">
+          <span>Open Expt-01 (TCL)</span>
+        </a>
       </div>
     </section>
 
-    <!-- 6 Course Outcomes (CO1 - CO6) -->
-    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-800">
+    <!-- Course Outcomes (COs) -->
+    <section id="outcomes" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
         <div>
-          <h2 class="text-xl font-bold text-white">Course Outcomes (COs)</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Upon successful completion of EV29006 Scripting Language &amp; Python Lab, students will be able to:</p>
+          <h2 class="text-xl font-bold text-slate-900">Course Outcomes (COs)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Upon successful completion of EV29006, students will be able to:</p>
         </div>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 self-start sm:self-auto">
-          6 Outcomes Defined
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200 self-start sm:self-auto">
+          CO1 – CO6
         </span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="rounded-xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/60 transition p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CO1</span>
-            <span class="text-xs font-semibold text-slate-400">Linux &amp; Shell Scripting</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">Navigate Linux file systems, manage permissions, and write Bash shell scripts using pipes, filters (<code>grep</code>, <code>awk</code>, <code>sed</code>), and batch execution for EDA environments.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <!-- CO1 -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+          <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-600 text-white">CO1</span>
+          <h3 class="font-bold text-slate-900 mt-2 mb-1">Linux &amp; Shell Scripting</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Navigate the Linux CLI, manage files/directories, create basic shell scripts, and configure Python virtual environments.
+          </p>
         </div>
 
-        <div class="rounded-xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/60 transition p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CO2</span>
-            <span class="text-xs font-semibold text-slate-400">Python Core &amp; Data Structures</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">Develop structured Python programs utilizing lists, tuples, dictionaries, sets, comprehensions, and modular functions to solve engineering problems.</p>
+        <!-- CO2 -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+          <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-sky-600 text-white">CO2</span>
+          <h3 class="font-bold text-slate-900 mt-2 mb-1">TCL Fundamentals &amp; Control Flows</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Develop TCL scripts using scalar variables, <code>expr</code> arithmetic, lists, associative arrays, and decision/loop constructs.
+          </p>
         </div>
 
-        <div class="rounded-xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/60 transition p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CO3</span>
-            <span class="text-xs font-semibold text-slate-400">File I/O &amp; Log Parsing</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">Automate extraction of timing, area, and power metrics from synthesis reports and SPICE netlists using file handling and Regular Expressions (<code>re</code>).</p>
+        <!-- CO3 -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+          <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-sky-600 text-white">CO3</span>
+          <h3 class="font-bold text-slate-900 mt-2 mb-1">Modular TCL Procedures &amp; EDA Automation</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Build reusable TCL procedures (<code>proc</code>), string/regex parsers, and file I/O routines to automate synthesis &amp; STA log analysis.
+          </p>
         </div>
 
-        <div class="rounded-xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/60 transition p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CO4</span>
-            <span class="text-xs font-semibold text-slate-400">OOP &amp; Hardware Modeling</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">Apply Object-Oriented Programming (classes, inheritance, exception handling) to model digital logic gates, testbench stimulus generators, and register maps.</p>
+        <!-- CO4 -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+          <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-amber-600 text-white">CO4</span>
+          <h3 class="font-bold text-slate-900 mt-2 mb-1">Python Data Structures &amp; File Handling</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Implement modular Python programs using lists, tuples, dictionaries, functions, exception handling, and file I/O.
+          </p>
         </div>
 
-        <div class="rounded-xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/60 transition p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CO5</span>
-            <span class="text-xs font-semibold text-slate-400">Scientific Computing &amp; Plots</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">Analyze simulation waveforms and semiconductor device datasets using <strong>NumPy</strong>, <strong>Pandas</strong>, and <strong>Matplotlib</strong> to generate publication-grade VTC and transient plots.</p>
+        <!-- CO5 -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+          <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-purple-600 text-white">CO5</span>
+          <h3 class="font-bold text-slate-900 mt-2 mb-1">Object-Oriented Programming (OOP) in Python</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Design scalable Python programs using classes, objects, encapsulation, inheritance, polymorphism, and operator overloading.
+          </p>
         </div>
 
-        <div class="rounded-xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/60 transition p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CO6</span>
-            <span class="text-xs font-semibold text-slate-400">EDA Flow Automation</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">Design and implement end-to-end automation scripts integrating shell commands, parameter sweeps, and automated report generation for VLSI design flows.</p>
+        <!-- CO6 -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+          <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-rose-600 text-white">CO6</span>
+          <h3 class="font-bold text-slate-900 mt-2 mb-1">Scientific Computing &amp; EDA Log Visualization</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Apply NumPy, Pandas, and Matplotlib to process simulation data, parse EDA logs, and plot circuit waveforms.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Complete List of Experiments with Interactive Filter -->
-    <section id="experiments-directory" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+    <!-- Released Lab Manuals -->
+    <section id="experiments" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">List of Laboratory Experiments (Expt-01 to Expt-10)</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Click any experiment card to open its manual with sample scripts, inputs, and viva questions.</p>
+          <h2 class="text-xl font-bold text-slate-900">Laboratory Manuals</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Lab sheets are released progressively prior to each scheduled laboratory session.</p>
         </div>
-
-        <!-- Interactive Category Filter Pills -->
-        <div class="flex flex-wrap gap-1.5 text-xs font-semibold" id="filter-buttons">
-          <button onclick="filterExpts('all', this)" class="filter-btn active px-3 py-1.5 rounded-full bg-slate-900 text-white transition">
-            All (11)
-          </button>
-          <button onclick="filterExpts('bash', this)" class="filter-btn px-3 py-1.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition">
-            Bash &amp; Linux (1–2)
-          </button>
-          <button onclick="filterExpts('python', this)" class="filter-btn px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
-            Python Core (3–5)
-          </button>
-          <button onclick="filterExpts('eda', this)" class="filter-btn px-3 py-1.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition">
-            EDA &amp; Plotting (6–8)
-          </button>
-          <button onclick="filterExpts('open', this)" class="filter-btn px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">
-            Open-Ended (9–10)
-          </button>
-        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+          Progressive Release Active
+        </span>
       </div>
 
-      <div class="space-y-3" id="experiments-list">
+      <div class="space-y-3.5">
 
-        <!-- Practice 0 -->
-        <a href="practice0.html" data-category="bash" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
+        <!-- Practice Session -->
+        <a href="practice0.html" data-category="linux" class="expt-card group block rounded-xl border border-emerald-200 bg-emerald-50/20 hover:bg-emerald-50/60 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
+              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-emerald-600 text-white">
                 Practice
               </span>
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-sky-50 text-sky-700 border-sky-200">Linux &amp; Python Setup</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-100 text-emerald-800 border-emerald-200">Linux CLI &amp; Python 3 Setup</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Available Now</span>
                 </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Familiarization with Linux Terminal, Vim/VS Code, Git, and Python 3 Virtual Environments
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                  Linux Command Line Basics, File &amp; Directory Handling, and Python 3 Fundamentals
                 </h3>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Terminal navigation, directory creation, file operations, permissions (<code>chmod</code>), Python <code>venv</code>, syntax, data structures, and file I/O.
+                </p>
               </div>
             </div>
             <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 group-hover:translate-x-1 transition-transform">
                 <span>Open Manual</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </span>
@@ -198,23 +187,27 @@
         </a>
 
         <!-- Expt-01 -->
-        <a href="expt1.html" data-category="bash" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
+        <a href="expt1.html" data-category="tcl" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-sky-400 hover:shadow-md transition p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
+              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-sky-600 transition">
                 Expt-01
               </span>
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-sky-50 text-sky-700 border-sky-200">Bash Shell Scripting</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-sky-50 text-sky-700 border-sky-200">TCL Scripting</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Available Now</span>
                 </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Linux File Management, Pipes, Redirection, and Text Processing using <code>grep</code>, <code>sed</code>, and <code>awk</code>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-sky-700 transition">
+                  Variables, Lists, Arrays, and Control Flows in TCL
                 </h3>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Scalar variables, <code>expr</code> arithmetic, list operations, associative arrays, conditionals (<code>if/elseif/else</code>), loops, and worked VLSI examples (Ex 1.1–1.7).
+                </p>
               </div>
             </div>
             <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 group-hover:translate-x-1 transition-transform">
                 <span>Open Manual</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </span>
@@ -222,235 +215,11 @@
           </div>
         </a>
 
-        <!-- Expt-02 -->
-        <a href="expt2.html" data-category="bash" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
-                Expt-02
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-sky-50 text-sky-700 border-sky-200">Bash Shell Scripting</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Automating EDA Directory Structures, Batch Compilation, and Regression Runs using Bash Scripts
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Expt-03 -->
-        <a href="expt3.html" data-category="python" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
-                Expt-03
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200">Python Core</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Python Data Types, Bitwise Operations, and Number System Converters (Binary, Hex, Two's Complement)
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Expt-04 -->
-        <a href="expt4.html" data-category="python" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
-                Expt-04
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200">Python Data Structures</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Lists, Dictionaries, Sets, and Comprehensions for Pin-Mapping Tables &amp; Truth-Table Generation
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Expt-05 -->
-        <a href="expt5.html" data-category="python" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
-                Expt-05
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200">Python OOP &amp; Modules</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Object-Oriented Programming in Python: Modeling Digital Logic Gates &amp; Combinational Circuits
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Expt-06 -->
-        <a href="expt6.html" data-category="eda" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
-                Expt-06
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-purple-50 text-purple-700 border-purple-200">Regex &amp; File Parsing</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Parsing Verilog Netlists and Synthesis Timing/Area Reports using Regular Expressions (<code>re</code>)
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Expt-07 -->
-        <a href="expt7.html" data-category="eda" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
-                Expt-07
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-purple-50 text-purple-700 border-purple-200">NumPy &amp; Matplotlib</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Scientific Computing &amp; Waveform Visualization: Plotting MOSFET I-V &amp; CMOS VTC Curves
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Expt-08 -->
-        <a href="expt8.html" data-category="eda" class="expt-card group block rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-emerald-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
-                Expt-08
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-purple-50 text-purple-700 border-purple-200">Pandas &amp; Subprocess</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  Automated SPICE Parameter Sweep &amp; PPA (Power-Performance-Area) Analysis using Pandas &amp; <code>subprocess</code>
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Expt-09 -->
-        <a href="expt9.html" data-category="open" class="expt-card group block rounded-xl border border-amber-200 bg-amber-50/30 hover:bg-amber-50/70 hover:border-amber-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-amber-600 text-white group-hover:bg-amber-700 transition">
-                Expt-09
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-amber-50 text-amber-700 border-amber-200">Open-Ended (RTL Automation)</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">Open-Ended Experiment</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-amber-800 transition">
-                  Open-Ended Experiment I: Automated Verilog Testbench &amp; Random Stimulus Vector Generator in Python
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Expt-10 -->
-        <a href="expt10.html" data-category="open" class="expt-card group block rounded-xl border border-amber-200 bg-amber-50/30 hover:bg-amber-50/70 hover:border-amber-400 hover:shadow-md transition p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <span class="shrink-0 font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-amber-600 text-white group-hover:bg-amber-700 transition">
-                Expt-10
-              </span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-amber-50 text-amber-700 border-amber-200">Open-Ended (EDA Workflow)</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">Open-Ended Experiment</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-amber-800 transition">
-                  Open-Ended Experiment II: End-to-End Chip Design Metric Extractor &amp; Automated HTML/PDF Report Builder
-                </h3>
-              </div>
-            </div>
-            <div class="shrink-0 self-end sm:self-center">
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 group-hover:translate-x-1 transition-transform">
-                <span>Open Manual</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
+        <!-- UPCOMING LAB MANUALS: Paste Expt-02, Expt-03, ... cards below before each lab session -->
 
       </div>
     </section>
+
   </main>
 
   <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
@@ -458,24 +227,6 @@
     <p>EV29006 — Scripting Language &amp; Python Laboratory &bull; School of Electronics Engineering, KIIT Deemed to be University</p>
     <p class="text-slate-500 font-medium">Lab Manual &amp; Course Content Credits: Dr. Arighna Deb</p>
   </footer>
-  <!-- Filter Script -->
-  <script>
-    function filterExpts(category, btn) {
-      // Update active button styling
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('bg-slate-900', 'text-white');
-      });
-      btn.classList.add('bg-slate-900', 'text-white');
 
-      // Show/Hide experiment cards
-      document.querySelectorAll('.expt-card').forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
 </body>
 </html>
