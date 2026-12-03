@@ -72,4 +72,391 @@
           <span class="w-2 h-5 rounded-full bg-sky-500"></span>
           1. Lab Objectives
         </h2>
-        <ul class="space-y-2 text-sm text-slate-700 list
+        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li>Declare and use scalar variables in TCL and perform arithmetic using <code>expr</code>.</li>
+          <li>Create and manipulate ordered lists (add, access, and modify elements using <code>llength</code>, <code>lindex</code>, <code>lappend</code>, and <code>lset</code>).</li>
+          <li>Create and query associative arrays (key–value pairs) for VLSI clock periods, cell power, and module areas.</li>
+          <li>Implement decision-making using <code>if</code>, <code>elseif</code>, and <code>else</code> statements.</li>
+          <li>Automate iterative checks using <code>for</code>, <code>foreach</code>, and <code>while</code> loops on VLSI-style datasets (frequency classification, area analysis, and timing slack).</li>
+        </ul>
+      </div>
+
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 text-white shadow-md space-y-3">
+        <h2 class="text-base font-bold text-emerald-300 font-mono">
+          2. Workspace Setup
+        </h2>
+        <ol class="space-y-2 text-xs text-slate-300 list-decimal pl-4">
+          <li>Create a working folder on the Desktop named <code class="text-amber-300">&lt;your-roll-number&gt;</code>.</li>
+          <li>Inside <code class="text-amber-300">&lt;your-roll-number&gt;</code>, create a subfolder <code class="text-amber-300">lab_1</code>.</li>
+          <li>Write scripts in VS Code / Notepad / Vim and save all files with the <code class="text-emerald-300">.tcl</code> extension inside <code class="text-amber-300">lab_1</code>.</li>
+        </ol>
+        <div class="pt-2 border-t border-slate-800">
+          <p class="text-[11px] text-slate-400 mb-1">Run from terminal:</p>
+          <code class="block bg-slate-950 px-3 py-1.5 rounded text-xs text-emerald-300 border border-slate-800">tclsh filename.tcl</code>
+          <p class="text-[11px] text-slate-400 mt-2 mb-1">Or inside interactive <code>tclsh</code>:</p>
+          <code class="block bg-slate-950 px-3 py-1.5 rounded text-xs text-sky-300 border border-slate-800">source filename.tcl</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Theory Overview -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">3. Theory Overview &amp; Syntax Quick Reference</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Core TCL data structures and control-flow constructs used in EDA automation.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Scalar Variables -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 space-y-2">
+          <h3 class="text-sm font-bold text-slate-900">Scalar Variables &amp; <code>expr</code></h3>
+          <p class="text-xs text-slate-600">TCL is dynamically typed. Everything is stored as a string; arithmetic must be evaluated via <code>expr</code>.</p>
+          <pre class="p-3 rounded-lg bg-slate-950 text-xs text-emerald-300 overflow-x-auto">set a 10
+set b 20
+set sum [expr {$a + $b}]
+puts "Sum = $sum"</pre>
+        </div>
+
+        <!-- Lists -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 space-y-2">
+          <h3 class="text-sm font-bold text-slate-900">Lists (<code>llength</code>, <code>lindex</code>, <code>lappend</code>, <code>lset</code>)</h3>
+          <p class="text-xs text-slate-600">Ordered collections indexed starting at <code>0</code>.</p>
+          <pre class="p-3 rounded-lg bg-slate-950 text-xs text-emerald-300 overflow-x-auto">set modules {alu regfile controller}
+puts "Count: [llength $modules]"
+puts "First: [lindex $modules 0]"
+lappend modules "fifo"
+lset modules 1 "register_file"</pre>
+        </div>
+
+        <!-- Arrays -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 space-y-2">
+          <h3 class="text-sm font-bold text-slate-900">Associative Arrays (Key–Value Maps)</h3>
+          <p class="text-xs text-slate-600">Arrays in TCL behave like hash maps / dictionaries indexed by string keys.</p>
+          <pre class="p-3 rounded-lg bg-slate-950 text-xs text-emerald-300 overflow-x-auto">set clk_period(CLK1) 5.0
+set clk_period(CLK2) 10.0
+puts "Core clock = $clk_period(CLK1) ns"
+puts "All clocks: [array names clk_period]"</pre>
+        </div>
+
+        <!-- Conditionals & Loops -->
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 space-y-2">
+          <h3 class="text-sm font-bold text-slate-900">Conditionals &amp; Loops (<code>if</code>, <code>for</code>, <code>foreach</code>, <code>while</code>)</h3>
+          <p class="text-xs text-slate-600">Opening braces <code>{</code> must appear on the same line as the control keyword.</p>
+          <pre class="p-3 rounded-lg bg-slate-950 text-xs text-emerald-300 overflow-x-auto">foreach m {alu regfile controller fifo} {
+    puts "Synthesizing module: $m"
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Worked Examples (1.1 to 1.7) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">4. Worked Examples (Example 1.1 – Example 1.7)</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Save and run each example script in your <code>lab_1</code> folder to observe TCL execution behavior.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Example 1.1 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs font-semibold text-amber-300">Example 1.1 — ex1_1.tcl (Design Info)</span>
+            <button onclick="copyCode('ex1-1', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+          </div>
+          <pre id="ex1-1" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># ex1_1.tcl - Simple design information using variables
+set design_name "aes_core"
+set tech_node "28nm"
+set target_freq_mhz 500
+
+puts "Design Name     : $design_name"
+puts "Technology Node : $tech_node"
+puts "Target Frequency: $target_freq_mhz MHz"
+
+# Convert frequency to period in ns: period = 1000 / freq(MHz)
+set period_ns [expr {1000.0 / $target_freq_mhz}]
+puts "Target Clock Period: $period_ns ns"</pre>
+        </div>
+
+        <!-- Example 1.2 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs font-semibold text-amber-300">Example 1.2 — ex1_2.tcl (List Operations)</span>
+            <button onclick="copyCode('ex1-2', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+          </div>
+          <pre id="ex1-2" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># ex1_2.tcl - Basic list operations
+set modules {alu regfile controller uart}
+
+puts "Modules: $modules"
+puts "Number of modules: [llength $modules]"
+puts "Module[0]: [lindex $modules 0]"
+puts "Module[1]: [lindex $modules 1]"
+
+lappend modules "fifo"
+puts "After appending fifo: $modules"
+
+lset modules 2 "ctrl_unit"
+puts "After renaming 'controller' to 'ctrl_unit': $modules"</pre>
+        </div>
+
+        <!-- Example 1.3 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs font-semibold text-amber-300">Example 1.3 — ex1_3.tcl (Clock Period Array)</span>
+            <button onclick="copyCode('ex1-3', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+          </div>
+          <pre id="ex1-3" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># ex1_3.tcl - Using arrays to store clock periods
+set clk_period(CORE_CLK) 2.5
+set clk_period(BUS_CLK)  5.0
+set clk_period(MEM_CLK)  4.0
+
+puts "Core clock period: $clk_period(CORE_CLK) ns"
+puts "Listing all clocks:"
+foreach clkName [array names clk_period] {
+    puts "$clkName : $clk_period($clkName) ns"
+}</pre>
+        </div>
+
+        <!-- Example 1.4 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs font-semibold text-amber-300">Example 1.4 — ex1_4.tcl (Frequency Classification)</span>
+            <button onclick="copyCode('ex1-4', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+          </div>
+          <pre id="ex1-4" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># ex1_4.tcl - Classify design by target frequency
+puts -nonewline "Enter target frequency in MHz: "
+flush stdout
+gets stdin freq_mhz
+
+if {$freq_mhz &gt; 500} {
+    puts "Mode: High-performance"
+} elseif {$freq_mhz &gt;= 300} {
+    puts "Mode: Balanced"
+} else {
+    puts "Mode: Low-power"
+}</pre>
+        </div>
+
+        <!-- Example 1.5 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs font-semibold text-amber-300">Example 1.5 — ex1_5.tcl (for Loop)</span>
+            <button onclick="copyCode('ex1-5', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+          </div>
+          <pre id="ex1-5" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># ex1_5.tcl - Print even numbers between 0 and 20
+for {set i 0} {$i &lt;= 20} {incr i} {
+    if {[expr {$i % 2}] == 0} {
+        puts $i
+    }
+}</pre>
+        </div>
+
+        <!-- Example 1.6 -->
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs font-semibold text-amber-300">Example 1.6 — ex1_6.tcl (PVT Corners foreach)</span>
+            <button onclick="copyCode('ex1-6', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+          </div>
+          <pre id="ex1-6" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># ex1_6.tcl - Iterate over PVT corners
+set corners {tt_1v0_25c ss_0v9_125c ff_1v1_m40c}
+
+foreach c $corners {
+    puts "Running STA for corner: $c"
+}</pre>
+        </div>
+
+        <!-- Example 1.7 -->
+        <div class="md:col-span-2 rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs font-semibold text-amber-300">Example 1.7 — ex1_7.tcl (while Loop with break)</span>
+            <button onclick="copyCode('ex1-7', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+          </div>
+          <pre id="ex1-7" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed"># ex1_7.tcl - Simple while loop with break
+set i 0
+while {$i &lt; 10} {
+    puts "i = $i"
+    if {$i == 5} {
+        puts "Reached 5, breaking loop."
+        break
+    }
+    incr i
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Graded Lab Exercises (1.1 to 1.9) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-xl font-bold text-slate-900">5. Lab Exercises (Exercise 1.1 – Exercise 1.9)</h2>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+            Submit on Google Classroom Before 5:00 PM
+          </span>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-amber-950">
+          <strong>Submission Instructions:</strong> Create a single script named <code class="font-bold bg-amber-100 px-1.5 py-0.5 rounded">&lt;rollnumber&gt;_lab1_solution.tcl</code> containing answers to all 9 tasks below. Use comments (<code># ...</code>) to clearly separate each exercise, and include your <strong>Name</strong> and <strong>Roll Number</strong> as a comment at the top of the file.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+
+        <!-- Exercise 1.1 -->
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.1</span>
+            <span class="text-xs font-semibold text-sky-700">Module Area Calculation</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Define variables for <code>width</code> and <code>height</code> of three modules (<code>mod1</code>, <code>mod2</code>, <code>mod3</code>).</li>
+            <li>Compute <code>area = width * height</code> for each using <code>expr</code>.</li>
+            <li>Print a formatted summary, e.g.:<br/>
+              <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">Module mod1: width = 10, height = 5, area = 50 sq.units</code>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Exercise 1.2 -->
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.2</span>
+            <span class="text-xs font-semibold text-sky-700">List of VLSI Cells</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Create a list called <code>std_cells</code> with elements: <code>inv nand2 nor2 xor2 dff</code>.</li>
+            <li>Print: total number of cells, first cell, and last cell.</li>
+            <li>Append <code>buf</code> and <code>mux2</code> using <code>lappend</code>.</li>
+            <li>Change <code>dff</code> to <code>dff_async</code> using <code>lset</code> and print the final list.</li>
+          </ol>
+        </div>
+
+        <!-- Exercise 1.3 -->
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.3</span>
+            <span class="text-xs font-semibold text-sky-700">Array for Power Information</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Create an array <code>cell_power</code> with approximate power (in &mu;W): <code>inv: 1.0</code>, <code>nand2: 2.5</code>, <code>nor2: 2.3</code>, <code>xor2: 3.0</code>.</li>
+            <li>Print the power of <code>xor2</code>.</li>
+            <li>Iterate and print all cells and power values (e.g., <code>Cell inv : 1.0 uW</code>).</li>
+            <li>Compute and print the average power across all cells.</li>
+          </ol>
+        </div>
+
+        <!-- Exercise 1.4 -->
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.4</span>
+            <span class="text-xs font-semibold text-sky-700">Simple Module Database</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Maintain a list <code>modules = {alu regfile controller}</code>.</li>
+            <li>Maintain an array <code>module_area</code> storing the area for each module.</li>
+            <li>Using the list and array together, print:<br/>
+              <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded block mt-1">alu : 120 sq.units | regfile : 300 sq.units | controller : 180 sq.units</code>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Exercise 1.5 -->
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.5</span>
+            <span class="text-xs font-semibold text-sky-700">Frequency Mode Detector</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Read a frequency in MHz from the user using <code>gets stdin</code>.</li>
+            <li>Use <code>if–elseif–else</code> to classify:
+              <ul class="list-disc pl-4 text-xs text-slate-600 mt-0.5">
+                <li><code>freq &gt; 800</code> &rarr; "Ultra high-performance mode"</li>
+                <li><code>400 &lt; freq &le; 800</code> &rarr; "High-performance mode"</li>
+                <li><code>200 &lt; freq &le; 400</code> &rarr; "Balanced mode"</li>
+                <li><code>freq &le; 200</code> &rarr; "Low-power mode"</li>
+              </ul>
+            </li>
+            <li>Also compute and print the clock period in ns (<code>1000.0 / freq</code>).</li>
+          </ol>
+        </div>
+
+        <!-- Exercise 1.6 -->
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.6</span>
+            <span class="text-xs font-semibold text-sky-700">Max Area Finder (for Loop)</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Store areas (sq.units): <code>mod1=120, mod2=250, mod3=90, mod4=300</code> in a list: <code>set areas {120 250 90 300}</code>.</li>
+            <li>Use a <code>for</code> loop to traverse the list via indices and find the maximum area and its index.</li>
+            <li>Print: <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">Maximum area = 300 sq.units at index 3.</code></li>
+          </ol>
+        </div>
+
+        <!-- Exercise 1.7 -->
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.7</span>
+            <span class="text-xs font-semibold text-sky-700">Module Synthesis Script (foreach)</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Create a list of modules: <code>{alu regfile controller fifo uart}</code>.</li>
+            <li>Use <code>foreach</code> to iterate and print lines like:<br/>
+              <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">read_verilog ./rtl/alu.v</code>
+            </li>
+            <li>At the end, print: <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">All RTL files read successfully.</code></li>
+          </ol>
+        </div>
+
+        <!-- Exercise 1.8 -->
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.8</span>
+            <span class="text-xs font-semibold text-sky-700">Sum of First N Natural Numbers (while)</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Ask the user to enter a positive integer <code>N</code>.</li>
+            <li>Use a <code>while</code> loop to compute <code>1 + 2 + ... + N</code> and print the sum.</li>
+            <li>If <code>N &le; 0</code>, print an error message and do not enter the <code>while</code> loop.</li>
+          </ol>
+        </div>
+
+        <!-- Exercise 1.9 -->
+        <div class="md:col-span-2 rounded-xl border border-slate-200 p-4 hover:border-sky-400 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">Exercise 1.9</span>
+            <span class="text-xs font-semibold text-sky-700">Simple "Worst Slack" Timing Simulation</span>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>Ask the user for the number of timing paths <code>P</code>.</li>
+            <li>For each path <code>i</code> from <code>1</code> to <code>P</code>, read a slack value (in ns) from the user.</li>
+            <li>Track the minimum (worst) slack and count how many paths have negative slack (<code>slack &lt; 0</code>).</li>
+            <li>At the end, print: <strong>total paths</strong>, <strong>violating paths</strong>, and <strong>worst slack</strong>.</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>EV29006 — Scripting Language &amp; Python Laboratory &bull; School of Electronics Engineering, KIIT Deemed to be University</p>
+  </footer>
+
+  <!-- Copy-to-Clipboard Script -->
+  <script>
+    function copyCode(elementId, btn) {
+      const codeText = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'Copied!';
+        btn.classList.add('bg-emerald-600', 'text-white');
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('bg-emerald-600', 'text-white');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
