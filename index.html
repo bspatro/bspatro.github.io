@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. B. Shivalal Patro | Teaching &amp; Academic Portal — KIIT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image: 
+        radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(16, 185, 129, 0.10) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono text-xs font-bold">
+          BSP
+        </span>
+        <a href="index.html" class="font-bold text-base sm:text-lg tracking-tight hover:text-sky-300 transition">
+          Dr. B. Shivalal Patro
+        </a>
+      </div>
+      <nav class="flex items-center gap-4 text-xs font-semibold">
+        <a href="#courses" class="text-slate-300 hover:text-white transition">Courses &amp; Labs</a>
+        <a href="#research" class="text-slate-300 hover:text-white transition hidden sm:inline">Research Areas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Faculty Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-10 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+      <div class="relative z-10 max-w-3xl">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-semibold mb-4">
+          <span>SENIOR ASSISTANT PROFESSOR</span>
+          <span>&bull;</span>
+          <span>IEEE SENIOR MEMBER</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
+          Dr. B. Shivalal Patro
+        </h1>
+        <p class="text-emerald-300 font-medium text-sm sm:text-base mb-4">
+          School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar
+        </p>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          Welcome to my teaching and laboratory portal. Access structured course manuals, simulation workflows, HDL/Python scripts, and reference materials for undergraduate and postgraduate electronics courses.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="teaching/ScriptingLanguage_Python_Lab/index.html" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center gap-2">
+            <span>Open Scripting &amp; Python Lab</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+          <a href="#courses" class="px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
+            View All Courses
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active & Upcoming Courses Directory -->
+    <section id="courses" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Teaching &amp; Laboratory Portals</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Select an active course portal below to view syllabus outcomes, manuals, and assignments.</p>
+        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+          Academic Portal
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Active Lab 1: Scripting Language & Python Lab -->
+        <a href="teaching/ScriptingLanguage_Python_Lab/index.html" class="group block rounded-xl border border-emerald-200 bg-emerald-50/20 hover:bg-emerald-50/60 hover:border-emerald-400 hover:shadow-md transition p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-white group-hover:bg-emerald-600 transition">
+              EV29006
+            </span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+              Active Laboratory
+            </span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-emerald-800 transition mb-1.5">
+            Scripting Language &amp; Python Laboratory
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+            Linux CLI, Bash shell scripting, Python 3 programming, Regex EDA log parsing, and scientific waveform plotting with NumPy &amp; Matplotlib.
+          </p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 group-hover:translate-x-1 transition-transform">
+            <span>Enter Lab Portal</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <!-- Placeholder Card 2: Future Theory / Lab Course -->
+        <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-200 text-slate-600">
+                UPCOMING
+              </span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600">
+                Theory / Lab Portal
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-700 mb-1.5">
+              VLSI Design &amp; Analog Circuits
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+              Lecture notes, CMOS circuit synthesis examples, FinFET modeling resources, and Cadence EDA laboratory manuals will be added here.
+            </p>
+          </div>
+          <p class="text-[11px] font-mono text-slate-400 mt-4">Directory: /teaching/ (Coming Soon)</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Research & Teaching Focus -->
+    <section id="research" class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white">
+      <h2 class="text-lg font-bold text-white mb-2">Core Academic &amp; Research Domains</h2>
+      <p class="text-xs sm:text-sm text-slate-400 mb-4">School of Electronics Engineering &bull; KIIT Deemed to be University</p>
+      <div class="flex flex-wrap gap-2 text-xs font-medium">
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-sky-300">VLSI Design &amp; Testing</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-emerald-300">Analog &amp; Mixed-Signal Circuits</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-purple-300">FinFET Device Modeling</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-amber-300">Machine Learning in EDA</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300">Digital System Design &amp; HDL</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300">Embedded &amp; Real-Time Systems</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar, Odisha</p>
+  </footer>
+
+</body>
+</html>
