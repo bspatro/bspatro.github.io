@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Practice Session: Linux &amp; Python Setup | EV29006 Lab</title>
+  <title>Practice Session: Linux Basics &amp; Python Fundamentals | EV29006 Lab</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -39,7 +39,7 @@
           Index
         </a>
         <a href="expt1.html" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg font-semibold transition">
-          Next: Expt-01 &rarr;
+          Next: Lab 1 (TCL) &rarr;
         </a>
       </div>
     </div>
@@ -51,277 +51,387 @@
     <section class="terminal-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
       <div class="flex flex-wrap items-center gap-2 mb-3">
         <span class="font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-emerald-500 text-slate-950">
-          PRACTICE SESSION
+          PRACTICE SESSION (FOUNDATION)
         </span>
         <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300">
-          LINUX CLI &bull; PYTHON 3 VENV &bull; VS CODE &bull; GIT
+          LINUX FILE SYSTEM &bull; BASIC CLI COMMANDS &bull; PYTHON 3 FUNDAMENTALS
         </span>
       </div>
       <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white mb-3">
-        Familiarization with Linux Terminal, Vim/VS Code, Git, and Python 3 Virtual Environments
+        Linux Command Line Basics, File &amp; Directory Handling, and Python 3 Fundamentals
       </h1>
       <p class="text-slate-300 text-sm leading-relaxed max-w-3xl">
-        Before writing automated EDA scripts and waveform parsers, engineers configure an isolated, reproducible Linux + Python workspace. This practice manual walks through setting up Ubuntu (native or Windows WSL2), essential shell commands, Python virtual environments (<code>venv</code>), scientific packages, and basic Git version control.
+        A comprehensive foundation session covering Linux terminal navigation, creating and manipulating files and directories, file permissions, Python 3 virtual environments, core Python syntax, data structures, functions, and file handling for electronics and VLSI automation.
       </p>
     </section>
 
-    <!-- 1. Aim & Software Requirements -->
+    <!-- 1. Aim & Environment Stack -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
           <span class="w-2 h-5 rounded-full bg-emerald-500"></span>
-          1. Aim &amp; Learning Objectives
+          1. Objectives &amp; Scope
         </h2>
         <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
-          <li>Access a Linux Bash shell environment on laboratory workstations (Ubuntu LTS) or personal laptops (Windows WSL2 / macOS / Linux).</li>
-          <li>Create, navigate, inspect, and manage project directories and permissions using core Linux CLI commands.</li>
-          <li>Verify Python 3 installation and create an isolated virtual environment (<code>venv</code>) to install packages (<code>numpy</code>, <code>matplotlib</code>, <code>pandas</code>) without system conflicts.</li>
-          <li>Write, execute, and track a sample Python hardware-parameter script using VS Code / Vim and Git.</li>
+          <li>Understand the Linux directory hierarchy (<code>/</code>, <code>~</code>, <code>.</code>, <code>..</code>) and navigate between folders using absolute and relative paths.</li>
+          <li>Create, inspect, copy, move, rename, archive, and delete files and directories safely from the terminal.</li>
+          <li>Interpret and modify file read/write/execute permissions using <code>chmod</code>.</li>
+          <li>Configure a Python 3 virtual environment (<code>venv</code>) and write programs using variables, lists, dictionaries, loops, functions, and file I/O.</li>
         </ul>
       </div>
 
       <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 text-white shadow-md">
         <h2 class="text-base font-bold text-emerald-300 mb-3 font-mono">
-          2. Environment Stack
+          2. Lab Environment
         </h2>
-        <ul class="space-y-2.5 text-xs text-slate-300">
+        <ul class="space-y-2 text-xs text-slate-300">
           <li class="flex justify-between border-b border-slate-800 pb-1.5">
             <span class="text-slate-400">OS / Shell:</span>
-            <span class="font-mono font-semibold text-white">Ubuntu 24.04 / 26.04 LTS (Bash)</span>
+            <span class="font-mono font-semibold text-white">Ubuntu LTS (Bash)</span>
           </li>
           <li class="flex justify-between border-b border-slate-800 pb-1.5">
-            <span class="text-slate-400">Windows Option:</span>
+            <span class="text-slate-400">Windows Setup:</span>
             <span class="font-mono font-semibold text-white">WSL2 (Ubuntu)</span>
           </li>
           <li class="flex justify-between border-b border-slate-800 pb-1.5">
-            <span class="text-slate-400">Runtime:</span>
-            <span class="font-mono font-semibold text-white">Python 3.12 – 3.15</span>
+            <span class="text-slate-400">TCL Shell:</span>
+            <span class="font-mono font-semibold text-white">tclsh 8.6+</span>
           </li>
           <li class="flex justify-between border-b border-slate-800 pb-1.5">
-            <span class="text-slate-400">Editors:</span>
-            <span class="font-mono font-semibold text-white">VS Code / Vim / Nano</span>
+            <span class="text-slate-400">Python Runtime:</span>
+            <span class="font-mono font-semibold text-white">Python 3.12+</span>
           </li>
           <li class="flex justify-between">
-            <span class="text-slate-400">Version Control:</span>
-            <span class="font-mono font-semibold text-white">Git CLI</span>
+            <span class="text-slate-400">Editors:</span>
+            <span class="font-mono font-semibold text-white">VS Code / Vim / Nano</span>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 3. Step-by-Step Setup Procedure -->
+    <!-- SECTION A: LINUX BASICS -->
     <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
       <div class="border-b border-slate-100 pb-4">
-        <h2 class="text-xl font-bold text-slate-900">3. Step-by-Step Setup Procedure</h2>
-        <p class="text-xs sm:text-sm text-slate-500">Execute each stage sequentially in your terminal and verify the expected output.</p>
+        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200">PART I — LINUX COMMAND LINE BASICS</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-2">3. Linux Navigation, Directory Creation &amp; File Handling</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Open the terminal (<kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">Alt</kbd> + <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">T</kbd>) and practice every group of commands below.</p>
       </div>
 
-      <!-- Part A: Linux Setup -->
+      <!-- 3.1 Directory Navigation & Creation -->
       <div class="space-y-3">
-        <div class="flex items-center gap-2">
-          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200">PART A</span>
-          <h3 class="text-base font-bold text-slate-900">Linux Terminal Access &amp; System Package Update</h3>
-        </div>
+        <h3 class="text-base font-bold text-slate-900">3.1 Directory Navigation &amp; Folder Hierarchy</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          <strong>On KIIT Lab Linux Systems:</strong> Press <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">Alt</kbd> + <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">T</kbd> to open the Bash terminal.<br/>
-          <strong>On Personal Windows 10/11 Laptops:</strong> Open PowerShell as Administrator, run <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">wsl --install</code>, reboot, and launch the <strong>Ubuntu</strong> app from the Start menu.
+          In Linux, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">~</code> represents your home directory (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">/home/&lt;username&gt;</code>), <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">.</code> is the current folder, and <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">..</code> is the parent folder. Always avoid spaces in folder and file names; use underscores (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">_</code>) instead.
         </p>
 
-        <!-- Code Block 1 -->
         <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
           <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
-            <span class="font-mono text-xs text-slate-400">bash — update package index &amp; install core tools</span>
-            <button onclick="copyCode('code-part-a', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
-              Copy
-            </button>
+            <span class="font-mono text-xs text-slate-400">bash — directory creation, navigation &amp; tree inspection</span>
+            <button onclick="copyCode('linux-dir', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
           </div>
-          <pre id="code-part-a" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">sudo apt update &amp;&amp; sudo apt upgrade -y
-sudo apt install -y python3 python3-pip python3-venv git vim tree</pre>
+          <pre id="linux-dir" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"># Check current user, system info, and current working directory
+whoami
+pwd
+
+# Move to Desktop and create a structured lab workspace in one command
+cd ~/Desktop
+mkdir -p ev29006_practice/{rtl,scripts,logs,reports}
+
+# List contents with detailed permissions and human-readable file sizes
+ls -la ev29006_practice
+
+# Navigate into scripts, check path, and return to parent directory
+cd ev29006_practice/scripts
+pwd
+cd ..
+pwd</pre>
         </div>
       </div>
 
-      <!-- Part B: Directory Navigation -->
+      <!-- 3.2 File Creation, Viewing, Copying, Moving & Deleting -->
       <div class="space-y-3 pt-2">
-        <div class="flex items-center gap-2">
-          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200">PART B</span>
-          <h3 class="text-base font-bold text-slate-900">Workspace Creation &amp; Essential Linux Navigation</h3>
-        </div>
+        <h3 class="text-base font-bold text-slate-900">3.2 File Creation, Viewing, Copying, Moving &amp; Deletion</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Create a dedicated course workspace inside your home directory (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">~</code>) and inspect the directory hierarchy.
+          You can create empty files with <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">touch</code>, write quick multi-line text using <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">cat &gt; filename</code> (press <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-300 rounded">D</kbd> to save), and inspect contents with <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">cat</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">head</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">tail</code>, and <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">less</code>.
         </p>
 
-        <!-- Code Block 2 -->
         <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
           <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
-            <span class="font-mono text-xs text-slate-400">bash — directory hierarchy &amp; file permissions</span>
-            <button onclick="copyCode('code-part-b', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
-              Copy
-            </button>
+            <span class="font-mono text-xs text-slate-400">bash — creating, viewing, copying, renaming &amp; removing files</span>
+            <button onclick="copyCode('linux-files', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
           </div>
-          <pre id="code-part-b" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">cd ~
-mkdir -p ev29006_lab/{practice0,expt01,expt02,reports}
-cd ev29006_lab/practice0
-pwd
-ls -la ..</pre>
+          <pre id="linux-files" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">cd ~/Desktop/ev29006_practice
+
+# 1. Create empty placeholder files
+touch rtl/adder.v rtl/alu.v logs/run1.log
+
+# 2. Write content into a file using echo (&gt; overwrites, &gt;&gt; appends)
+echo "// 4-bit Ripple Carry Adder" &gt; rtl/adder.v
+echo "module adder(input [3:0] a, b, output [4:0] sum);" &gt;&gt; rtl/adder.v
+echo "endmodule" &gt;&gt; rtl/adder.v
+
+# 3. View file contents and line/word counts
+cat rtl/adder.v
+head -n 2 rtl/adder.v
+tail -n 1 rtl/adder.v
+wc -l -w rtl/adder.v
+
+# 4. Copy (cp) and Move/Rename (mv) files
+cp rtl/adder.v rtl/adder_backup.v
+mv logs/run1.log logs/sim_run1.log
+
+# 5. Find files by name and remove unwanted backup files
+find . -name "*.v"
+rm rtl/adder_backup.v</pre>
+        </div>
+      </div>
+
+      <!-- 3.3 File Permissions & Complete Command Cheat Sheet -->
+      <div class="space-y-3 pt-2">
+        <h3 class="text-base font-bold text-slate-900">3.3 File Permissions (<code>chmod</code>) &amp; Essential Linux Command Reference</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Every Linux file has three permission groups: <strong>Owner (u)</strong>, <strong>Group (g)</strong>, and <strong>Others (o)</strong>, with permissions <strong>Read (r = 4)</strong>, <strong>Write (w = 2)</strong>, and <strong>Execute (x = 1)</strong>.
+        </p>
+
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-400">bash — making a shell script executable with chmod</span>
+            <button onclick="copyCode('linux-chmod', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+          </div>
+          <pre id="linux-chmod" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">echo '#!/bin/bash' &gt; scripts/hello.sh
+echo 'echo "Hello from KIIT VLSI Lab!"' &gt;&gt; scripts/hello.sh
+
+ls -l scripts/hello.sh       # Shows -rw-rw-r-- (not executable yet)
+chmod +x scripts/hello.sh    # Adds execute (x) permission (or chmod 755)
+./scripts/hello.sh           # Runs the executable script</pre>
         </div>
 
-        <!-- Quick Reference Table -->
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <!-- Comprehensive Command Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 mt-4">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-slate-100 text-slate-800 font-semibold border-b border-slate-200">
               <tr>
+                <th class="py-2.5 px-4">Category</th>
                 <th class="py-2.5 px-4 font-mono">Command</th>
-                <th class="py-2.5 px-4">Purpose</th>
+                <th class="py-2.5 px-4">Description</th>
                 <th class="py-2.5 px-4 font-mono">Example</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 text-slate-700">
               <tr>
-                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">pwd</td>
-                <td class="py-2 px-4">Print current working directory path</td>
-                <td class="py-2 px-4 font-mono text-xs">pwd</td>
+                <td class="py-2 px-4 font-semibold text-slate-900">Navigation</td>
+                <td class="py-2 px-4 font-mono text-emerald-700 font-semibold">pwd / cd / ls</td>
+                <td class="py-2 px-4">Print path, change folder, list directory entries</td>
+                <td class="py-2 px-4 font-mono text-xs">ls -lh ~/Desktop</td>
               </tr>
               <tr>
-                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">ls -lh</td>
-                <td class="py-2 px-4">List files with human-readable sizes &amp; permissions</td>
-                <td class="py-2 px-4 font-mono text-xs">ls -lh ~/ev29006_lab</td>
+                <td class="py-2 px-4 font-semibold text-slate-900">Directories</td>
+                <td class="py-2 px-4 font-mono text-emerald-700 font-semibold">mkdir / rmdir</td>
+                <td class="py-2 px-4">Create nested folders (<code>-p</code>) or remove empty folder</td>
+                <td class="py-2 px-4 font-mono text-xs">mkdir -p lab1/src</td>
               </tr>
               <tr>
-                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">mkdir -p</td>
-                <td class="py-2 px-4">Create nested directories in one command</td>
-                <td class="py-2 px-4 font-mono text-xs">mkdir -p rtl/sim/logs</td>
+                <td class="py-2 px-4 font-semibold text-slate-900">File Creation</td>
+                <td class="py-2 px-4 font-mono text-emerald-700 font-semibold">touch / nano / vim</td>
+                <td class="py-2 px-4">Create blank file or edit text in terminal</td>
+                <td class="py-2 px-4 font-mono text-xs">touch design.tcl</td>
               </tr>
               <tr>
-                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">chmod +x</td>
-                <td class="py-2 px-4">Grant execute permission to a script</td>
-                <td class="py-2 px-4 font-mono text-xs">chmod +x run_sim.sh</td>
+                <td class="py-2 px-4 font-semibold text-slate-900">Copy &amp; Move</td>
+                <td class="py-2 px-4 font-mono text-emerald-700 font-semibold">cp / mv</td>
+                <td class="py-2 px-4">Copy files/folders (<code>cp -r</code>) or rename/move</td>
+                <td class="py-2 px-4 font-mono text-xs">cp -r rtl/ rtl_bak/</td>
               </tr>
               <tr>
-                <td class="py-2 px-4 font-mono font-semibold text-emerald-700">man &lt;cmd&gt;</td>
-                <td class="py-2 px-4">Open built-in manual page (press <code>q</code> to quit)</td>
-                <td class="py-2 px-4 font-mono text-xs">man grep</td>
+                <td class="py-2 px-4 font-semibold text-slate-900">Deletion</td>
+                <td class="py-2 px-4 font-mono text-rose-700 font-semibold">rm / rm -rf</td>
+                <td class="py-2 px-4">Delete file or recursively delete folder (use carefully!)</td>
+                <td class="py-2 px-4 font-mono text-xs">rm -r rtl_bak/</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900">Inspection</td>
+                <td class="py-2 px-4 font-mono text-emerald-700 font-semibold">cat / head / tail / less</td>
+                <td class="py-2 px-4">View full file, top N lines, bottom N lines, or scroll</td>
+                <td class="py-2 px-4 font-mono text-xs">tail -n 20 sim.log</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900">Search &amp; Info</td>
+                <td class="py-2 px-4 font-mono text-emerald-700 font-semibold">find / wc / df / du</td>
+                <td class="py-2 px-4">Locate files, count lines/words, check disk usage</td>
+                <td class="py-2 px-4 font-mono text-xs">du -sh *</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900">Permissions</td>
+                <td class="py-2 px-4 font-mono text-emerald-700 font-semibold">chmod</td>
+                <td class="py-2 px-4">Change file access modes (e.g., <code>+x</code> or <code>755</code>)</td>
+                <td class="py-2 px-4 font-mono text-xs">chmod 755 run.sh</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900">Help &amp; Clear</td>
+                <td class="py-2 px-4 font-mono text-emerald-700 font-semibold">man / --help / clear</td>
+                <td class="py-2 px-4">Read command manual (<code>q</code> to quit) or clear screen</td>
+                <td class="py-2 px-4 font-mono text-xs">man cp</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- Part C: Python Virtual Environment -->
-      <div class="space-y-3 pt-2">
-        <div class="flex items-center gap-2">
-          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">PART C</span>
-          <h3 class="text-base font-bold text-slate-900">Python 3 Virtual Environment (<code>venv</code>) &amp; Scientific Packages</h3>
-        </div>
+    <!-- SECTION B: PYTHON BASICS & SETUP -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">PART II — PYTHON 3 SETUP &amp; BASICS</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-2">4. Python Environment Setup &amp; Core Programming Fundamentals</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Set up an isolated virtual environment and practice Python variables, data structures, control flow, functions, and file I/O.</p>
+      </div>
+
+      <!-- 4.1 Virtual Environment Setup -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900">4.1 Setting Up Python 3 &amp; Virtual Environment (<code>venv</code>)</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Modern Ubuntu releases block global <code>pip install</code> commands (PEP 668) to protect system tools. Always create a virtual environment inside your lab folder before installing third-party libraries.
+          Always isolate third-party Python packages inside a project virtual environment (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">.venv</code>) so system packages remain untouched.
         </p>
 
-        <!-- Code Block 3 -->
         <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
           <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
-            <span class="font-mono text-xs text-slate-400">bash — create, activate, and populate Python venv</span>
-            <button onclick="copyCode('code-part-c', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
-              Copy
-            </button>
+            <span class="font-mono text-xs text-slate-400">bash — verify Python 3, create venv &amp; install scientific libraries</span>
+            <button onclick="copyCode('py-setup', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
           </div>
-          <pre id="code-part-c" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">cd ~/ev29006_lab
+          <pre id="py-setup" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">cd ~/Desktop/ev29006_practice
 python3 --version
+tclsh &lt;&lt;&lt; 'puts "TCL Version: [info patchlevel]"'
+
+# Create and activate virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Notice (.venv) appears in your terminal prompt
+# Install core packages for data analysis &amp; waveform plotting
 pip install --upgrade pip
-pip install numpy matplotlib pandas
-pip list</pre>
+pip install numpy matplotlib pandas</pre>
         </div>
       </div>
 
-      <!-- Part D: Editor & Verification Script -->
-      <div class="space-y-3 pt-2">
-        <div class="flex items-center gap-2">
-          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-purple-100 text-purple-800 border border-purple-200">PART D</span>
-          <h3 class="text-base font-bold text-slate-900">Write &amp; Run a Verification Script (VS Code / Vim) + Git Init</h3>
-        </div>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Launch VS Code from the terminal using <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">code .</code> (or create the file with <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">vim env_check.py</code>), save the following verification script inside <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">practice0/env_check.py</code>, and run it.
-        </p>
+      <!-- 4.2 Python Basics Grid -->
+      <div class="space-y-4 pt-2">
+        <h3 class="text-base font-bold text-slate-900">4.2 Core Python Syntax &amp; Built-in Data Structures</h3>
 
-        <!-- Code Block 4 -->
-        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
-          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
-            <span class="font-mono text-xs text-amber-300">practice0/env_check.py</span>
-            <button onclick="copyCode('code-part-d', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
-              Copy
-            </button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Variables, Types & Operators -->
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="font-mono text-xs font-semibold text-amber-300">1. Variables, Data Types &amp; f-Strings</span>
+              <button onclick="copyCode('py-vars', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+            </div>
+            <pre id="py-vars" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># Dynamic typing in Python
+chip_name = "RISC-V Core"   # str
+tech_nm = 28                # int
+vdd = 0.95                  # float
+is_verified = True          # bool
+
+# Arithmetic &amp; formatted output (f-strings)
+freq_mhz = 500
+period_ns = 1000.0 / freq_mhz
+print(f"Design: {chip_name} ({tech_nm}nm)")
+print(f"Vdd = {vdd} V | Clock Period = {period_ns:.2f} ns")
+print(f"Data types: {type(vdd).__name__}, {type(tech_nm).__name__}")</pre>
           </div>
-          <pre id="code-part-d" class="p-4 text-xs sm:text-sm text-slate-100 overflow-x-auto leading-relaxed">import sys
-import platform
-import numpy as np
-import matplotlib
 
-# Verify environment &amp; compute CMOS inverter switching threshold (ideal Vdd/2)
-vdd = 1.8  # Supply voltage in Volts (180nm CMOS node)
-vin = np.linspace(0, vdd, 5)
+          <!-- Lists, Tuples, Sets & Dictionaries -->
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="font-mono text-xs font-semibold text-amber-300">2. Lists, Tuples &amp; Dictionaries</span>
+              <button onclick="copyCode('py-ds', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+            </div>
+            <pre id="py-ds" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># List (ordered, mutable)
+modules = ["alu", "regfile", "uart"]
+modules.append("fifo")
+print("First module:", modules[0], "| Total:", len(modules))
 
-print(f"OS Platform    : {platform.system()} {platform.release()}")
-print(f"Python Version : {sys.version.split()[0]}")
-print(f"NumPy Version  : {np.__version__}")
-print(f"Matplotlib     : {matplotlib.__version__}")
-print(f"Sweep Voltages : {vin} V")
-print("STATUS         : EV29006 Python Environment Ready!")</pre>
-        </div>
+# Tuple (ordered, immutable)
+pvt_corner = ("TT", 1.0, 25)  # (Process, Voltage, Temp)
 
-        <!-- Run & Git Commands -->
-        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
-          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
-            <span class="font-mono text-xs text-slate-400">bash — execute script &amp; initialize Git tracking</span>
-            <button onclick="copyCode('code-part-d-run', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">
-              Copy
-            </button>
+# Dictionary (key-value hash map)
+cell_power_uw = {"inv": 1.0, "nand2": 2.5, "xor2": 3.0}
+cell_power_uw["dff"] = 4.2
+for cell, pwr in cell_power_uw.items():
+    print(f"Cell {cell:6s} -&gt; {pwr} uW")</pre>
           </div>
-          <pre id="code-part-d-run" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">cd ~/ev29006_lab/practice0
-python env_check.py
 
-# Initialize local Git repository
-cd ~/ev29006_lab
-echo ".venv/" &gt; .gitignore
-git init
-git add .
-git status</pre>
+          <!-- Conditionals & Loops -->
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="font-mono text-xs font-semibold text-amber-300">3. Conditionals (<code>if/elif/else</code>) &amp; Loops</span>
+              <button onclick="copyCode('py-ctrl', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+            </div>
+            <pre id="py-ctrl" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow"># Indentation (4 spaces) defines code blocks in Python
+slacks_ns = [0.45, -0.12, 0.08, -0.04, 0.30]
+violations = 0
+
+for idx, slack in enumerate(slacks_ns, start=1):
+    if slack &lt; 0:
+        status = "FAIL (Setup Violation)"
+        violations += 1
+    elif slack &lt; 0.10:
+        status = "WARNING (Tight Margin)"
+    else:
+        status = "PASS"
+    print(f"Path {idx}: slack = {slack:+.2f} ns -&gt; {status}")
+
+print(f"Total timing violations: {violations}")</pre>
+          </div>
+
+          <!-- Functions & File Handling -->
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+              <span class="font-mono text-xs font-semibold text-amber-300">4. Functions (<code>def</code>) &amp; File Handling (<code>with open</code>)</span>
+              <button onclick="copyCode('py-func', this)" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white transition">Copy</button>
+            </div>
+            <pre id="py-func" class="p-4 text-xs text-slate-100 overflow-x-auto leading-relaxed flex-grow">def dynamic_power_mw(cap_pf, vdd, freq_mhz, alpha=0.5):
+    """Compute P_dyn = alpha * C * V^2 * f (in mW)."""
+    return alpha * cap_pf * (vdd ** 2) * freq_mhz * 1e-3
+
+p_core = dynamic_power_mw(cap_pf=15.0, vdd=1.0, freq_mhz=800)
+
+# Safe file writing &amp; reading using context manager
+with open("power_summary.txt", "w") as f:
+    f.write(f"Dynamic Power = {p_core:.3f} mW\n")
+
+with open("power_summary.txt", "r") as f:
+    print("Read from file:", f.read().strip())</pre>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Expected Terminal Output -->
-    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 text-white shadow-xl space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">4. Expected Terminal Output</h2>
-        <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-          Verification Check
-        </span>
+    <!-- 5. Hands-On Practice Tasks -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 mb-2">5. Practice Tasks (Complete Before Lab 1)</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Test your Linux and Python basics by completing these four short exercises inside <code>~/Desktop/ev29006_practice</code>.</p>
       </div>
-      <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-200 overflow-x-auto leading-relaxed">(.venv) student@kiit-vlsi:~/ev29006_lab/practice0$ python env_check.py
-OS Platform    : Linux 6.8.0-generic
-Python Version : 3.12.3
-NumPy Version  : 2.1.3
-Matplotlib     : 3.9.2
-Sweep Voltages : [0.   0.45 0.9  1.35 1.8 ] V
-STATUS         : EV29006 Python Environment Ready!</pre>
-    </section>
 
-    <!-- 5. Lab Viva & Self-Check Questions -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="text-lg font-bold text-slate-900">5. Viva-Voce &amp; Self-Check Questions</h2>
-      <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
-        <li><strong>Why is a Python virtual environment (<code>python3 -m venv .venv</code>) preferred over installing packages globally?</strong><br/>
-        <span class="text-slate-500 text-xs">Hint: Explain dependency isolation across projects and PEP 668 OS package protection.</span></li>
-        <li><strong>What is the difference between <code>python3</code> and <code>python</code> inside an activated <code>.venv</code>?</strong><br/>
-        <span class="text-slate-500 text-xs">Hint: Compare system <code>/usr/bin/python3</code> with <code>.venv/bin/python</code> in <code>$PATH</code>.</span></li>
-        <li><strong>Why do we add <code>.venv/</code> to <code>.gitignore</code> before running <code>git add .</code>?</strong><br/>
-        <span class="text-slate-500 text-xs">Hint: Consider repository size, OS-specific binaries, and recreating environments via <code>requirements.txt</code>.</span></li>
-        <li><strong>How do you exit Vim after editing a script and saving your changes?</strong><br/>
-        <span class="text-slate-500 text-xs">Hint: Switch to Normal mode (<kbd class="px-1 py-0.5 bg-slate-100 border rounded text-[11px]">Esc</kbd>) and type <code>:wq</code>.</span></li>
-      </ol>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">Task P.1 — Linux Directory &amp; File Ops</span>
+          <p class="text-slate-700">Create a directory tree <code class="bg-slate-100 px-1 rounded">vlsi_proj/{src,tb,sim}</code>, create empty files <code class="bg-slate-100 px-1 rounded">src/mux.v</code> and <code class="bg-slate-100 px-1 rounded">tb/mux_tb.v</code> using <code>touch</code>, copy <code class="bg-slate-100 px-1 rounded">mux.v</code> into <code class="bg-slate-100 px-1 rounded">sim/</code>, and verify the structure using <code>ls -R vlsi_proj</code>.</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">Task P.2 — File Viewing &amp; Permissions</span>
+          <p class="text-slate-700">Write 5 lines of text into <code class="bg-slate-100 px-1 rounded">notes.txt</code> using <code>cat &gt; notes.txt</code>, display only the first 2 lines with <code>head</code>, count lines and words with <code>wc</code>, and make a script <code class="bg-slate-100 px-1 rounded">setup.sh</code> executable using <code>chmod +x</code>.</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">Task P.3 — Python Ohm's Law &amp; RC Delay Calculator</span>
+          <p class="text-slate-700">Write a Python script <code class="bg-slate-100 px-1 rounded">rc_delay.py</code> that defines a function <code class="bg-slate-100 px-1 rounded">elmore_delay(r_ohm, c_ff)</code> returning <code class="bg-slate-100 px-1 rounded">0.69 * R * C</code> in picoseconds, and test it across a list of interconnect lengths.</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">Task P.4 — Python Dictionary &amp; File Output</span>
+          <p class="text-slate-700">Store 4 standard gates and their propagation delays (in ps) in a Python dictionary, find the slowest gate using a <code>for</code> loop, and write the report into <code class="bg-slate-100 px-1 rounded">gate_delays.txt</code>.</p>
+        </div>
+      </div>
     </section>
 
   </main>
