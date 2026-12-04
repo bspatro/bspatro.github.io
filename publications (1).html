@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research &amp; Publications | Dr. B. Shivalal Patro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image: 
+        radial-gradient(rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(16, 185, 129, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>Home</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Dr. B. Shivalal Patro &mdash; Research &amp; Publications
+        </span>
+      </div>
+      <div class="flex items-center gap-3 text-xs font-semibold">
+        <a href="index.html#research" class="text-slate-300 hover:text-white transition hidden sm:inline">Research Areas</a>
+        <a href="index.html#courses" class="text-slate-300 hover:text-white transition hidden sm:inline">Courses</a>
+        <a href="https://scholar.google.com/citations?hl=en&user=jl9HAJEAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition">
+          Google Scholar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-10 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-semibold mb-4">
+        <span>PUBLICATION ARCHIVE (2012 &ndash; 2026)</span>
+        <span>&bull;</span>
+        <span>IEEE SENIOR MEMBER</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
+        Research &amp; Publications
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+        Peer-reviewed journal articles, book chapters, and international conference proceedings across VLSI Design, Semiconductor Device Modeling (FinFET / JLCT / Nanosheet), Machine Learning in Analog/EDA Synthesis, and RF/5G/6G &amp; IoT Systems.
+      </p>
+    </section>
+
+    <!-- Summary Metrics & Controls Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <!-- Summary Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <p class="text-lg sm:text-xl font-extrabold text-slate-900">54</p>
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Total Works</p>
+        </div>
+        <div class="rounded-xl bg-sky-50/60 border border-sky-200 p-3">
+          <p class="text-lg sm:text-xl font-extrabold text-sky-700">28</p>
+          <p class="text-[11px] font-semibold text-sky-700 uppercase tracking-wide">Journals &amp; Chapters</p>
+        </div>
+        <div class="rounded-xl bg-emerald-50/60 border border-emerald-200 p-3">
+          <p class="text-lg sm:text-xl font-extrabold text-emerald-700">26</p>
+          <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide">Conferences</p>
+        </div>
+        <div class="rounded-xl bg-amber-50/60 border border-amber-200 p-3">
+          <p class="text-lg sm:text-xl font-extrabold text-amber-700">247+ / h-8</p>
+          <p class="text-[11px] font-semibold text-amber-700 uppercase tracking-wide">Citations / h-index</p>
+        </div>
+      </div>
+
+      <!-- View Mode Toggle & Search Box -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+        <div class="flex flex-wrap gap-2" id="view-filters">
+          <button onclick="setViewMode('both', this)" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">Show Both Sections</button>
+          <button onclick="setViewMode('journal', this)" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Journals &amp; Chapters Only (28)</button>
+          <button onclick="setViewMode('conf', this)" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Conferences Only (26)</button>
+        </div>
+        <input
+          type="text"
+          id="pub-search"
+          oninput="filterSearch()"
+          placeholder="Search title, co-author, venue, year..."
+          class="w-full md:w-72 px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-sky-500"
+        />
+      </div>
+    </section>
+
+    <!-- SECTION 1: Journal Articles & Book Chapters -->
+    <section id="journals-section" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Journal Articles &amp; Book Chapters</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Peer-reviewed international journals and edited scholarly book chapters (2013 &ndash; 2026)</p>
+        </div>
+        <span id="journal-count-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200 self-start sm:self-auto">
+          28 Publications
+        </span>
+      </div>
+
+      <div id="journal-list" class="divide-y divide-slate-100">
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">1.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2026</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Spacer engineering approach for performance enhancement of tree-based nanosheet fets-a numerical simulation-based study</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Kadambini Himansu, Raj Saha, <strong>B. Shivalal Patro</strong>, Subir Kumar Maity</p>
+          <p class="text-xs text-slate-500 italic">Engineering Research Express, Vol. 8(4), 045309, IOP Publishing</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">2.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2025</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Book Chapter</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A feeding technique for designing of patch antenna in wireless band applications</h3>
+          <p class="text-xs text-slate-600 mt-0.5">D. Shiva Prasad, S. Anand Sarma, J. Sai Kumar, SD Sharukh Pasha, <strong>B. Shivlal Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">Multi-Disciplinary Research and Sustainable Development, pp. 5&ndash;10, CRC Press</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">3.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2024</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A survey on wireless sensor network (applications and architecture)</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Ranjan Kumar Mahapatra, Yajunath Kaliyath, NSV Shet, Soumya Ranjan Mahapatro, Gnane Swarnadh Satapathi, Sankata Bhanjan Prusty, <strong>B. Shivalal Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">International Journal of Communication Networks and Distributed Systems, Vol. 30(2), pp. 136&ndash;201, Inderscience</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">4.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2023</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Design of Smart Antenna for 5G Network Using Array Synthesis Methods and Leaky LMS Algorithm</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Anupama Senapati, <strong>B. Shivalal Patro</strong>, Jibendu Sekhar Roy</p>
+          <p class="text-xs text-slate-500 italic">Wireless Personal Communications, Vol. 129(4), pp. 2829&ndash;2841, Springer</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">5.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2022</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Performance of smart antenna under different fading conditions</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Anupama Senapati, <strong>B. Shivalal Patro</strong>, Kriangkrai Sooksood, Sushanta Kumar Mohapatra</p>
+          <p class="text-xs text-slate-500 italic">Wireless Personal Communications, Vol. 124(2), pp. 1493&ndash;1509, Springer</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">6.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2020</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Book Chapter</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Macromodeling and Synthesis of Analog Circuits</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. S. Patro</strong>, Sushanta Kumar Mandal</p>
+          <p class="text-xs text-slate-500 italic">Advanced VLSI Design and Testability Issues, p. 251, CRC Press</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">7.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2020</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Book Chapter</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Review of Analog-to-Digital and Digital-to-Analog Converters for A Smart Antenna</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. S. Patro</strong>, A. Senapati, T. Pradhan</p>
+          <p class="text-xs text-slate-500 italic">Advanced VLSI Design and Testability Issues, p. 291, CRC Press</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">8.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2020</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Book Chapter</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Emerging Trends in Nanoscale Semiconductor Devices</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, <strong>B. S. Patro</strong>, J. K. Das, Sushanta Kumar Mohapatra, Suman Lata Tripathi</p>
+          <p class="text-xs text-slate-500 italic">Advanced VLSI Design and Testability Issues, pp. 111&ndash;127, CRC Press</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">9.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2018</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Inverted &lsquo;T&rsquo; junctionless FinFET (ITJL FinFET): performance estimation through device geometry variation</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, <strong>B. S. Patro</strong>, J. K. Das, Brajesh Kumar Kaushik, S. K. Mohapatra</p>
+          <p class="text-xs text-slate-500 italic">ECS Journal of Solid State Science and Technology, Vol. 7(4), pp. Q52&ndash;Q59, The Electrochemical Society</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">10.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2018</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Leakage Power Minimization in ST-SRAM Cell Using Adaptive Reverse Body Bias Technique</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Kananbala Ray, <strong>B. S. Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">International Journal of Computer Science and Mobile Applications, Vol. 6(4), pp. 196&ndash;204</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">11.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2018</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Book Chapter</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Mole fraction dependency electrical performances of extremely thin SiGe on insulator junctionless channel transistor (SG-OI JLCT)</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, Prashant Parashar, <strong>B. S. Patro</strong>, K. P. Pradhan, S. K. Mohapatra, J. K. Das</p>
+          <p class="text-xs text-slate-500 italic">Advances in Signal Processing and Communication: Select Proceedings of ICSC 2018, pp. 573&ndash;581, Springer Singapore</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">12.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">1 GHz high sensitivity differential current comparator for high speed ADC</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. S. Patro</strong>, Suman Biswas, Indrani Roy, B. Vandana</p>
+          <p class="text-xs text-slate-500 italic">Journal of Digital Integrated Circuits in Electrical Devices, Vol. 2(1), pp. 7&ndash;12</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">13.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Physical insight of junctionless transistor with simulation study of Strained channel</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, <strong>B. S. Patro</strong>, J. K. Das, S. K. Mohapatra</p>
+          <p class="text-xs text-slate-500 italic">ECTI Transactions on Electrical Engineering, Electronics, and Communications, Vol. 15(1), pp. 1&ndash;7</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">14.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Exploration towards electrostatic integrity for SiGe on insulator (SG-OI) on junctionless channel transistor (JLCT)</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, Jitendra Kumar Das, <strong>B. Shivalal Patro</strong>, Sushanta Kumar Mohapatra</p>
+          <p class="text-xs text-slate-500 italic">Facta Universitatis, Series: Electronics and Energetics, Vol. 30(3), pp. 383&ndash;390</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">15.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A Multi Output Formulation for Analog Circuits Using MOM-SVM</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. Shivalal Patro</strong>, Sushanta Kumar Mandal</p>
+          <p class="text-xs text-slate-500 italic">Indonesian Journal of Electrical Engineering and Computer Science, Vol. 7(1), pp. 90&ndash;96</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">16.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A 16.4 GHz, 2.9 &mu;W CMOS Voltage-Controlled Ring Oscillator in 45 nm</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Jayanta Kumar Panigrahi, <strong>B. Shivalal Patro</strong>, Dulu Patnaik</p>
+          <p class="text-xs text-slate-500 italic">IUP Journal of Telecommunications, Vol. 9(3), p. 65</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">17.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A Unified Ultra-Low Power Architecture of Probabilistic Adder Based on GDI Technique</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Srinibasa Padhy, <strong>B. S. Patro</strong>, Monica Swain, J. K. Das</p>
+          <p class="text-xs text-slate-500 italic">Journal of VLSI Design Tools &amp; Technology, Vol. 6(3), pp. 45&ndash;55</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">18.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Prospects of 2D Junctionless Channel Transistor (JLCT) Towards Analog and RF Metrics Using Si and SiGe in Device Layer</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, S. K. Mohapatra, Jitendra Kumar Das, <strong>B. S. Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">Journal of Low Power Electronics, Vol. 13(3), pp. 536&ndash;544, American Scientific Publishers</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">19.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Support Vector Machine Based Macro-Modeling of Voltage Controlled Oscillator for Fast Synthesis Purpose</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. Shivalal Patro</strong>, Sushanta Kumar Mandal</p>
+          <p class="text-xs text-slate-500 italic">Journal of Advanced Research in Dynamical and Control Systems, Special Issue, pp. 655&ndash;663</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">20.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2017</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Macro-modeling of OTA using ANN for fast synthesis</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. Shivalal Patro</strong>, Sushanta K. Mandal</p>
+          <p class="text-xs text-slate-500 italic">International Journal of Engineering, Science and Mathematics, Vol. 6(Special Issue), pp. 752&ndash;759</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">21.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2016</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Low power, high speed 8-bit magnitude comparator in 45nm technology for signal processing application</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Suryasnata Tripathy, Sushanta K. Mandal, <strong>B. Shivalal Patro</strong>, L. B. Omprakash</p>
+          <p class="text-xs text-slate-500 italic">Indian Journal of Science and Technology, Vol. 9, p. 13</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">22.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2016</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Book Chapter</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Low Power Strategies for beyond Moore&rsquo;s Law Era: Low Power Device Technologies</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. Shivalal Patro</strong>, B. Vandana</p>
+          <p class="text-xs text-slate-500 italic">Design and Modeling of Low Power VLSI Systems, pp. 27&ndash;47, IGI Global</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">23.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2016</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Book Chapter</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Challenges and Limitations of Low Power Techniques: Low Power Methodologies in Analog and Digital Circuits</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, <strong>B. S. Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">Design and Modeling of Low Power VLSI Systems, pp. 48&ndash;70, IGI Global</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">24.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2016</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A Novel Modeling Technique for Operational Amplifier Using RBF-ELM</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. Shivalal Patro</strong>, Sushanta K. Mandal</p>
+          <p class="text-xs text-slate-500 italic">Journal of Engineering Science and Technology Review, Vol. 9(4), pp. 74&ndash;76</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">25.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2016</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Low Power FGSRAM Cell Using Sleepy and LECTOR Technique</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Kanan Bala Ray, Sushanta Kumar Mandal, <strong>B. Shivalal Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">Indonesian Journal of Electrical Engineering and Computer Science, Vol. 4(2), pp. 333&ndash;340</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">26.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2016</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Low Power, High speed, Low leakage Floating Gate SRAM Cell using LECTOR Technique</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Sushanta Mandal et al.</p>
+          <p class="text-xs text-slate-500 italic">Indian Journal of Science and Technology</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">27.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2015</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Low Power High Speed Differential Current Comparator</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Indrani Roy, Suman Biswas, <strong>B. S. Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">International Journal of Innovative Research in Computer and Communication Engineering, Vol. 3(4), pp. 3010&ndash;3016</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">28.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2013</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A comparative analysis of different 8-bit adder topologies at 45 nm technology</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Suryasnata Tripathy, L. B. Omprakash, <strong>B. S. Patro</strong>, Sushant K. Mandal</p>
+          <p class="text-xs text-slate-500 italic">International Journal of Engineering Research and Technology, Vol. 2(10)</p>
+        </div>
+
+        <div class="pub-item journal-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">29.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2013</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">Journal</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">FGMOS based low-voltage low-power high output impedance regulated cascode current mirror</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Abhinav Anand, Sushanta K. Mandal, Anindita Dash, <strong>B. Shivalal Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">International Journal of VLSI Design &amp; Communication Systems, Vol. 4(2), pp. 39&ndash;50</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: Conference Proceedings -->
+    <section id="conferences-section" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Conference Proceedings</h2>
+          <p class="text-xs sm:text-sm text-slate-500">IEEE, Springer, IOP, and AIP international conference publications (2012 &ndash; 2026)</p>
+        </div>
+        <span id="conf-count-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+          25 Publications
+        </span>
+      </div>
+
+      <div id="conf-list" class="divide-y divide-slate-100">
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">1.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2026</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Si/SiC-Based Junctionless Field-Effect Transistors: A Material Characteristics and Sustainable Device Perspectives</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Beemanpally Vandana, <strong>B. Shivlal Patro</strong>, Jitender Kumar Das, B. Ch. Nookaraju</p>
+          <p class="text-xs text-slate-500 italic">Journal of Physics: Conference Series, Vol. 3196(1), 012083, IOP Publishing</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">2.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2026</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Finite State Machine Approach for Smart Car Parking System Design in Verilog HDL</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, H. Naga Shravanthi, M. Lakshmi Chandini, <strong>B. Shivlal Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">2026 International Conference on Future and Advanced Computing Technologies (ICFACT), pp. 1&ndash;8, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">3.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2025</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">The Convergence of Cognitive Radio and 6G: Opportunities, Applications, and Technical Considerations</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Amrit Mukherjee, <strong>Shivlal Patro</strong>, Jakub Geyer, Sananda Kumar, Pavan D. Paikrao</p>
+          <p class="text-xs text-slate-500 italic">2025 8th International Conference on Electronics, Materials Engineering &amp; Nano-Technology (IEMENTech), pp. 1&ndash;6, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">4.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2025</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">An architectural design approach of AES using MAC-AES algorithm for reduced delay</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Palnati Shirisha, Beemanpally Vandana, Udari Gnaneshwara Chary, <strong>Shivlal Patro</strong>, Kovelakuntla Jamal, Atul Kumar Singla</p>
+          <p class="text-xs text-slate-500 italic">AIP Conference Proceedings, Vol. 3157(1), 070003</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">5.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2025</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Technological trends in MOSFET for low power applications</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Beemanpally Vandana, <strong>Bala Shivlal Patro</strong>, Jitender Kumar Das, Sushanta Kumar Mohapatra, Athimamula Srujana, Vanam Manasa, Lakshmi Methra, Zaid Alsalami</p>
+          <p class="text-xs text-slate-500 italic">AIP Conference Proceedings, Vol. 3361(1), 040024</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">6.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2025</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Wheat Rust Identification Using Advanced AI Techniques</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Surya Shekhar Dutta, Prem Kumar Singh, Priyanshi Chouhan, Ashutosh Kumar, Sananda Kumar, Ranjan Kumar Mahapatra, Anupama Senapati, <strong>B. Shivalal Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">2025 International Conference on Electronics, AI and Computing (EAIC), pp. 1&ndash;6, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">7.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2025</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A Real Time Evaluations for Monitoring OCD Symptom using Skin Conductance and Blood Volume Pulse Signals</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, <strong>B. Shivalal Patro</strong>, S. Harsha Vardhan</p>
+          <p class="text-xs text-slate-500 italic">2025 5th Asian Conference on Innovation in Technology (ASIANCON), pp. 1&ndash;6, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">8.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2024</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Optimizing energy management in microgrid systems with demand response using leaf-wind optimization</h3>
+          <p class="text-xs text-slate-600 mt-0.5">P. Sangeetha, M. Premalatha, M. Balaji, Ranjan Kumar Mahapatra, R. Sethuraman, <strong>B. Shivalal Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">2024 8th International Conference on I-SMAC, pp. 387&ndash;393, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">9.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2023</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Design and analysis of microstrip patch antenna</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Ranjan Kumar Mahapatra, Gnane Swarnadh Satapathi, Pradeep Kumar, Akshith N. Shetty, Shashwath Shettigar, Abhinav JP, <strong>B. Shivalal Patro</strong>, Dipika Satapathy</p>
+          <p class="text-xs text-slate-500 italic">2023 International Conference on Recent Trends in Electronics and Communication (ICRTEC), pp. 1&ndash;6, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">10.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2023</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Analysis of modulation schemes using rayleigh and awgn channel for wireless sensor nodes in internet of things</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Ranjan Kumar Mahapatra, NSV Shet, Gnane S. Satapathi, <strong>B. Shivalal Patro</strong>, Dipika Satapathy</p>
+          <p class="text-xs text-slate-500 italic">2023 International Conference on Recent Trends in Electronics and Communication (ICRTEC), pp. 1&ndash;5, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">11.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2023</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Compact wideband microstrip circular patch antenna for 6G application</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Ranjan Kumar Mahapatra, NSV Shet, Gnane Swarnadh Satapathi, B. Manjukiran, Pradeep Kumar, Akshith N. Shetty, Shashwath Shettigar, <strong>B. Shivalal Patro</strong>, Anupama Senapati, Rajalaxmi Srichandan</p>
+          <p class="text-xs text-slate-500 italic">2023 International Conference on Advancement in Computation &amp; Computer Technologies (InCACCT), pp. 832&ndash;837, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">12.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2023</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Design and Analysis of Microstrip Wideband Filter</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Ranjan Kumar Mahapatra, Yajunath Kaliyath, NSV Shet, Gnane Swarnadh Satapathi, Pradeep Kumar, Akshith N. Shetty, Rajalaxmi Srichandan, <strong>B. Shivalal Patro</strong>, Anupama Senapati et al.</p>
+          <p class="text-xs text-slate-500 italic">2023 3rd International Conference on Intelligent Technologies (CONIT), pp. 1&ndash;6, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">13.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2023</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Frequency estimation using recursive least square technique</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Sananda Kumar, Deepak Kumar Rout, <strong>B. Shivalal Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">2023 International Conference on Communication, Circuits, and Systems (IC3S), pp. 1&ndash;4, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">14.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2021</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Recognition of Handwritten Digit in Free Space</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Manas Chandan Behera, <strong>B. Shivalal Patro</strong>, Ritik Gupta</p>
+          <p class="text-xs text-slate-500 italic">Proceedings of International Conference on Communication, Circuits, and Systems: IC3S 2020, pp. 313&ndash;320, Springer Singapore</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">15.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2021</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Real-Time American Sign Language Realization Using Transfer Learning With VGG Architecture</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Mohammad Daim Khan, <strong>B. Shivalal Patro</strong>, Rajiv Ranjan, Manas Chandan Behera, Raushan Kumar, Utsav Raj</p>
+          <p class="text-xs text-slate-500 italic">2021 IEEE 4th International Conference on Computing, Power and Communication Technologies (GUCON), pp. 1&ndash;5, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">16.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2021</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Macromodel development for Wind Speed Estimation Using RBF-SVM</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. Shivalal Patro</strong>, Pruthiraj Swain, B. Vandana</p>
+          <p class="text-xs text-slate-500 italic">2021 IEEE 4th International Conference on Computing, Power and Communication Technologies (GUCON), pp. 1&ndash;4, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">17.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2021</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A review on sign language recognition systems</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Rajiv Ranjan, <strong>B. Shivalal Patro</strong>, Mohammad Daim Khan, Manas Chandan Behera, Raushan Kumar, Utsav Raj</p>
+          <p class="text-xs text-slate-500 italic">2021 IEEE 2nd International Conference on Applied Electromagnetics, Signal Processing, &amp; Communication (AESPC), pp. 1&ndash;5, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">18.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2020</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Automated Water Management System Using Internet of Things</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Ritik Gupta, <strong>B. Shivalal Patro</strong>, Manas Chandan Behera</p>
+          <p class="text-xs text-slate-500 italic">Proceedings of International Conference on Recent Trends in Machine Learning, IoT, Smart Cities and Applications, pp. 435&ndash;440, Springer Singapore</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">19.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2018</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Low Power High Stability SRAM Cell with Combined Effect of Sleep-Stack and Diode Gated Technique</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Kanan Bala Ray, <strong>B. S. Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">2018 International Conference on Applied Electromagnetics, Signal Processing and Communication (AESPC), Vol. 1, pp. 1&ndash;4, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">20.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2016</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A Low Phase Noise Wide Tuning Range CMOS Differential Ring Voltage Controlled Oscillator for Signal Processing</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. S. Patro</strong>, B. Vandana, Sushanta K. Mandal</p>
+          <p class="text-xs text-slate-500 italic">International Conference on Communication, Circuits and Systems, pp. 13&ndash;15</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">21.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2016</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">SiGe on Insulator (SG-OI) on Junctionless Channel Transistor (JLCT): A new device for scaling with improved switching action</h3>
+          <p class="text-xs text-slate-600 mt-0.5">B. Vandana, <strong>B. S. Patro</strong>, J. K. Das, S. K. Mohapatra</p>
+          <p class="text-xs text-slate-500 italic">2nd International Conference on Micro-electronics, Communication and Computation (ICMCC), San Diego, USA, pp. 215&ndash;221</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">22.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2015</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Low power multiplier architectures using vedic mathematics in 45nm technology for high speed computing</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Suryasnata Tripathy, L. B. Omprakash, Sushanta K. Mandal, <strong>B. S. Patro</strong></p>
+          <p class="text-xs text-slate-500 italic">2015 International Conference on Communication, Information &amp; Computing Technology (ICCICT), IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">23.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2014</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Low power, high speed full adder architectures in 45nm technology</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Suryasnata Tripathy, L. B. Omprakash, <strong>B. S. Patro</strong>, Sushanta K. Mandal</p>
+          <p class="text-xs text-slate-500 italic">International Conference on VLSI and Signal Processing, IIT Kharagpur</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">24.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2013</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A low offset fast settling rail-to-rail stable operational amplifier in 180 nm technology</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Anindita Dash, Sushanta K. Mandal, <strong>B. Shivalal Patro</strong>, Abhinav Anand</p>
+          <p class="text-xs text-slate-500 italic">2013 IEEE Conference on Information &amp; Communication Technologies, pp. 793&ndash;797, IEEE</p>
+        </div>
+
+        <div class="pub-item conf-item py-3.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-slate-400">25.</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">2012</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Conference</span>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">A 6&ndash;17 GHz linear wide tuning range and low power ring oscillator in 45nm CMOS process for electronic warfare</h3>
+          <p class="text-xs text-slate-600 mt-0.5"><strong>B. S. Patro</strong>, J. K. Panigrahi, Sushanta K. Mandal</p>
+          <p class="text-xs text-slate-500 italic">2012 International Conference on Communication, Information &amp; Computing Technology (ICCICT), pp. 1&ndash;4, IEEE</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+  <script>
+    let currentView = 'both';
+
+    function setViewMode(mode, btnEl) {
+      currentView = mode;
+      document.querySelectorAll('.view-btn').forEach(b => {
+        b.classList.remove('bg-slate-900', 'text-white', 'font-bold');
+        b.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
+      });
+      btnEl.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
+      btnEl.classList.add('bg-slate-900', 'text-white', 'font-bold');
+
+      const jSec = document.getElementById('journals-section');
+      const cSec = document.getElementById('conferences-section');
+      jSec.style.display = (mode === 'both' || mode === 'journal') ? 'block' : 'none';
+      cSec.style.display = (mode === 'both' || mode === 'conf') ? 'block' : 'none';
+    }
+
+    function filterSearch() {
+      const query = document.getElementById('pub-search').value.toLowerCase().trim();
+
+      let jVisible = 0;
+      document.querySelectorAll('.journal-item').forEach(item => {
+        const match = query === '' || item.innerText.toLowerCase().includes(query);
+        item.style.display = match ? 'block' : 'none';
+        if (match) jVisible++;
+      });
+      document.getElementById('journal-count-badge').innerText = `${jVisible} Publication${jVisible === 1 ? '' : 's'}`;
+
+      let cVisible = 0;
+      document.querySelectorAll('.conf-item').forEach(item => {
+        const match = query === '' || item.innerText.toLowerCase().includes(query);
+        item.style.display = match ? 'block' : 'none';
+        if (match) cVisible++;
+      });
+      document.getElementById('conf-count-badge').innerText = `${cVisible} Publication${cVisible === 1 ? '' : 's'}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const jTotal = document.querySelectorAll('.journal-item').length;
+      const cTotal = document.querySelectorAll('.conf-item').length;
+      document.getElementById('journal-count-badge').innerText = `${jTotal} Publications`;
+      document.getElementById('conf-count-badge').innerText = `${cTotal} Publications`;
+    });
+  </script>
+</body>
+</html>
