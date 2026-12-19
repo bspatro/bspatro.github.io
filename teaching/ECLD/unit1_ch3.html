@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 1.3: Rectifiers &amp; Filter Circuits | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(16, 185, 129, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit I &mdash; Ch 1.3: Rectifiers &amp; Filter Circuits
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT I &bull; CHAPTER 1.3</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Rectifiers &amp; Filter Circuits
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on half-wave and full-wave rectifiers, performance metrics (ripple factor, efficiency, PIV), and C, LC, &amp; LC-&pi; filter circuits.
+      </p>
+    </section>
+
+    <!-- Section 1: Half-Wave & Full-Wave Rectifier Circuits -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Half-Wave &amp; Full-Wave Rectifier Circuits
+      </h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><strong>Half-Wave Rectifier (HWR):</strong> Uses 1 diode; conducts only during the positive half-cycle of the AC input, blocking the negative half-cycle. Simple but produces high ripple and low efficiency.</li>
+        <li><strong>Center-Tapped Full-Wave Rectifier (FWR):</strong> Uses 2 diodes and a center-tapped transformer. Each diode conducts on alternate half-cycles, sending current through R<sub>L</sub> in the same direction.</li>
+        <li><strong>Bridge Full-Wave Rectifier (FWR):</strong> Uses 4 diodes in a bridge topology. No center-tapped transformer is required, and each diode sees a lower Peak Inverse Voltage (PIV = V<sub>m</sub> instead of 2V<sub>m</sub>).</li>
+      </ul>
+
+      <!-- Fig 1.7: Rectifier Schematics SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 780 185" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit schematics of Half-Wave, Center-Tapped Full-Wave, and Bridge Full-Wave Rectifiers">
+          <!-- HWR Panel -->
+          <rect x="10" y="15" width="236" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="128" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Half-Wave (1 Diode)</text>
+          <!-- AC Source -->
+          <circle cx="48" cy="95" r="16" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8"/>
+          <path d="M 38 95 Q 43 87 48 95 T 58 95" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+          <line x1="48" y1="79" x2="48" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="48" y1="111" x2="48" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Top wire & diode D1 -->
+          <line x1="48" y1="62" x2="108" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="108,52 108,72 128,62" fill="#dbeafe" stroke="#0284c7" stroke-width="1.8"/>
+          <line x1="128" y1="52" x2="128" y2="72" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="118" y="48" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">D1</text>
+          <line x1="128" y1="62" x2="195" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- RL -->
+          <line x1="195" y1="62" x2="195" y2="78" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="186" y="78" width="18" height="34" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="218" y="99" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#6d28d9">RL</text>
+          <line x1="195" y1="112" x2="195" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="48" y1="128" x2="195" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="128" y="150" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569" text-anchor="middle">Conducts: + half-cycle only</text>
+
+          <!-- Center-Tapped FWR Panel -->
+          <rect x="272" y="15" width="236" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="390" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Center-Tap FWR (2 Diodes)</text>
+          <!-- Secondary bar -->
+          <line x1="305" y1="58" x2="305" y2="132" stroke="#0284c7" stroke-width="3"/>
+          <line x1="297" y1="58" x2="297" y2="132" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- D1 top -->
+          <line x1="305" y1="62" x2="355" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="355,54 355,70 371,62" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+          <line x1="371" y1="54" x2="371" y2="70" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="363" y="50" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#15803d" text-anchor="middle">D1</text>
+          <!-- D2 bottom -->
+          <line x1="305" y1="128" x2="355" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="355,120 355,136 371,128" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+          <line x1="371" y1="120" x2="371" y2="136" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="363" y="116" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#15803d" text-anchor="middle">D2</text>
+          <!-- Common cathode node -->
+          <line x1="371" y1="62" x2="405" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="371" y1="128" x2="405" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="405" y1="62" x2="405" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Center tap to RL -->
+          <line x1="305" y1="95" x2="430" y2="95" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <rect x="430" y="79" width="16" height="32" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="462" y="99" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#6d28d9">RL</text>
+          <line x1="405" y1="62" x2="438" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="438" y1="62" x2="438" y2="79" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="390" y="150" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569" text-anchor="middle">Needs center-tap &bull; PIV = 2Vm</text>
+
+          <!-- Bridge FWR Panel -->
+          <rect x="534" y="15" width="236" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="652" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Bridge FWR (4 Diodes)</text>
+          <!-- Diamond bridge -->
+          <polygon points="622,55 662,95 622,135 582,95" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+          <!-- Diode markers on sides -->
+          <circle cx="602" cy="75" r="5" fill="#0284c7"/>
+          <circle cx="642" cy="75" r="5" fill="#16a34a"/>
+          <circle cx="602" cy="115" r="5" fill="#16a34a"/>
+          <circle cx="642" cy="115" r="5" fill="#0284c7"/>
+          <text x="593" y="70" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#0369a1">D1</text>
+          <text x="650" y="70" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#15803d">D2</text>
+          <text x="593" y="127" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#15803d">D3</text>
+          <text x="650" y="127" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#0369a1">D4</text>
+          <!-- AC input labels -->
+          <text x="560" y="99" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">AC</text>
+          <line x1="662" y1="95" x2="700" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="700" y1="75" x2="700" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Output RL -->
+          <rect x="708" y="78" width="16" height="34" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="738" y="99" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#6d28d9">RL</text>
+          <line x1="700" y1="75" x2="716" y2="75" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="716" y1="75" x2="716" y2="78" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="716" y1="112" x2="716" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="652" y="150" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569" text-anchor="middle">No center-tap &bull; PIV = Vm</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 1.7:</strong> Schematic overview of Half-Wave, Center-Tapped Full-Wave, and Bridge Full-Wave Rectifier circuits.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Waveforms & Performance Comparison -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Output Waveforms &amp; Performance Comparison
+      </h2>
+
+      <!-- Fig 1.8: Waveforms SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 740 245" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AC Input sine wave vs Half-Wave and Full-Wave Rectifier output waveforms">
+          <!-- Panel 1: AC Input -->
+          <text x="18" y="42" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">AC Input</text>
+          <text x="18" y="56" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">v = Vm sin(&omega;t)</text>
+          <line x1="125" y1="45" x2="700" y2="45" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M 135 45 Q 170 5 205 45 T 275 45 T 345 45 T 415 45 T 485 45 T 555 45 T 625 45 T 695 45" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+
+          <!-- Panel 2: HWR Output -->
+          <text x="18" y="122" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#15803d">HWR Output</text>
+          <text x="18" y="136" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">f_out = f</text>
+          <line x1="125" y1="130" x2="700" y2="130" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M 135 130 Q 170 90 205 130 L 275 130 Q 310 90 345 130 L 415 130 Q 450 90 485 130 L 555 130 Q 590 90 625 130 L 695 130" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+
+          <!-- Panel 3: FWR Output -->
+          <text x="18" y="202" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#7c3aed">FWR Output</text>
+          <text x="18" y="216" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">f_out = 2f</text>
+          <line x1="125" y1="210" x2="700" y2="210" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M 135 210 Q 170 170 205 210 Q 240 170 275 210 Q 310 170 345 210 Q 380 170 415 210 Q 450 170 485 210 Q 520 170 555 210 Q 590 170 625 210 Q 660 170 695 210" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+
+          <!-- Time markers -->
+          <line x1="275" y1="15" x2="275" y2="225" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 3"/>
+          <line x1="415" y1="15" x2="415" y2="225" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="275" y="238" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">T</text>
+          <text x="415" y="238" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">2T</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 1.8:</strong> Aligned comparison of AC input sine wave, Half-Wave Rectifier output (f<sub>out</sub> = f), and Full-Wave Rectifier output (f<sub>out</sub> = 2f).
+        </p>
+      </div>
+
+      <div class="overflow-x-auto pt-2">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">Parameter</th>
+              <th class="py-2.5 px-3 font-semibold">Half-Wave (HWR)</th>
+              <th class="py-2.5 px-3 font-semibold">Center-Tap (FWR)</th>
+              <th class="py-2.5 px-3 font-semibold">Bridge Rectifier (FWR)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Number of Diodes</td>
+              <td class="py-2.5 px-3">1</td>
+              <td class="py-2.5 px-3">2</td>
+              <td class="py-2.5 px-3">4</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">DC Output Voltage (V<sub>dc</sub>)</td>
+              <td class="py-2.5 px-3 font-mono">V<sub>m</sub> / &pi;</td>
+              <td class="py-2.5 px-3 font-mono">2V<sub>m</sub> / &pi;</td>
+              <td class="py-2.5 px-3 font-mono">2V<sub>m</sub> / &pi;</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">RMS Voltage (V<sub>rms</sub>)</td>
+              <td class="py-2.5 px-3 font-mono">V<sub>m</sub> / 2</td>
+              <td class="py-2.5 px-3 font-mono">V<sub>m</sub> / &radic;2</td>
+              <td class="py-2.5 px-3 font-mono">V<sub>m</sub> / &radic;2</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Ripple Factor (&gamma;)</td>
+              <td class="py-2.5 px-3 font-mono font-semibold text-rose-600">1.21</td>
+              <td class="py-2.5 px-3 font-mono font-semibold text-emerald-700">0.482</td>
+              <td class="py-2.5 px-3 font-mono font-semibold text-emerald-700">0.482</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Max Efficiency (&eta;<sub>max</sub>)</td>
+              <td class="py-2.5 px-3 font-mono">40.6%</td>
+              <td class="py-2.5 px-3 font-mono">81.2%</td>
+              <td class="py-2.5 px-3 font-mono">81.2%</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Peak Inverse Voltage (PIV)</td>
+              <td class="py-2.5 px-3 font-mono">V<sub>m</sub></td>
+              <td class="py-2.5 px-3 font-mono">2V<sub>m</sub></td>
+              <td class="py-2.5 px-3 font-mono">V<sub>m</sub></td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Output Ripple Frequency</td>
+              <td class="py-2.5 px-3 font-mono">f</td>
+              <td class="py-2.5 px-3 font-mono">2f</td>
+              <td class="py-2.5 px-3 font-mono">2f</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Filter Circuits -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        3. Filter Circuits (Shunt C, LC &amp; LC-&pi; Filters)
+      </h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><strong>Shunt Capacitor (C) Filter:</strong> Placed in parallel with R<sub>L</sub>. The capacitor charges rapidly to V<sub>m</sub> during the diode conduction peak and discharges slowly through R<sub>L</sub> when the diode is off, greatly reducing ripple.</li>
+        <li><strong>LC (Choke-Input) Filter:</strong> A series inductor (L) opposes sudden changes in AC ripple current, while the shunt capacitor (C) bypasses remaining AC components to ground.</li>
+        <li><strong>LC-&pi; (Pi) Filter:</strong> Combines an input shunt capacitor (C<sub>1</sub>), series inductor (L), and output shunt capacitor (C<sub>2</sub>) in a &pi;-shaped network to achieve the lowest ripple factor for steady DC loads.</li>
+      </ul>
+
+      <!-- Fig 1.9: Filter Circuits SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 175" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shunt capacitor filter smoothed waveform and LC-Pi filter topology">
+          <!-- Shunt C Filter & Smoothed Waveform -->
+          <rect x="18" y="16" width="350" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="193" y="38" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Shunt Capacitor Filter Output</text>
+          <!-- Dashed pulsating FWR -->
+          <line x1="45" y1="128" x2="340" y2="128" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M 50 128 Q 85 52 120 128 Q 155 52 190 128 Q 225 52 260 128 Q 295 52 330 128" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <!-- Smoothed capacitor discharge curve -->
+          <path d="M 78 96 Q 82 72 88 68 L 135 84 Q 146 72 155 68 L 205 84 Q 216 72 225 68 L 275 84 Q 286 72 295 68 L 330 82" fill="none" stroke="#16a34a" stroke-width="2.6"/>
+          <text x="193" y="144" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#15803d" text-anchor="middle">Charges to Vm &bull; Discharges slowly via RL</text>
+
+          <!-- LC-Pi Filter Topology -->
+          <rect x="392" y="16" width="350" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="567" y="38" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">LC-&pi; (Pi) Filter Topology</text>
+          <!-- Top rail -->
+          <line x1="420" y1="70" x2="518" y2="70" stroke="#0f172a" stroke-width="2"/>
+          <!-- Inductor L coils -->
+          <path d="M 518 70 Q 528 54 538 70 Q 548 54 558 70 Q 568 54 578 70 Q 588 54 598 70" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+          <text x="558" y="54" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">L</text>
+          <line x1="598" y1="70" x2="710" y2="70" stroke="#0f172a" stroke-width="2"/>
+          <!-- Bottom rail -->
+          <line x1="420" y1="125" x2="710" y2="125" stroke="#0f172a" stroke-width="2"/>
+          <!-- C1 -->
+          <line x1="472" y1="70" x2="472" y2="92" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="460" y1="92" x2="484" y2="92" stroke="#16a34a" stroke-width="2.4"/>
+          <line x1="460" y1="100" x2="484" y2="100" stroke="#16a34a" stroke-width="2.4"/>
+          <line x1="472" y1="100" x2="472" y2="125" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="450" y="100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#15803d" text-anchor="end">C1</text>
+          <!-- C2 -->
+          <line x1="636" y1="70" x2="636" y2="92" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="624" y1="92" x2="648" y2="92" stroke="#16a34a" stroke-width="2.4"/>
+          <line x1="624" y1="100" x2="648" y2="100" stroke="#16a34a" stroke-width="2.4"/>
+          <line x1="636" y1="100" x2="636" y2="125" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="616" y="100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#15803d" text-anchor="end">C2</text>
+          <!-- RL -->
+          <line x1="692" y1="70" x2="692" y2="82" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="684" y="82" width="16" height="31" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.8"/>
+          <line x1="692" y1="113" x2="692" y2="125" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="716" y="101" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#6d28d9">RL</text>
+          <text x="567" y="144" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569" text-anchor="middle">Rectifier In &rarr; C1 &ndash; L &ndash; C2 &rarr; Low-Ripple DC</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 1.9:</strong> Smoothed output waveform of a shunt capacitor filter and circuit topology of an LC-&pi; filter.
+        </p>
+      </div>
+    </section>
+
+    <!-- Quick-Study Formula Box -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white space-y-4">
+      <h2 class="text-lg font-extrabold text-sky-300">Quick-Study Formula Sheet</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-mono">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Ripple Factor (&gamma;)</p>
+          <p class="text-white font-bold">&gamma; = &radic;((V<sub>rms</sub>/V<sub>dc</sub>)&sup2; &minus; 1)</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Rectification Efficiency (&eta;)</p>
+          <p class="text-white font-bold">&eta; = P<sub>dc</sub> / P<sub>ac</sub></p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Shunt C-Filter Ripple (FWR)</p>
+          <p class="text-white font-bold">&gamma; &approx; 1 / (4&radic;3 &middot; f &middot; R<sub>L</sub>C)</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Transformer Utilization Factor (TUF)</p>
+          <p class="text-white font-bold">HWR = 0.287 &bull; CT = 0.693 &bull; Br = 0.812</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. Why is the bridge rectifier preferred over the center-tapped rectifier for high-voltage applications?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">It eliminates the need for a bulky center-tapped transformer, achieves a higher TUF (0.812 vs. 0.693), and subjects each diode to half the Peak Inverse Voltage (V<sub>m</sub> instead of 2V<sub>m</sub>).</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. How does doubling the ripple frequency (f &rarr; 2f) in an FWR help with filtering?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">A higher ripple frequency gives the filter capacitor half as much time to discharge between peaks, resulting in smaller ripple voltage with smaller C and L component values.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. Compare the ripple factor and efficiency of HWR vs. FWR without filters.</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">An unfiltered HWR has a ripple factor of 1.21 and a max efficiency of 40.6%, whereas an unfiltered FWR has a much lower ripple factor (0.482) and double the efficiency (81.2%).</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit1_ch2.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Ch 1.2 (P-N Junction Diode)
+      </a>
+      <a href="unit1_ch4.html" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Next: Ch 1.4 (BJT Basics &amp; Biasing) &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>
