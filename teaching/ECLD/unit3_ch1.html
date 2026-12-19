@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 3.1: Adders, Subtractors &amp; Combined Adder-Subtractor | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(168, 85, 247, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 hover:text-purple-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit III &mdash; Ch 3.1: Adders, Subtractors &amp; Combined Adder-Subtractor
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT III &bull; CHAPTER 3.1</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Adders, Subtractors &amp; Combined Adder-Subtractor
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on Half/Full Adders, Half/Full Subtractors, Ripple-Carry Parallel Adders, and the unified 4-bit Binary Adder-Subtractor using 2&rsquo;s complement arithmetic.
+      </p>
+    </section>
+
+    <!-- Section 1: Half Adder & Full Adder -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Half Adder &amp; Full Adder
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-purple-200 bg-purple-50/40 p-4 space-y-2">
+          <h3 class="font-bold text-purple-900">Half Adder (HA) &mdash; 2 Inputs, 2 Outputs</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Adds two single-bit binary numbers (<strong>A, B</strong>) and produces <strong>Sum (S)</strong> and <strong>Carry (C)</strong>. Cannot accept a carry-in from a previous stage.</p>
+          <p class="font-mono text-xs sm:text-sm bg-white border border-purple-200 rounded-lg p-2.5 text-slate-900 font-semibold">
+            S = A &oplus; B &nbsp;&bull;&nbsp; C = A &middot; B
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-2">
+          <h3 class="font-bold text-sky-900">Full Adder (FA) &mdash; 3 Inputs, 2 Outputs</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Adds two bits plus a carry-in (<strong>A, B, C<sub>in</sub></strong>). Built using <strong>2 Half Adders + 1 OR gate</strong>.</p>
+          <p class="font-mono text-xs sm:text-sm bg-white border border-sky-200 rounded-lg p-2.5 text-slate-900 font-semibold">
+            S = A &oplus; B &oplus; C<sub>in</sub> &nbsp;&bull;&nbsp; C<sub>out</sub> = AB + C<sub>in</sub>(A &oplus; B)
+          </p>
+        </div>
+      </div>
+
+      <!-- Fig 3.1: Half Adder & Full Adder Block/Logic SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 175" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Half Adder logic circuit and Full Adder built from two Half Adders and an OR gate">
+          <!-- LEFT: Half Adder -->
+          <rect x="18" y="16" width="290" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="163" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Half Adder (HA)</text>
+          <!-- Inputs A, B -->
+          <text x="40" y="64" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a">A</text>
+          <text x="40" y="114" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a">B</text>
+          <line x1="56" y1="60" x2="148" y2="60" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="56" y1="110" x2="148" y2="110" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Taps -->
+          <circle cx="88" cy="60" r="3" fill="#0f172a"/>
+          <line x1="88" y1="60" x2="88" y2="122" stroke="#0f172a" stroke-width="1.4"/>
+          <line x1="88" y1="122" x2="148" y2="122" stroke="#0f172a" stroke-width="1.4"/>
+          <circle cx="106" cy="110" r="3" fill="#0f172a"/>
+          <line x1="106" y1="110" x2="106" y2="74" stroke="#0f172a" stroke-width="1.4"/>
+          <line x1="106" y1="74" x2="148" y2="74" stroke="#0f172a" stroke-width="1.4"/>
+          <!-- XOR gate -->
+          <path d="M 142 50 Q 152 67 142 84" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+          <path d="M 148 50 Q 158 67 148 84 Q 180 84 198 67 Q 180 50 148 50 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <line x1="198" y1="67" x2="232" y2="67" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="238" y="71" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#6d28d9">S = A&oplus;B</text>
+          <!-- AND gate -->
+          <path d="M 148 100 L 176 100 A 18 18 0 0 1 176 136 L 148 136 Z" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+          <line x1="194" y1="118" x2="232" y2="118" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="238" y="122" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1">C = AB</text>
+
+          <!-- RIGHT: Full Adder from 2 HAs -->
+          <rect x="330" y="16" width="412" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="536" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Full Adder = 2 Half Adders + 1 OR Gate</text>
+          <!-- HA1 -->
+          <rect x="380" y="54" width="76" height="54" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="418" y="85" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle">HA 1</text>
+          <text x="348" y="72" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">A</text>
+          <line x1="360" y1="68" x2="380" y2="68" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="348" y="96" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">B</text>
+          <line x1="360" y1="92" x2="380" y2="92" stroke="#0f172a" stroke-width="1.6"/>
+          <!-- HA2 -->
+          <rect x="502" y="54" width="76" height="54" rx="6" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="540" y="85" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#075985" text-anchor="middle">HA 2</text>
+          <line x1="456" y1="68" x2="502" y2="68" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="479" y="62" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6d28d9" text-anchor="middle">S1</text>
+          <!-- Cin -->
+          <text x="348" y="132" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626">Cin</text>
+          <polyline points="370,128 480,128 480,92 502,92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+          <!-- Sum out -->
+          <line x1="578" y1="68" x2="682" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="688" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#059669">Sum</text>
+          <!-- OR gate for Cout -->
+          <polyline points="456,92 468,92 468,140 618,140" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <polyline points="578,94 592,94 592,124 618,124" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <path d="M 614 114 Q 624 132 614 150 Q 646 150 662 132 Q 646 114 614 114 Z" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <line x1="662" y1="132" x2="682" y2="132" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="688" y="136" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#059669">Cout</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 3.1:</strong> Half Adder gate-level diagram (left) and Full Adder realized with two Half Adders and an OR gate (right).
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Half Subtractor & Full Subtractor -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Half Subtractor &amp; Full Subtractor
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <h3 class="font-bold text-slate-900">Half Subtractor (HS): A &minus; B</h3>
+          <p class="font-mono text-xs sm:text-sm text-slate-900 font-semibold">
+            Difference: D = A &oplus; B<br/>
+            Borrow: &nbsp;&nbsp;&nbsp;&nbsp;B<sub>out</sub> = A&prime; &middot; B
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <h3 class="font-bold text-slate-900">Full Subtractor (FS): A &minus; B &minus; B<sub>in</sub></h3>
+          <p class="font-mono text-xs sm:text-sm text-slate-900 font-semibold">
+            Difference: D = A &oplus; B &oplus; B<sub>in</sub><br/>
+            Borrow: &nbsp;&nbsp;&nbsp;&nbsp;B<sub>out</sub> = A&prime;B + B<sub>in</sub>(A &oplus; B)&prime;
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Bit Binary Adder-Subtractor -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        3. Unified 4-Bit Binary Adder-Subtractor
+      </h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        By feeding each <strong>B<sub>i</sub></strong> bit through an <strong>XOR gate</strong> controlled by a mode select line <strong>M</strong>, a single 4-bit ripple-carry Full Adder performs both addition and subtraction:
+      </p>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><strong>When M = 0 (Addition):</strong> <span class="font-mono font-semibold">B<sub>i</sub> &oplus; 0 = B<sub>i</sub></span> and <span class="font-mono font-semibold">C<sub>0</sub> = 0</span> &rarr; circuit computes <strong>A + B</strong>.</li>
+        <li><strong>When M = 1 (Subtraction):</strong> <span class="font-mono font-semibold">B<sub>i</sub> &oplus; 1 = B<sub>i</sub>&prime;</span> and <span class="font-mono font-semibold">C<sub>0</sub> = 1</span> &rarr; circuit computes <strong>A + B&prime; + 1 = A &minus; B</strong> (2&rsquo;s complement subtraction).</li>
+      </ul>
+
+      <!-- Fig 3.2: 4-bit Adder-Subtractor Block SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 740 165" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-bit unified Binary Adder-Subtractor using 4 Full Adders and XOR gates">
+          <!-- Mode line M -->
+          <text x="28" y="34" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#dc2626">M</text>
+          <line x1="44" y1="30" x2="670" y2="30" stroke="#dc2626" stroke-width="2"/>
+          <!-- FA3, FA2, FA1, FA0 -->
+          <!-- FA3 -->
+          <rect x="85" y="74" width="100" height="58" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="135" y="107" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">FA 3</text>
+          <text x="135" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">A3 &nbsp; B3&oplus;M</text>
+          <line x1="135" y1="30" x2="135" y2="52" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="135" y1="132" x2="135" y2="152" stroke="#059669" stroke-width="2"/>
+          <text x="135" y="162" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">S3</text>
+          <!-- Cout -->
+          <line x1="44" y1="103" x2="85" y2="103" stroke="#0284c7" stroke-width="2"/>
+          <text x="26" y="107" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">C4</text>
+
+          <!-- FA2 -->
+          <rect x="245" y="74" width="100" height="58" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="295" y="107" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">FA 2</text>
+          <text x="295" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">A2 &nbsp; B2&oplus;M</text>
+          <line x1="295" y1="30" x2="295" y2="52" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="295" y1="132" x2="295" y2="152" stroke="#059669" stroke-width="2"/>
+          <text x="295" y="162" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">S2</text>
+          <line x1="185" y1="103" x2="245" y2="103" stroke="#0284c7" stroke-width="2"/>
+          <text x="215" y="97" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0369a1" text-anchor="middle">C3</text>
+
+          <!-- FA1 -->
+          <rect x="405" y="74" width="100" height="58" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="455" y="107" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">FA 1</text>
+          <text x="455" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">A1 &nbsp; B1&oplus;M</text>
+          <line x1="455" y1="30" x2="455" y2="52" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="455" y1="132" x2="455" y2="152" stroke="#059669" stroke-width="2"/>
+          <text x="455" y="162" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">S1</text>
+          <line x1="345" y1="103" x2="405" y2="103" stroke="#0284c7" stroke-width="2"/>
+          <text x="375" y="97" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0369a1" text-anchor="middle">C2</text>
+
+          <!-- FA0 -->
+          <rect x="565" y="74" width="100" height="58" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="615" y="107" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">FA 0</text>
+          <text x="615" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">A0 &nbsp; B0&oplus;M</text>
+          <line x1="615" y1="30" x2="615" y2="52" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="615" y1="132" x2="615" y2="152" stroke="#059669" stroke-width="2"/>
+          <text x="615" y="162" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">S0</text>
+          <line x1="505" y1="103" x2="565" y2="103" stroke="#0284c7" stroke-width="2"/>
+          <text x="535" y="97" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0369a1" text-anchor="middle">C1</text>
+
+          <!-- M into C0 -->
+          <polyline points="670,30 695,30 695,103 665,103" fill="none" stroke="#dc2626" stroke-width="2"/>
+          <text x="712" y="107" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626">C0=M</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 3.2:</strong> 4-bit unified Binary Adder-Subtractor (M = 0 &rarr; Add; M = 1 &rarr; Subtract using 2&rsquo;s complement).
+        </p>
+      </div>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. How many Half Adders and OR gates are needed to build one Full Adder?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600"><strong>2 Half Adders</strong> and <strong>1 OR gate</strong>.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. In a 4-bit Adder-Subtractor, what happens when M = 1?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Each XOR gate inverts B<sub>i</sub> to B<sub>i</sub>&prime; (1&rsquo;s complement) and sets C<sub>0</sub> = 1, forming the 2&rsquo;s complement of B so the adder computes <strong>A &minus; B</strong>.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. Compare the Sum (S) of a Full Adder and Difference (D) of a Full Subtractor.</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Both share the exact same 3-input XOR expression: <strong>A &oplus; B &oplus; C<sub>in</sub></strong> (or B<sub>in</sub>). Only the carry-out and borrow-out expressions differ.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit2_ch3.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Unit II &mdash; Ch 2.3 (K-Maps)
+      </a>
+      <a href="unit3_ch2.html" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Next: Ch 3.2 (Decoders, Encoders, MUX &amp; DeMUX) &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>

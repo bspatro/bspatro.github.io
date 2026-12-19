@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 4.3: Asynchronous &amp; Synchronous Counters | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(244, 63, 94, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-300 hover:text-rose-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit IV &mdash; Ch 4.3: Asynchronous &amp; Synchronous Counters
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT IV &bull; CHAPTER 4.3</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Asynchronous &amp; Synchronous Counters
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on MOD-N ripple (asynchronous) counters, synchronous parallel counters, Ring and Johnson shift-register counters, propagation delay, and frequency division.
+      </p>
+    </section>
+
+    <!-- Section 1: Asynchronous (Ripple) vs Synchronous Counters -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Asynchronous (Ripple) vs. Synchronous Counters
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+          <h3 class="font-bold text-slate-900">Asynchronous (Ripple) Counter</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Only the <strong>first flip-flop (LSB)</strong> receives the external clock. Each subsequent flip-flop is clocked by the output (Q or Q&prime;) of the previous stage. Simple hardware, but cumulative propagation delay (<strong>n &middot; t<sub>pd</sub></strong>) limits maximum speed.</p>
+        </div>
+        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-rose-900">Synchronous Counter</h3>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>All flip-flops share the same external clock</strong> simultaneously. Combinational logic (AND gates) determines which flip-flops toggle on the next edge. No ripple delay, higher operating speed, and glitch-free decoding.</p>
+        </div>
+      </div>
+
+      <!-- Fig 4.4: 3-Bit Ripple Counter SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 165" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-bit Asynchronous Ripple Up-Counter using negative-edge-triggered T or JK flip-flops">
+          <!-- Logic 1 tie -->
+          <text x="65" y="34" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#059669">Logic 1</text>
+          <line x1="115" y1="30" x2="635" y2="30" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+          <!-- FF0 (LSB) -->
+          <rect x="115" y="54" width="110" height="72" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+          <text x="170" y="86" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#9f1239" text-anchor="middle">FF0 (LSB)</text>
+          <text x="170" y="103" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#be123c" text-anchor="middle">J0=K0=1</text>
+          <line x1="170" y1="30" x2="170" y2="54" stroke="#059669" stroke-width="1.6"/>
+          <!-- External CLK -->
+          <line x1="48" y1="90" x2="115" y2="90" stroke="#dc2626" stroke-width="2"/>
+          <circle cx="110" cy="90" r="3.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+          <polygon points="115,85 123,90 115,95" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="42" y="94" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="end">CLK</text>
+          <!-- Q0 output tap -->
+          <line x1="170" y1="126" x2="170" y2="144" stroke="#0284c7" stroke-width="2"/>
+          <text x="170" y="157" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">Q0</text>
+          <!-- Q0 -> CLK1 -->
+          <line x1="225" y1="90" x2="325" y2="90" stroke="#0284c7" stroke-width="2"/>
+          <text x="275" y="83" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">Q0</text>
+
+          <!-- FF1 -->
+          <rect x="325" y="54" width="110" height="72" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+          <text x="380" y="86" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#9f1239" text-anchor="middle">FF1</text>
+          <text x="380" y="103" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#be123c" text-anchor="middle">J1=K1=1</text>
+          <line x1="380" y1="30" x2="380" y2="54" stroke="#059669" stroke-width="1.6"/>
+          <circle cx="320" cy="90" r="3.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+          <polygon points="325,85 333,90 325,95" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+          <!-- Q1 output tap -->
+          <line x1="380" y1="126" x2="380" y2="144" stroke="#0284c7" stroke-width="2"/>
+          <text x="380" y="157" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">Q1</text>
+          <!-- Q1 -> CLK2 -->
+          <line x1="435" y1="90" x2="535" y2="90" stroke="#0284c7" stroke-width="2"/>
+          <text x="485" y="83" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">Q1</text>
+
+          <!-- FF2 (MSB) -->
+          <rect x="535" y="54" width="110" height="72" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+          <text x="590" y="86" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#9f1239" text-anchor="middle">FF2 (MSB)</text>
+          <text x="590" y="103" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#be123c" text-anchor="middle">J2=K2=1</text>
+          <line x1="590" y1="30" x2="590" y2="54" stroke="#059669" stroke-width="1.6"/>
+          <circle cx="530" cy="90" r="3.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+          <polygon points="535,85 543,90 535,95" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+          <!-- Q2 output tap -->
+          <line x1="590" y1="126" x2="590" y2="144" stroke="#0284c7" stroke-width="2"/>
+          <text x="590" y="157" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">Q2</text>
+
+          <!-- Frequency divider label -->
+          <text x="692" y="94" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">f_out = f/8</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 4.4:</strong> 3-bit Asynchronous (Ripple) MOD-8 Up-Counter using negative-edge-triggered JK flip-flops.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Counter Types Comparison -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Counter Comparison &amp; Shift-Register Counters
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">Counter Type (n FFs)</th>
+              <th class="py-2.5 px-3 font-semibold text-center">No. of States (MOD)</th>
+              <th class="py-2.5 px-3 font-semibold text-center">Max Delay</th>
+              <th class="py-2.5 px-3 font-semibold">Key Characteristic</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Ripple (Asynchronous)</td>
+              <td class="py-2.5 px-3 font-mono text-center">2<sup>n</sup></td>
+              <td class="py-2.5 px-3 font-mono text-center">n &middot; t<sub>pd</sub></td>
+              <td class="py-2.5 px-3">Cascaded clocks; slowest, simplest wiring</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Synchronous Binary</td>
+              <td class="py-2.5 px-3 font-mono text-center">2<sup>n</sup></td>
+              <td class="py-2.5 px-3 font-mono text-center">t<sub>pd</sub> + t<sub>AND</sub></td>
+              <td class="py-2.5 px-3">Common clock; fastest, no cumulative ripple</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Ring Counter</td>
+              <td class="py-2.5 px-3 font-mono text-center">n</td>
+              <td class="py-2.5 px-3 font-mono text-center">t<sub>pd</sub></td>
+              <td class="py-2.5 px-3">Q<sub>LSB</sub> fed back to D<sub>MSB</sub>; one-hot sequence</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Johnson (Twisted Ring)</td>
+              <td class="py-2.5 px-3 font-mono text-center">2n</td>
+              <td class="py-2.5 px-3 font-mono text-center">t<sub>pd</sub></td>
+              <td class="py-2.5 px-3">Q&prime;<sub>LSB</sub> fed back to D<sub>MSB</sub>; 2n states</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quick-Study Formula Box -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white space-y-4">
+      <h2 class="text-lg font-extrabold text-rose-300">Quick-Study Counter Formula Sheet</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-mono">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Flip-Flops Required for MOD-N</p>
+          <p class="text-white font-bold">2<sup>n&minus;1</sup> &lt; N &le; 2<sup>n</sup></p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Frequency Division (MOD-N)</p>
+          <p class="text-white font-bold">f<sub>out</sub> = f<sub>CLK</sub> / N</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Max Clock Freq. (Ripple Counter)</p>
+          <p class="text-white font-bold">f<sub>max</sub> &le; 1 / (n &middot; t<sub>pd</sub>)</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Unused States (MOD-N Binary)</p>
+          <p class="text-white font-bold">Unused = 2<sup>n</sup> &minus; N</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. How many flip-flops are required to build a MOD-10 (Decade / BCD) counter?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Since 2<sup>3</sup> = 8 &lt; 10 &le; 16 = 2<sup>4</sup>, you need <strong>4 flip-flops</strong> (with 6 unused states).</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. What is the difference between a 4-bit Ring counter and a 4-bit Johnson counter?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">A <strong>Ring counter</strong> feeds Q back to the input and has <strong>n = 4 states</strong>. A <strong>Johnson (twisted-ring) counter</strong> feeds Q&prime; back to the input and has <strong>2n = 8 states</strong>.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. If a 3-bit ripple counter uses flip-flops with t<sub>pd</sub> = 20 ns each, what is its maximum clock frequency?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Total delay = 3 &times; 20 ns = 60 ns &rArr; f<sub>max</sub> = 1 / (60 &times; 10<sup>&minus;9</sup>) &approx; <strong>16.67 MHz</strong>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit4_ch2.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Ch 4.2 (Shift Registers)
+      </a>
+      <a href="index.html" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Back to EC 10005 Syllabus Hub &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>

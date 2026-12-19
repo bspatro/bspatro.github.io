@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 4.1: Latches &amp; Flip-Flops | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(244, 63, 94, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-300 hover:text-rose-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit IV &mdash; Ch 4.1: Latches &amp; Flip-Flops
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT IV &bull; CHAPTER 4.1</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Latches &amp; Flip-Flops (SR, D, JK, Master-Slave, T)
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on level-triggered latches vs. edge-triggered flip-flops, characteristic equations, excitation tables, the JK race-around condition, and Master-Slave JK architecture.
+      </p>
+    </section>
+
+    <!-- Section 1: Latch vs Flip-Flop & Triggering Methods -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Latches vs. Flip-Flops &amp; Triggering Methods
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+          <h3 class="font-bold text-slate-900">Latch (Level-Triggered)</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Asynchronous or gated storage element that responds continuously to input changes whenever the <strong>Enable / Clock level</strong> is active (HIGH or LOW). Transparent during the active pulse.</p>
+        </div>
+        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-rose-900">Flip-Flop (Edge-Triggered)</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Synchronous 1-bit memory element that changes state <strong>only at the clock transition</strong>: rising edge (<strong>0 &rarr; 1</strong>, positive-edge triggered) or falling edge (<strong>1 &rarr; 0</strong>, negative-edge triggered).</p>
+        </div>
+      </div>
+
+      <!-- Fig 4.1: Standard Flip-Flop Symbols SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 170" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Block symbols for SR, D, JK, and T Flip-Flops with edge-triggered clock inputs">
+          <!-- SR Flip-Flop -->
+          <rect x="20" y="16" width="166" height="138" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="103" y="34" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">SR Flip-Flop</text>
+          <rect x="64" y="48" width="78" height="86" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+          <line x1="36" y1="68" x2="64" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="72" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#be123c">S</text>
+          <line x1="36" y1="91" x2="64" y2="91" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="64,86 73,91 64,96" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="42" y="87" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">CLK</text>
+          <line x1="36" y1="114" x2="64" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="72" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#be123c">R</text>
+          <line x1="142" y1="68" x2="170" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="134" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">Q</text>
+          <line x1="142" y1="114" x2="170" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="134" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">Q&prime;</text>
+
+          <!-- D Flip-Flop -->
+          <rect x="204" y="16" width="166" height="138" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="287" y="34" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">D Flip-Flop</text>
+          <rect x="248" y="48" width="78" height="86" rx="6" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8"/>
+          <line x1="220" y1="68" x2="248" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="256" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1">D</text>
+          <line x1="220" y1="112" x2="248" y2="112" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="248,107 257,112 248,117" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="226" y="108" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">CLK</text>
+          <line x1="326" y1="68" x2="354" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="318" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">Q</text>
+          <line x1="326" y1="114" x2="354" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="318" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">Q&prime;</text>
+
+          <!-- JK Flip-Flop -->
+          <rect x="388" y="16" width="166" height="138" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="471" y="34" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">JK Flip-Flop</text>
+          <rect x="432" y="48" width="78" height="86" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <line x1="404" y1="68" x2="432" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="440" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#047857">J</text>
+          <line x1="404" y1="91" x2="432" y2="91" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="432,86 441,91 432,96" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="410" y="87" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">CLK</text>
+          <line x1="404" y1="114" x2="432" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="440" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#047857">K</text>
+          <line x1="510" y1="68" x2="538" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="502" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">Q</text>
+          <line x1="510" y1="114" x2="538" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="502" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">Q&prime;</text>
+
+          <!-- T Flip-Flop -->
+          <rect x="572" y="16" width="168" height="138" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="656" y="34" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">T Flip-Flop</text>
+          <rect x="616" y="48" width="78" height="86" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+          <line x1="588" y1="68" x2="616" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="624" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#6d28d9">T</text>
+          <line x1="588" y1="112" x2="616" y2="112" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="616,107 625,112 616,117" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="594" y="108" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">CLK</text>
+          <line x1="694" y1="68" x2="722" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="686" y="72" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">Q</text>
+          <line x1="694" y1="114" x2="722" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="686" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">Q&prime;</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 4.1:</strong> Positive-edge-triggered block symbols for SR, D, JK, and T Flip-Flops.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Characteristic Equations & Truth Tables -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Flip-Flop Characteristic Equations &amp; Summary
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">Flip-Flop</th>
+              <th class="py-2.5 px-3 font-semibold">Characteristic Eq. (Q<sub>next</sub>)</th>
+              <th class="py-2.5 px-3 font-semibold">Behavior Highlights</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">SR Flip-Flop</td>
+              <td class="py-2.5 px-3 font-mono font-semibold">S + R&prime;Q &nbsp;(with S&middot;R = 0)</td>
+              <td class="py-2.5 px-3">00: Hold &bull; 01: Reset (0) &bull; 10: Set (1) &bull; 11: <strong>Invalid</strong></td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">D (Data/Delay)</td>
+              <td class="py-2.5 px-3 font-mono font-semibold">Q<sub>next</sub> = D</td>
+              <td class="py-2.5 px-3">Follows input D on active clock edge (used in registers)</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">JK Flip-Flop</td>
+              <td class="py-2.5 px-3 font-mono font-semibold">JQ&prime; + K&prime;Q</td>
+              <td class="py-2.5 px-3">00: Hold &bull; 01: Reset &bull; 10: Set &bull; 11: <strong>Toggle (Q&prime;)</strong></td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">T (Toggle)</td>
+              <td class="py-2.5 px-3 font-mono font-semibold">T &oplus; Q = TQ&prime; + T&prime;Q</td>
+              <td class="py-2.5 px-3">T = 0: Hold &bull; T = 1: Toggle (used in binary counters)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Race-Around Condition & Master-Slave JK Flip-Flop -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        3. Race-Around Condition &amp; Master-Slave JK Flip-Flop
+      </h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        In a <strong>level-triggered JK flip-flop</strong> with <strong>J = K = 1</strong>, if the clock pulse width (<strong>t<sub>p</sub></strong>) is longer than the propagation delay (<strong>t<sub>pd</sub></strong>), the output toggles multiple times uncontrollably within a single clock pulse. This is the <strong>race-around condition</strong>. It can be prevented by:
+      </p>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li>Using <strong>edge-triggered</strong> flip-flops (most common in modern ICs).</li>
+        <li>Using a <strong>Master-Slave JK flip-flop</strong> (two cascaded latches driven by inverted clocks: Master responds on CLK = 1, Slave copies on CLK = 0).</li>
+        <li>Keeping pulse width smaller than propagation delay (<span class="font-mono font-semibold">t<sub>p</sub> &lt; t<sub>pd</sub></span>), though this is impractical in general circuits.</li>
+      </ul>
+
+      <!-- Fig 4.2: Master-Slave JK Block Diagram SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 740 155" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Master-Slave JK Flip-Flop block diagram showing Master latch, Slave latch, and inverted clock">
+          <!-- Master FF -->
+          <rect x="135" y="28" width="155" height="84" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+          <text x="212" y="65" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#9f1239" text-anchor="middle">MASTER</text>
+          <text x="212" y="83" font-family="JetBrains Mono, monospace" font-size="10" fill="#be123c" text-anchor="middle">(Active CLK = 1)</text>
+          <!-- J, K Inputs -->
+          <line x1="78" y1="50" x2="135" y2="50" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="70" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">J</text>
+          <line x1="78" y1="90" x2="135" y2="90" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="70" y="94" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">K</text>
+
+          <!-- Slave FF -->
+          <rect x="425" y="28" width="155" height="84" rx="8" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="502" y="65" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#075985" text-anchor="middle">SLAVE</text>
+          <text x="502" y="83" font-family="JetBrains Mono, monospace" font-size="10" fill="#0369a1" text-anchor="middle">(Active CLK = 0)</text>
+
+          <!-- Connections Master -> Slave -->
+          <line x1="290" y1="50" x2="425" y2="50" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="357" y="44" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Qm (S)</text>
+          <line x1="290" y1="90" x2="425" y2="90" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="357" y="106" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Qm&prime; (R)</text>
+
+          <!-- Final Outputs -->
+          <line x1="580" y1="50" x2="640" y2="50" stroke="#059669" stroke-width="2"/>
+          <text x="648" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#065f46">Q</text>
+          <line x1="580" y1="90" x2="640" y2="90" stroke="#059669" stroke-width="2"/>
+          <text x="648" y="94" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#065f46">Q&prime;</text>
+
+          <!-- Clock & Inverter -->
+          <text x="70" y="138" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="end">CLK</text>
+          <line x1="78" y1="134" x2="340" y2="134" stroke="#dc2626" stroke-width="1.8"/>
+          <line x1="212" y1="134" x2="212" y2="112" stroke="#dc2626" stroke-width="1.8"/>
+          <circle cx="212" cy="134" r="3" fill="#dc2626"/>
+          <!-- NOT gate -->
+          <polygon points="340,124 340,144 360,134" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+          <circle cx="364" cy="134" r="3.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+          <polyline points="368,134 502,134 502,112" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 4.2:</strong> Master-Slave JK Flip-Flop architecture using complementary clock signals to avoid race-around.
+        </p>
+      </div>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. How do you convert a JK Flip-Flop into a T Flip-Flop and a D Flip-Flop?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600"><strong>JK &rarr; T:</strong> Tie both inputs together (<strong>J = K = T</strong>).<br/><strong>JK &rarr; D:</strong> Connect <strong>J = D</strong> and <strong>K = D&prime;</strong> (via an inverter).</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. What is the key difference between a latch and a flip-flop?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">A <strong>latch</strong> is level-triggered (responds throughout the active clock level), whereas a <strong>flip-flop</strong> is edge-triggered (updates only at a rising or falling clock edge).</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. Under what condition does the race-around condition occur in a JK flip-flop?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">In a level-triggered JK flip-flop when <strong>J = K = 1</strong> and the clock pulse width <strong>t<sub>p</sub></strong> exceeds the propagation delay <strong>t<sub>pd</sub></strong>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit3_ch2.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Unit III &mdash; Ch 3.2 (MUX &amp; Decoders)
+      </a>
+      <a href="unit4_ch2.html" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Next: Ch 4.2 (Shift Registers) &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>

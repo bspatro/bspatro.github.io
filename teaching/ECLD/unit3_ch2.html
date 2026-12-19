@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 3.2: Decoders, Priority Encoders, MUX &amp; DeMUX | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(168, 85, 247, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 hover:text-purple-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit III &mdash; Ch 3.2: Decoders, Priority Encoders, MUX &amp; DeMUX
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT III &bull; CHAPTER 3.2</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Decoders, Priority Encoders, MUX &amp; DeMUX
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on active-high and active-low 2&times;4 decoders, 4-to-2 priority encoders, 2:1 / 4:1 / 8:1 multiplexers (data selectors), and demultiplexers (data distributors).
+      </p>
+    </section>
+
+    <!-- Section 1: Decoders & Priority Encoders -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Decoders &amp; Priority Encoders
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-purple-200 bg-purple-50/40 p-4 space-y-2">
+          <h3 class="font-bold text-purple-900">Decoder (n-to-2<sup>n</sup> Line)</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Converts an <strong>n-bit binary input</strong> into <strong>2<sup>n</sup> mutually exclusive outputs</strong>. Used for memory address decoding and implementing SOP/POS Boolean functions.</p>
+          <p class="text-xs text-slate-700"><strong>Active-High 2&times;4:</strong> Selected output is <strong>1</strong> (others 0).<br/><strong>Active-Low 2&times;4:</strong> Selected output is <strong>0</strong> (others 1; built with NAND gates).</p>
+        </div>
+
+        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-2">
+          <h3 class="font-bold text-sky-900">Priority Encoder (2<sup>n</sup>-to-n Line)</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Performs the inverse of a decoder. If multiple inputs are active simultaneously, the encoder outputs the binary code of the <strong>highest-priority input</strong> (typically the highest index, e.g., D<sub>3</sub> &gt; D<sub>2</sub> &gt; D<sub>1</sub> &gt; D<sub>0</sub>).</p>
+          <p class="font-mono text-xs bg-white border border-sky-200 rounded-lg p-2 text-slate-900 font-semibold">
+            Y<sub>1</sub> = D<sub>3</sub> + D<sub>2</sub> &nbsp;&bull;&nbsp; Y<sub>0</sub> = D<sub>3</sub> + D<sub>2</sub>&prime;D<sub>1</sub> &nbsp;&bull;&nbsp; V = D<sub>3</sub>+D<sub>2</sub>+D<sub>1</sub>+D<sub>0</sub>
+          </p>
+        </div>
+      </div>
+
+      <!-- Fig 3.3: 2x4 Decoder & 4x2 Priority Encoder Block Diagrams SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 175" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2x4 Decoder and 4x2 Priority Encoder block diagrams">
+          <!-- LEFT: 2x4 Decoder -->
+          <rect x="20" y="16" width="340" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="190" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">2&times;4 Decoder (with Enable E)</text>
+          <rect x="130" y="50" width="120" height="90" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="190" y="92" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">2&times;4</text>
+          <text x="190" y="108" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">Decoder</text>
+          <!-- Inputs -->
+          <line x1="88" y1="74" x2="130" y2="74" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="82" y="78" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">A1</text>
+          <line x1="88" y1="104" x2="130" y2="104" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="82" y="108" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">A0</text>
+          <line x1="88" y1="128" x2="130" y2="128" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="82" y="132" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="end">E</text>
+          <!-- Outputs -->
+          <line x1="250" y1="64" x2="294" y2="64" stroke="#059669" stroke-width="1.8"/>
+          <text x="300" y="68" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46">Y0</text>
+          <line x1="250" y1="84" x2="294" y2="84" stroke="#059669" stroke-width="1.8"/>
+          <text x="300" y="88" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46">Y1</text>
+          <line x1="250" y1="104" x2="294" y2="104" stroke="#059669" stroke-width="1.8"/>
+          <text x="300" y="108" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46">Y2</text>
+          <line x1="250" y1="124" x2="294" y2="124" stroke="#059669" stroke-width="1.8"/>
+          <text x="300" y="128" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46">Y3</text>
+
+          <!-- RIGHT: 4x2 Priority Encoder -->
+          <rect x="400" y="16" width="340" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="570" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">4&times;2 Priority Encoder (D3 Highest)</text>
+          <rect x="510" y="50" width="120" height="90" rx="8" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="570" y="90" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#075985" text-anchor="middle">4&times;2 Priority</text>
+          <text x="570" y="106" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0369a1" text-anchor="middle">Encoder</text>
+          <!-- Inputs -->
+          <line x1="468" y1="64" x2="510" y2="64" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="462" y="68" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">D0</text>
+          <line x1="468" y1="84" x2="510" y2="84" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="462" y="88" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">D1</text>
+          <line x1="468" y1="104" x2="510" y2="104" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="462" y="108" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">D2</text>
+          <line x1="468" y1="124" x2="510" y2="124" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="462" y="128" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626" text-anchor="end">D3</text>
+          <!-- Outputs -->
+          <line x1="630" y1="74" x2="674" y2="74" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="680" y="78" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Y1</text>
+          <line x1="630" y1="100" x2="674" y2="100" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="680" y="104" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Y0</text>
+          <line x1="630" y1="124" x2="674" y2="124" stroke="#059669" stroke-width="1.8"/>
+          <text x="680" y="128" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46">V (Valid)</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 3.3:</strong> Block diagrams of an active-high 2&times;4 Decoder (left) and a 4&times;2 Priority Encoder (right).
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Multiplexers (MUX) & Demultiplexers (DeMUX) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Multiplexers (MUX) &amp; Demultiplexers (DeMUX)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-emerald-900">Multiplexer (MUX &mdash; Data Selector)</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Routes one of <strong>2<sup>n</sup> input lines</strong> to a <strong>single output</strong> using <strong>n select lines</strong> (e.g., 2:1 uses 1 select line, 4:1 uses 2, 8:1 uses 3). Also acts as a universal combinational logic block.</p>
+          <p class="font-mono text-xs bg-white border border-emerald-200 rounded-lg p-2 text-slate-900 font-semibold">
+            4:1 MUX: Y = S<sub>1</sub>&prime;S<sub>0</sub>&prime;I<sub>0</sub> + S<sub>1</sub>&prime;S<sub>0</sub>I<sub>1</sub> + S<sub>1</sub>S<sub>0</sub>&prime;I<sub>2</sub> + S<sub>1</sub>S<sub>0</sub>I<sub>3</sub>
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-amber-900">Demultiplexer (DeMUX &mdash; Data Distributor)</h3>
+          <p class="text-xs sm:text-sm text-slate-700">Routes a <strong>single data input (D<sub>in</sub>)</strong> to one of <strong>2<sup>n</sup> output lines</strong> chosen by <strong>n select lines</strong>. Structurally identical to a Decoder with an Enable input acting as the data line.</p>
+          <p class="font-mono text-xs bg-white border border-amber-200 rounded-lg p-2 text-slate-900 font-semibold">
+            1:4 DeMUX: Y<sub>0</sub> = S<sub>1</sub>&prime;S<sub>0</sub>&prime;D<sub>in</sub>, &nbsp; &hellip; &nbsp; Y<sub>3</sub> = S<sub>1</sub>S<sub>0</sub>D<sub>in</sub>
+          </p>
+        </div>
+      </div>
+
+      <!-- Fig 3.4: 4:1 MUX & 1:4 DeMUX SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 185" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4:1 Multiplexer and 1:4 Demultiplexer block diagrams">
+          <!-- LEFT: 4:1 MUX -->
+          <rect x="20" y="14" width="340" height="156" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="190" y="34" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">4:1 Multiplexer (Data Selector)</text>
+          <!-- Trapezoid -->
+          <polygon points="140,48 235,66 235,122 140,140" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="188" y="92" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#065f46" text-anchor="middle">4:1</text>
+          <text x="188" y="108" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">MUX</text>
+          <!-- Data inputs -->
+          <line x1="96" y1="62" x2="140" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="90" y="66" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">I0</text>
+          <line x1="96" y1="84" x2="140" y2="84" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="90" y="88" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">I1</text>
+          <line x1="96" y1="106" x2="140" y2="106" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="90" y="110" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">I2</text>
+          <line x1="96" y1="128" x2="140" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="90" y="132" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">I3</text>
+          <!-- Select lines -->
+          <line x1="172" y1="134" x2="172" y2="152" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="172" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">S1</text>
+          <line x1="204" y1="128" x2="204" y2="152" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="204" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">S0</text>
+          <!-- Output Y -->
+          <line x1="235" y1="94" x2="288" y2="94" stroke="#059669" stroke-width="2.2"/>
+          <text x="296" y="98" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#065f46">Y</text>
+
+          <!-- RIGHT: 1:4 DeMUX -->
+          <rect x="400" y="14" width="340" height="156" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="570" y="34" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">1:4 Demultiplexer (Distributor)</text>
+          <!-- Reverse trapezoid -->
+          <polygon points="520,66 615,48 615,140 520,122" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="568" y="92" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">1:4</text>
+          <text x="568" y="108" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">DeMUX</text>
+          <!-- Data input -->
+          <line x1="468" y1="94" x2="520" y2="94" stroke="#d97706" stroke-width="2.2"/>
+          <text x="460" y="98" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="end">Din</text>
+          <!-- Select lines -->
+          <line x1="552" y1="128" x2="552" y2="152" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="552" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">S1</text>
+          <line x1="584" y1="134" x2="584" y2="152" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="584" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">S0</text>
+          <!-- Outputs -->
+          <line x1="615" y1="62" x2="660" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="666" y="66" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">Y0</text>
+          <line x1="615" y1="84" x2="660" y2="84" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="666" y="88" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">Y1</text>
+          <line x1="615" y1="106" x2="660" y2="106" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="666" y="110" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">Y2</text>
+          <line x1="615" y1="128" x2="660" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="666" y="132" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">Y3</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 3.4:</strong> Block diagrams of a 4:1 Multiplexer (left) and a 1:4 Demultiplexer (right).
+        </p>
+      </div>
+    </section>
+
+    <!-- Quick Reference Summary Table -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white space-y-4">
+      <h2 class="text-lg font-extrabold text-purple-300">Quick-Study Summary Table</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead class="text-purple-200 border-b border-slate-700">
+            <tr>
+              <th class="py-2 pr-4 font-semibold">Block</th>
+              <th class="py-2 pr-4 font-semibold">Inputs</th>
+              <th class="py-2 pr-4 font-semibold">Outputs</th>
+              <th class="py-2 font-semibold">Select Lines</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-slate-300 font-mono">
+            <tr><td class="py-2 pr-4 font-sans font-semibold text-white">Decoder (n &times; 2<sup>n</sup>)</td><td class="py-2 pr-4">n</td><td class="py-2 pr-4">2<sup>n</sup></td><td class="py-2">&mdash; (Enable E)</td></tr>
+            <tr><td class="py-2 pr-4 font-sans font-semibold text-white">Encoder (2<sup>n</sup> &times; n)</td><td class="py-2 pr-4">2<sup>n</sup></td><td class="py-2 pr-4">n (+ Valid V)</td><td class="py-2">&mdash;</td></tr>
+            <tr><td class="py-2 pr-4 font-sans font-semibold text-white">MUX (2<sup>n</sup> : 1)</td><td class="py-2 pr-4">2<sup>n</sup></td><td class="py-2 pr-4">1</td><td class="py-2">n</td></tr>
+            <tr><td class="py-2 pr-4 font-sans font-semibold text-white">DeMUX (1 : 2<sup>n</sup>)</td><td class="py-2 pr-4">1</td><td class="py-2 pr-4">2<sup>n</sup></td><td class="py-2">n</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. How many select lines are required for an 8:1 MUX and a 1:16 DeMUX?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Since 2<sup>n</sup> = 8 &rArr; <strong>n = 3</strong> select lines for an 8:1 MUX. Since 2<sup>n</sup> = 16 &rArr; <strong>n = 4</strong> select lines for a 1:16 DeMUX.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. In a 4&times;2 priority encoder (D<sub>3</sub> highest), what is the output if D<sub>3</sub> = 0, D<sub>2</sub> = 1, D<sub>1</sub> = 1, D<sub>0</sub> = 1?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Because <strong>D<sub>2</sub></strong> has higher priority than D<sub>1</sub> and D<sub>0</sub>, the output is <strong>Y<sub>1</sub>Y<sub>0</sub> = 10<sub>2</sub></strong> (decimal 2), with Valid V = 1.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. How can a 2&times;4 decoder with an Enable input function as a 1:4 DeMUX?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Connect the decoder&rsquo;s <strong>Enable (E)</strong> pin as the single data input (D<sub>in</sub>) and use the address pins (A<sub>1</sub>, A<sub>0</sub>) as the select lines (S<sub>1</sub>, S<sub>0</sub>).</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit3_ch1.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Ch 3.1 (Adders &amp; Subtractors)
+      </a>
+      <a href="unit4_ch1.html" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Next: Unit IV &mdash; Ch 4.1 (Latches &amp; Flip-Flops) &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 2.3: Boolean Algebra, Canonical Forms &amp; K-Maps | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit II &mdash; Ch 2.3: Boolean Algebra, Canonical Forms &amp; K-Maps
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT II &bull; CHAPTER 2.3</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Boolean Algebra, Canonical Forms &amp; K-Maps
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on Boolean laws and De Morgan&rsquo;s theorems, SOP/POS canonical forms, minterm/maxterm notation, and 2-, 3-, and 4-variable Karnaugh map simplification with don&rsquo;t-care conditions.
+      </p>
+    </section>
+
+    <!-- Section 1: Boolean Algebra Laws & De Morgan's Theorems -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Essential Boolean Laws &amp; De Morgan&rsquo;s Theorems
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">Law / Theorem</th>
+              <th class="py-2.5 px-3 font-semibold">AND Form (Product)</th>
+              <th class="py-2.5 px-3 font-semibold">OR Form (Sum)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700 font-mono">
+            <tr class="bg-white"><td class="py-2 px-3 font-sans font-semibold text-slate-900">Identity</td><td class="py-2 px-3">A &middot; 1 = A</td><td class="py-2 px-3">A + 0 = A</td></tr>
+            <tr class="bg-slate-50"><td class="py-2 px-3 font-sans font-semibold text-slate-900">Null (Annulment)</td><td class="py-2 px-3">A &middot; 0 = 0</td><td class="py-2 px-3">A + 1 = 1</td></tr>
+            <tr class="bg-white"><td class="py-2 px-3 font-sans font-semibold text-slate-900">Idempotent</td><td class="py-2 px-3">A &middot; A = A</td><td class="py-2 px-3">A + A = A</td></tr>
+            <tr class="bg-slate-50"><td class="py-2 px-3 font-sans font-semibold text-slate-900">Complement</td><td class="py-2 px-3">A &middot; A&prime; = 0</td><td class="py-2 px-3">A + A&prime; = 1</td></tr>
+            <tr class="bg-white"><td class="py-2 px-3 font-sans font-semibold text-slate-900">Absorption</td><td class="py-2 px-3">A(A + B) = A</td><td class="py-2 px-3">A + AB = A</td></tr>
+            <tr class="bg-slate-50"><td class="py-2 px-3 font-sans font-semibold text-slate-900">Distributive</td><td class="py-2 px-3">A(B + C) = AB + AC</td><td class="py-2 px-3">A + BC = (A+B)(A+C)</td></tr>
+            <tr class="bg-white"><td class="py-2 px-3 font-sans font-semibold text-slate-900">Consensus</td><td class="py-2 px-3">(A+B)(A&prime;+C)(B+C) = (A+B)(A&prime;+C)</td><td class="py-2 px-3">AB + A&prime;C + BC = AB + A&prime;C</td></tr>
+            <tr class="bg-emerald-50/60"><td class="py-2 px-3 font-sans font-semibold text-emerald-900">De Morgan&rsquo;s Theorem</td><td class="py-2 px-3 font-bold text-emerald-800">(A &middot; B)&prime; = A&prime; + B&prime;</td><td class="py-2 px-3 font-bold text-emerald-800">(A + B)&prime; = A&prime; &middot; B&prime;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Canonical Forms (SOP & POS) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Canonical Forms: SOP (Minterms) &amp; POS (Maxterms)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-sky-900">Sum of Products (SOP) &mdash; Minterms (m<sub>i</sub>)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>Each minterm is a product (AND) term containing all variables; <strong>1 = uncomplemented (A)</strong>, <strong>0 = complemented (A&prime;)</strong>.</li>
+            <li>Represents all rows of the truth table where <strong>F = 1</strong>.</li>
+            <li>Notation: <span class="font-mono font-semibold">F(A, B, C) = &Sigma;m(1, 3, 5, 7)</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-purple-200 bg-purple-50/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-purple-900">Product of Sums (POS) &mdash; Maxterms (M<sub>i</sub>)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>Each maxterm is a sum (OR) term containing all variables; <strong>0 = uncomplemented (A)</strong>, <strong>1 = complemented (A&prime;)</strong>.</li>
+            <li>Represents all rows of the truth table where <strong>F = 0</strong>.</li>
+            <li>Notation: <span class="font-mono font-semibold">F(A, B, C) = &Pi;M(0, 2, 4, 6)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Karnaugh Maps (K-Maps) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        3. Karnaugh Map (K-Map) Simplification &amp; Don&rsquo;t-Care (d / X)
+      </h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        A <strong>Karnaugh Map (K-Map)</strong> arranges minterms in a <strong>Gray-code sequence</strong> (00, 01, 11, 10) so that adjacent cells (including wrap-around edges and corners) differ by only one variable:
+      </p>
+
+      <!-- Fig 2.4: 3-Variable & 4-Variable K-Map Layouts SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 245" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-variable and 4-variable Karnaugh Map cell numbering using Gray code">
+          <!-- 3-VARIABLE K-MAP -->
+          <text x="168" y="24" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">3-Variable K-Map (A, B, C)</text>
+          <!-- Diagonal label -->
+          <line x1="40" y1="42" x2="88" y2="76" stroke="#334155" stroke-width="1.5"/>
+          <text x="72" y="54" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">BC</text>
+          <text x="48" y="72" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">A</text>
+          <!-- Column headers -->
+          <text x="118" y="66" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">00</text>
+          <text x="178" y="66" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">01</text>
+          <text x="238" y="66" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">11</text>
+          <text x="298" y="66" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">10</text>
+          <!-- Row headers -->
+          <text x="74" y="106" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">0</text>
+          <text x="74" y="156" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">1</text>
+          <!-- Grid -->
+          <rect x="88" y="76" width="240" height="100" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="148" y1="76" x2="148" y2="176" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="208" y1="76" x2="208" y2="176" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="268" y1="76" x2="268" y2="176" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="88" y1="126" x2="328" y2="126" stroke="#94a3b8" stroke-width="1.2"/>
+          <!-- Example group highlight (m1, m3, m5, m7) -->
+          <rect x="154" y="82" width="108" height="88" rx="8" fill="#10b981" fill-opacity="0.14" stroke="#059669" stroke-width="2" stroke-dasharray="4 2"/>
+          <!-- Minterm numbers -->
+          <text x="118" y="106" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">m0</text>
+          <text x="178" y="106" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">m1 (1)</text>
+          <text x="238" y="106" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">m3 (1)</text>
+          <text x="298" y="106" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">m2</text>
+          <text x="118" y="156" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">m4</text>
+          <text x="178" y="156" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">m5 (1)</text>
+          <text x="238" y="156" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">m7 (1)</text>
+          <text x="298" y="156" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">m6</text>
+          <text x="208" y="200" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#059669" text-anchor="middle">Quad group &Sigma;m(1,3,5,7) = C</text>
+
+          <!-- 4-VARIABLE K-MAP -->
+          <text x="560" y="24" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">4-Variable K-Map (A, B, C, D)</text>
+          <line x1="392" y1="36" x2="440" y2="62" stroke="#334155" stroke-width="1.5"/>
+          <text x="424" y="45" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">CD</text>
+          <text x="400" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">AB</text>
+          <!-- Column headers -->
+          <text x="470" y="54" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">00</text>
+          <text x="530" y="54" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">01</text>
+          <text x="590" y="54" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">11</text>
+          <text x="650" y="54" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">10</text>
+          <!-- Row headers -->
+          <text x="422" y="84" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">00</text>
+          <text x="422" y="122" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">01</text>
+          <text x="422" y="160" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">11</text>
+          <text x="422" y="198" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">10</text>
+          <!-- Grid -->
+          <rect x="440" y="62" width="240" height="152" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="500" y1="62" x2="500" y2="214" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="560" y1="62" x2="560" y2="214" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="620" y1="62" x2="620" y2="214" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="440" y1="100" x2="680" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="440" y1="138" x2="680" y2="138" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="440" y1="176" x2="680" y2="176" stroke="#94a3b8" stroke-width="1.2"/>
+          <!-- Numbers -->
+          <text x="470" y="85" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">0</text>
+          <text x="530" y="85" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">1</text>
+          <text x="590" y="85" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">3</text>
+          <text x="650" y="85" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">2</text>
+          <text x="470" y="123" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">4</text>
+          <text x="530" y="123" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">5</text>
+          <text x="590" y="123" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">7</text>
+          <text x="650" y="123" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">6</text>
+          <text x="470" y="161" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">12</text>
+          <text x="530" y="161" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">13</text>
+          <text x="590" y="161" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">15</text>
+          <text x="650" y="161" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">14</text>
+          <text x="470" y="199" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">8</text>
+          <text x="530" y="199" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">9</text>
+          <text x="590" y="199" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">11</text>
+          <text x="650" y="199" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155" text-anchor="middle">10</text>
+          <text x="560" y="232" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Notice Gray-code order: 00 &rarr; 01 &rarr; 11 &rarr; 10</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 2.4:</strong> Standard 3-variable and 4-variable Karnaugh Map minterm layouts using Gray-code indexing.
+        </p>
+      </div>
+
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><strong>Grouping Rules:</strong> Form the <em>largest possible</em> rectangular groups of <strong>2<sup>k</sup></strong> adjacent 1s (1, 2, 4, 8, 16) for SOP (or 0s for POS). Overlapping groups are allowed; wrap-around across opposite edges and four corners is valid.</li>
+        <li><strong>Don&rsquo;t-Care Conditions (d or X):</strong> Include an X inside a group <em>only</em> if it helps form a larger power-of-2 group; otherwise leave it ungrouped.</li>
+      </ul>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. Why are K-map rows and columns ordered 00, 01, 11, 10 instead of binary 00, 01, 10, 11?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Gray-code ordering ensures adjacent cells differ by <strong>only one bit</strong>, allowing the variable that changes between them to cancel out directly when grouped.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. Simplify F(A, B, C) = &Sigma;m(1, 3, 5, 7) using a 3-variable K-map.</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Minterms 1, 3, 5, and 7 form a single quad covering columns 01 and 11 across both rows (A=0 and A=1). Both A and B cancel out, leaving <strong>F = C</strong>.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. If a 3-variable function is F = &Sigma;m(0, 2, 4, 6), what is its POS form?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">The missing indices (where F = 0) give the maxterms: <strong>F = &Pi;M(1, 3, 5, 7)</strong>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit2_ch2.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Ch 2.2 (Logic Gates &amp; Codes)
+      </a>
+      <a href="unit3_ch1.html" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Next: Unit III &mdash; Ch 3.1 (Adders &amp; Subtractors) &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>
