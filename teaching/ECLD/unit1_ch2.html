@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 1.2: P-N Junction Diode &amp; Equivalent Models | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(16, 185, 129, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit I &mdash; Ch 1.2: P-N Junction Diode &amp; Equivalent Models
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT I &bull; CHAPTER 1.2</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        P-N Junction Diode &amp; Equivalent Models
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on P-N junction operation, V-I characteristics, breakdown mechanisms, diode equation, static/dynamic resistance, and equivalent circuit models.
+      </p>
+    </section>
+
+    <!-- Section 1: Formation & Biasing -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Formation &amp; Biasing of a P-N Junction Diode
+      </h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><strong>Unbiased (V = 0):</strong> Majority carriers diffuse across the junction and recombine, leaving uncovered immobile ions that form a <strong>depletion region</strong> and built-in barrier potential (<strong>V<sub>0</sub> &approx; 0.7 V for Si</strong>, <strong>&approx; 0.3 V for Ge</strong>).</li>
+        <li><strong>Forward Bias (P to +, N to &minus;):</strong> External voltage opposes the barrier, narrowing the depletion region and allowing large exponential current flow once V &gt; V<sub>K</sub>.</li>
+        <li><strong>Reverse Bias (P to &minus;, N to +):</strong> External voltage reinforces the barrier, widening the depletion region; only a tiny minority-carrier saturation current (I<sub>S</sub>) flows.</li>
+      </ul>
+
+      <!-- Fig 1.4: P-N Junction Biasing SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 220" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="P-N junction under unbiased, forward bias, and reverse bias">
+          <!-- UNBIASED -->
+          <rect x="20" y="38" width="210" height="100" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+          <rect x="20" y="38" width="82" height="100" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+          <rect x="148" y="38" width="82" height="100" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+          <rect x="102" y="38" width="46" height="100" fill="#fef9c3" stroke="#ca8a04" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="61" y="62" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">P</text>
+          <text x="189" y="62" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1d4ed8" text-anchor="middle">N</text>
+          <text x="61" y="92" font-family="JetBrains Mono, monospace" font-size="12" fill="#dc2626" text-anchor="middle">+ + +</text>
+          <text x="61" y="114" font-family="JetBrains Mono, monospace" font-size="12" fill="#dc2626" text-anchor="middle">+ + +</text>
+          <text x="114" y="92" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">&minus;</text>
+          <text x="136" y="92" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">+</text>
+          <text x="114" y="114" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">&minus;</text>
+          <text x="136" y="114" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">+</text>
+          <text x="189" y="92" font-family="JetBrains Mono, monospace" font-size="12" fill="#2563eb" text-anchor="middle">&minus; &minus; &minus;</text>
+          <text x="189" y="114" font-family="JetBrains Mono, monospace" font-size="12" fill="#2563eb" text-anchor="middle">&minus; &minus; &minus;</text>
+          <text x="125" y="160" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">Unbiased (V = 0)</text>
+          <text x="125" y="177" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Normal depletion width</text>
+          <text x="125" y="193" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#92400e" text-anchor="middle">I = 0 (Equilibrium)</text>
+
+          <!-- FORWARD BIAS -->
+          <rect x="275" y="38" width="210" height="100" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+          <rect x="275" y="38" width="95" height="100" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+          <rect x="390" y="38" width="95" height="100" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+          <rect x="370" y="38" width="20" height="100" fill="#fef9c3" stroke="#ca8a04" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="322" y="62" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">P (+)</text>
+          <text x="438" y="62" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1d4ed8" text-anchor="middle">N (&minus;)</text>
+          <text x="322" y="92" font-family="JetBrains Mono, monospace" font-size="12" fill="#dc2626" text-anchor="middle">+ + &rarr;</text>
+          <text x="322" y="114" font-family="JetBrains Mono, monospace" font-size="12" fill="#dc2626" text-anchor="middle">+ + &rarr;</text>
+          <text x="438" y="92" font-family="JetBrains Mono, monospace" font-size="12" fill="#2563eb" text-anchor="middle">&larr; &minus; &minus;</text>
+          <text x="438" y="114" font-family="JetBrains Mono, monospace" font-size="12" fill="#2563eb" text-anchor="middle">&larr; &minus; &minus;</text>
+          <text x="380" y="160" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#15803d" text-anchor="middle">Forward Bias (V &gt; 0)</text>
+          <text x="380" y="177" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Narrow depletion width</text>
+          <text x="380" y="193" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#15803d" text-anchor="middle">Large current flows (mA)</text>
+
+          <!-- REVERSE BIAS -->
+          <rect x="530" y="38" width="210" height="100" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+          <rect x="530" y="38" width="60" height="100" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+          <rect x="680" y="38" width="60" height="100" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+          <rect x="590" y="38" width="90" height="100" fill="#fef9c3" stroke="#ca8a04" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="560" y="62" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">P (&minus;)</text>
+          <text x="710" y="62" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1d4ed8" text-anchor="middle">N (+)</text>
+          <text x="560" y="102" font-family="JetBrains Mono, monospace" font-size="12" fill="#dc2626" text-anchor="middle">&larr; +</text>
+          <text x="612" y="92" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">&minus; &minus;</text>
+          <text x="658" y="92" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">+ +</text>
+          <text x="612" y="114" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">&minus; &minus;</text>
+          <text x="658" y="114" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">+ +</text>
+          <text x="710" y="102" font-family="JetBrains Mono, monospace" font-size="12" fill="#2563eb" text-anchor="middle">&minus; &rarr;</text>
+          <text x="635" y="160" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#dc2626" text-anchor="middle">Reverse Bias (V &lt; 0)</text>
+          <text x="635" y="177" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Wide depletion width</text>
+          <text x="635" y="193" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#dc2626" text-anchor="middle">Tiny leakage Is (nA/&mu;A)</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 1.4:</strong> P-N junction depletion region behavior under unbiased, forward-biased, and reverse-biased conditions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: V-I Characteristics & Breakdown -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. V-I Characteristics &amp; Breakdown Mechanisms
+      </h2>
+
+      <!-- Fig 1.5: V-I Curve SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 700 280" class="w-full h-auto max-w-2xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="P-N junction diode V-I characteristic curve">
+          <defs>
+            <marker id="axisArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 Z" fill="#0f172a"/>
+            </marker>
+          </defs>
+          <!-- Grid lines -->
+          <rect x="40" y="20" width="620" height="230" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+          <!-- Axes -->
+          <line x1="60" y1="145" x2="640" y2="145" stroke="#0f172a" stroke-width="2" marker-end="url(#axisArr)"/>
+          <line x1="360" y1="245" x2="360" y2="30" stroke="#0f172a" stroke-width="2" marker-end="url(#axisArr)"/>
+          <text x="646" y="149" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0f172a">+VF (V)</text>
+          <text x="48" y="135" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569">&minus;VR</text>
+          <text x="368" y="34" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0f172a">+IF (mA)</text>
+          <text x="368" y="242" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569">&minus;IR (&mu;A / mA)</text>
+
+          <!-- Forward bias curve -->
+          <path d="M 360 145 Q 430 145 450 138 Q 470 128 485 48" fill="none" stroke="#16a34a" stroke-width="3"/>
+          <line x1="450" y1="145" x2="450" y2="138" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="455" y="162" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#15803d">VK (~0.7 V Si)</text>
+          <text x="540" y="75" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#15803d">Forward Bias Region</text>
+          <text x="540" y="92" font-family="Inter, sans-serif" font-size="11" fill="#475569">Exponential rise after knee</text>
+
+          <!-- Reverse bias curve -->
+          <path d="M 360 145 Q 250 154 170 156 Q 158 156 150 232" fill="none" stroke="#dc2626" stroke-width="3"/>
+          <line x1="168" y1="145" x2="168" y2="156" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="168" y="136" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">&minus;VBR</text>
+          <text x="258" y="172" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="middle">Tiny Is (leakage)</text>
+          <text x="110" y="210" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Breakdown</text>
+          <text x="110" y="225" font-family="Inter, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Region</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 1.5:</strong> Complete V-I characteristic curve of a P-N junction diode showing cut-in voltage (V<sub>K</sub>), reverse saturation current (I<sub>S</sub>), and breakdown voltage (V<sub>BR</sub>).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-2">
+          <h3 class="font-bold text-sky-900">Zener Breakdown (typically &lt; 5&ndash;6 V)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li>Occurs in <strong>heavily doped</strong> junctions with a very narrow depletion region.</li>
+            <li>Intense electric field directly breaks covalent bonds to generate electron-hole pairs (quantum tunneling).</li>
+            <li>Has a <strong>negative temperature coefficient</strong> (V<sub>Z</sub> decreases as T rises).</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-2">
+          <h3 class="font-bold text-amber-900">Avalanche Breakdown (typically &gt; 6 V)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li>Occurs in <strong>lightly doped</strong> junctions with a wide depletion region.</li>
+            <li>Accelerated minority carriers collide with lattice atoms, knocking loose more carriers (impact ionization / multiplication).</li>
+            <li>Has a <strong>positive temperature coefficient</strong> (V<sub>BR</sub> increases as T rises).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Equation, Resistance & Models -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        3. Diode Equation, Resistance &amp; Equivalent Circuit Models
+      </h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><strong>Shockley Diode Equation:</strong> <span class="font-mono font-semibold text-slate-900">I = I<sub>S</sub> (e<sup>V / (&eta;V<sub>T</sub>)</sup> &minus; 1)</span>, where &eta; is the ideality factor (&eta; = 1 for Ge, &eta; = 1 to 2 for Si) and V<sub>T</sub> = kT/q &approx; 26 mV at 300 K.</li>
+        <li><strong>Static (DC) Resistance:</strong> Ratio of DC voltage to DC current at an operating point: <span class="font-mono font-semibold text-slate-900">R<sub>D</sub> = V<sub>D</sub> / I<sub>D</sub></span>.</li>
+        <li><strong>Dynamic (AC) Resistance:</strong> Inverse slope of the V-I curve for small signals: <span class="font-mono font-semibold text-slate-900">r<sub>d</sub> = dV<sub>D</sub> / dI<sub>D</sub> &approx; &eta;V<sub>T</sub> / I<sub>D</sub></span>.</li>
+      </ul>
+
+      <!-- Fig 1.6: Diode Equivalent Models SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 155" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ideal, Practical, and Piecewise-Linear Diode Equivalent Circuit Models">
+          <!-- Model 1: Ideal -->
+          <rect x="18" y="18" width="220" height="105" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="128" y="40" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">1. Ideal Model</text>
+          <line x1="48" y1="78" x2="105" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="105" cy="78" r="3.5" fill="#0f172a"/>
+          <line x1="105" y1="78" x2="148" y2="62" stroke="#16a34a" stroke-width="2.5"/>
+          <circle cx="151" cy="78" r="3.5" fill="#0f172a"/>
+          <line x1="151" y1="78" x2="208" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <text x="128" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">Closed Switch (0 V drop)</text>
+
+          <!-- Model 2: Practical -->
+          <rect x="270" y="18" width="220" height="105" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="380" y="40" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. Practical Model</text>
+          <line x1="295" y1="78" x2="328" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <!-- Ideal diode symbol -->
+          <polygon points="328,67 328,89 348,78" fill="#dbeafe" stroke="#0284c7" stroke-width="2"/>
+          <line x1="348" y1="67" x2="348" y2="89" stroke="#0284c7" stroke-width="2"/>
+          <line x1="348" y1="78" x2="395" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <!-- Battery VK -->
+          <line x1="395" y1="64" x2="395" y2="92" stroke="#dc2626" stroke-width="2.5"/>
+          <line x1="406" y1="71" x2="406" y2="85" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="400" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">VK</text>
+          <line x1="406" y1="78" x2="462" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <text x="380" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">Ideal Diode + VK (0.7 V)</text>
+
+          <!-- Model 3: Piecewise-Linear -->
+          <rect x="522" y="18" width="220" height="105" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="632" y="40" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">3. Piecewise-Linear</text>
+          <line x1="540" y1="78" x2="562" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="562,68 562,88 579,78" fill="#dbeafe" stroke="#0284c7" stroke-width="2"/>
+          <line x1="579" y1="68" x2="579" y2="88" stroke="#0284c7" stroke-width="2"/>
+          <line x1="579" y1="78" x2="606" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <!-- Battery VK -->
+          <line x1="606" y1="64" x2="606" y2="92" stroke="#dc2626" stroke-width="2.5"/>
+          <line x1="616" y1="71" x2="616" y2="85" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="611" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">VK</text>
+          <line x1="616" y1="78" x2="638" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <!-- Resistor rf -->
+          <polyline points="638,78 643,70 651,86 659,70 667,86 675,70 680,78" fill="none" stroke="#7c3aed" stroke-width="2"/>
+          <text x="659" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="middle">rf</text>
+          <line x1="680" y1="78" x2="722" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <text x="632" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">Ideal + VK + rf (bulk res.)</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 1.6:</strong> Three standard equivalent circuit models of a forward-biased P-N junction diode.
+        </p>
+      </div>
+    </section>
+
+    <!-- Quick-Study Formula Box -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white space-y-4">
+      <h2 class="text-lg font-extrabold text-sky-300">Quick-Study Formula Sheet</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-mono">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Shockley Diode Equation</p>
+          <p class="text-white font-bold">I = I<sub>S</sub> (e<sup>V/(&eta;V<sub>T</sub>)</sup> &minus; 1)</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Thermal Voltage (at 300 K)</p>
+          <p class="text-white font-bold">V<sub>T</sub> = kT/q &approx; 26 mV</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Static (DC) Resistance</p>
+          <p class="text-white font-bold">R<sub>D</sub> = V<sub>D</sub> / I<sub>D</sub></p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Dynamic (AC) Resistance</p>
+          <p class="text-white font-bold">r<sub>d</sub> = dV<sub>D</sub>/dI<sub>D</sub> &approx; &eta;V<sub>T</sub> / I<sub>D</sub></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. Compare Zener breakdown and Avalanche breakdown mechanisms.</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Zener breakdown occurs in heavily doped, narrow junctions (&lt; 5&ndash;6 V) due to direct electric-field bond breaking and has a negative temperature coefficient. Avalanche breakdown occurs in lightly doped, wide junctions (&gt; 6 V) via carrier multiplication from collisions and has a positive temperature coefficient.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. Why is dynamic resistance (r<sub>d</sub>) smaller than static resistance (R<sub>D</sub>) in forward bias?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Above the knee voltage, the exponential V-I curve rises very steeply. The tangent slope (dI/dV) is much steeper than the chord slope from the origin (I/V), so r<sub>d</sub> is typically much smaller than R<sub>D</sub>.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. When is the practical diode model preferred over the ideal diode model?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Whenever the supply voltage is small or comparable to the barrier potential (0.7 V for Si / 0.3 V for Ge), including V<sub>K</sub> gives noticeably more accurate circuit currents and node voltages.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit1_ch1.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Ch 1.1 (Energy Bands)
+      </a>
+      <a href="unit1_ch3.html" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Next: Ch 1.3 (Rectifiers &amp; Filters) &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>
