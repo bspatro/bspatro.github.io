@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 1.1: Energy Bands &amp; Semiconductor Basics | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(16, 185, 129, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit I &mdash; Ch 1.1: Energy Bands &amp; Semiconductor Basics
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT I &bull; CHAPTER 1.1</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Energy Bands &amp; Semiconductor Basics
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on energy band theory, intrinsic and extrinsic semiconductors, carrier transport, mobility, resistivity, drift, and diffusion currents.
+      </p>
+    </section>
+
+    <!-- Section 1: Energy Band Theory -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Energy Band Theory &amp; Classification of Materials
+      </h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        In a crystalline solid, discrete atomic energy levels split into closely spaced continuous bands due to overlapping atomic orbitals:
+      </p>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><strong>Valence Band (VB):</strong> The highest energy band filled with valence electrons bound to atoms.</li>
+        <li><strong>Conduction Band (CB):</strong> The next higher band where electrons are free to move and conduct electric current.</li>
+        <li><strong>Forbidden Energy Gap (E<sub>g</sub>):</strong> The energy separation between the top of the valence band (E<sub>v</sub>) and bottom of the conduction band (E<sub>c</sub>): <span class="font-mono font-semibold text-slate-900">E<sub>g</sub> = E<sub>c</sub> &minus; E<sub>v</sub></span>.</li>
+      </ul>
+
+      <!-- DIAGRAM 1: Energy Bands Comparison -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 my-4 flex flex-col items-center">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Diagram 1.1: Energy Band Diagrams of Insulators, Semiconductors, and Conductors</p>
+        <div class="w-full max-w-2xl">
+          <svg viewBox="0 0 720 230" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+            <!-- Insulator -->
+            <g transform="translate(20, 10)">
+              <rect x="10" y="10" width="160" height="45" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+              <text x="90" y="37" fill="#991B1B" font-size="12" font-weight="bold" text-anchor="middle">Conduction Band (CB)</text>
+              <text x="90" y="75" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">Empty / Unoccupied</text>
+              
+              <!-- Gap arrow -->
+              <path d="M90 60 L90 140" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <polygon points="90,55 86,63 94,63" fill="#DC2626"/>
+              <polygon points="90,145 86,137 94,137" fill="#DC2626"/>
+              <text x="100" y="105" fill="#DC2626" font-size="11" font-weight="bold">E_g &gt; 5 eV</text>
+              
+              <rect x="10" y="145" width="160" height="45" rx="6" fill="#DCFCE7" stroke="#10B981" stroke-width="2"/>
+              <text x="90" y="172" fill="#065F46" font-size="12" font-weight="bold" text-anchor="middle">Valence Band (VB)</text>
+              <text x="90" y="210" fill="#0F766E" font-size="10" font-weight="600" text-anchor="middle">Full of Valence Electrons</text>
+              <text x="90" y="-2" fill="#1E293B" font-size="12" font-weight="bold" text-anchor="middle">INSULATOR</text>
+            </g>
+
+            <!-- Semiconductor -->
+            <g transform="translate(260, 10)">
+              <rect x="10" y="10" width="160" height="45" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+              <text x="90" y="37" fill="#991B1B" font-size="12" font-weight="bold" text-anchor="middle">Conduction Band (CB)</text>
+              <circle cx="50" cy="33" r="4" fill="#3B82F6"/>
+              <circle cx="130" cy="33" r="4" fill="#3B82F6"/>
+              <text x="90" y="75" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">Few electrons at 300 K</text>
+              
+              <!-- Gap arrow -->
+              <path d="M90 60 L90 140" stroke="#D97706" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <polygon points="90,55 86,63 94,63" fill="#D97706"/>
+              <polygon points="90,145 86,137 94,137" fill="#D97706"/>
+              <text x="100" y="105" fill="#D97706" font-size="11" font-weight="bold">E_g ≈ 1.1 eV (Si)</text>
+              
+              <rect x="10" y="145" width="160" height="45" rx="6" fill="#DCFCE7" stroke="#10B981" stroke-width="2"/>
+              <text x="90" y="172" fill="#065F46" font-size="12" font-weight="bold" text-anchor="middle">Valence Band (VB)</text>
+              <circle cx="45" cy="168" r="4" fill="none" stroke="#059669" stroke-width="1.5"/>
+              <circle cx="135" cy="168" r="4" fill="none" stroke="#059669" stroke-width="1.5"/>
+              <text x="90" y="210" fill="#0F766E" font-size="10" font-weight="600" text-anchor="middle">Leaves Holes in VB</text>
+              <text x="90" y="-2" fill="#1E293B" font-size="12" font-weight="bold" text-anchor="middle">SEMICONDUCTOR</text>
+            </g>
+
+            <!-- Conductor -->
+            <g transform="translate(500, 10)">
+              <rect x="10" y="25" width="160" height="70" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+              <rect x="10" y="70" width="160" height="70" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
+              
+              <text x="90" y="52" fill="#0369A1" font-size="12" font-weight="bold" text-anchor="middle">Conduction Band</text>
+              <text x="90" y="98" fill="#1E293B" font-size="11" font-weight="bold" text-anchor="middle">OVERLAP REGION</text>
+              <text x="90" y="125" fill="#475569" font-size="11" font-weight="bold" text-anchor="middle">Valence Band</text>
+              <text x="90" y="175" fill="#0369A1" font-size="10" font-weight="600" text-anchor="middle">E_g = 0 eV (Overlapped)</text>
+              <text x="90" y="210" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">Free Electrons Abundant</text>
+              <text x="90" y="-2" fill="#1E293B" font-size="12" font-weight="bold" text-anchor="middle">CONDUCTOR (METAL)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto pt-2">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">Property</th>
+              <th class="py-2.5 px-3 font-semibold">Conductor (Metal)</th>
+              <th class="py-2.5 px-3 font-semibold">Semiconductor</th>
+              <th class="py-2.5 px-3 font-semibold">Insulator</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Energy Gap (E<sub>g</sub>)</td>
+              <td class="py-2.5 px-3">0 eV (VB &amp; CB overlap)</td>
+              <td class="py-2.5 px-3">~0.7 eV (Ge), ~1.1 eV (Si)</td>
+              <td class="py-2.5 px-3">&gt; 5 eV (very large)</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Resistivity (&rho;)</td>
+              <td class="py-2.5 px-3">Very low (~10<sup>&minus;8</sup> &Omega;&middot;m)</td>
+              <td class="py-2.5 px-3">Moderate (10<sup>&minus;4</sup> to 10<sup>3</sup> &Omega;&middot;m)</td>
+              <td class="py-2.5 px-3">Very high (&gt; 10<sup>10</sup> &Omega;&middot;m)</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Temp. Coefficient</td>
+              <td class="py-2.5 px-3">Positive (R increases with T)</td>
+              <td class="py-2.5 px-3">Negative (R decreases with T)</td>
+              <td class="py-2.5 px-3">Negative</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Examples</td>
+              <td class="py-2.5 px-3">Copper (Cu), Aluminum (Al)</td>
+              <td class="py-2.5 px-3">Silicon (Si), Germanium (Ge), GaAs</td>
+              <td class="py-2.5 px-3">Glass, Mica, Diamond</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Intrinsic vs Extrinsic Semiconductors -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Intrinsic &amp; Extrinsic Semiconductors
+      </h2>
+
+      <!-- DIAGRAM 2: Semiconductor Crystal Lattice (Intrinsic, N-type, P-type) -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 my-4 flex flex-col items-center">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Diagram 1.2: Atomic Crystal Lattice Structures &amp; Doping Mechanisms</p>
+        <div class="w-full max-w-3xl">
+          <svg viewBox="0 0 760 210" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+            <!-- Intrinsic Silicon -->
+            <g transform="translate(10, 10)">
+              <text x="110" y="5" fill="#1E293B" font-size="11" font-weight="bold" text-anchor="middle">INTRINSIC SILICON (Pure)</text>
+              <!-- Bonds -->
+              <path d="M50 40 H170 M50 100 H170 M50 160 H170" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M50 40 V160 M110 40 V160 M170 40 V160" stroke="#94A3B8" stroke-width="1.5"/>
+              
+              <!-- Atoms -->
+              <circle cx="50" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="110" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="170" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <circle cx="50" cy="100" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="104" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="100" r="14" fill="#E2E8F0" stroke="#3B82F6" stroke-width="2"/>
+              <text x="110" y="104" fill="#1D4ED8" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="170" cy="100" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="104" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <circle cx="50" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="110" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="170" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <text x="110" y="195" fill="#475569" font-size="9" text-anchor="middle">All 4 valence electrons bound</text>
+            </g>
+
+            <!-- N-type (Pentavalent Doping) -->
+            <g transform="translate(265, 10)">
+              <text x="110" y="5" fill="#1E293B" font-size="11" font-weight="bold" text-anchor="middle">N-TYPE (Phosphorus +5 Doped)</text>
+              <!-- Bonds -->
+              <path d="M50 40 H170 M50 100 H170 M50 160 H170" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M50 40 V160 M110 40 V160 M170 40 V160" stroke="#94A3B8" stroke-width="1.5"/>
+              
+              <!-- Atoms -->
+              <circle cx="50" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="110" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="170" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <circle cx="50" cy="100" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="104" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="100" r="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+              <text x="110" y="104" fill="#1D4ED8" font-size="9" font-weight="bold" text-anchor="middle">P (+5)</text>
+              <circle cx="170" cy="100" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="104" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <!-- Extra electron -->
+              <circle cx="138" cy="80" r="4" fill="#EF4444"/>
+              <text x="155" y="73" fill="#DC2626" font-size="8" font-weight="bold">Free e&minus;</text>
+              <path d="M124 90 Q145 75 138 80" stroke="#EF4444" stroke-width="1" stroke-dasharray="2 2"/>
+
+              <circle cx="50" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="110" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="170" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <text x="110" y="195" fill="#2563EB" font-size="9" font-weight="bold" text-anchor="middle">Extra electron loosely bound</text>
+            </g>
+
+            <!-- P-type (Trivalent Doping) -->
+            <g transform="translate(520, 10)">
+              <text x="110" y="5" fill="#1E293B" font-size="11" font-weight="bold" text-anchor="middle">P-TYPE (Boron +3 Doped)</text>
+              <!-- Bonds -->
+              <path d="M50 40 H170 M50 100 H170 M50 160 H170" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M50 40 V160 M110 40 V160 M170 40 V160" stroke="#94A3B8" stroke-width="1.5"/>
+              
+              <!-- Atoms -->
+              <circle cx="50" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="110" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="170" cy="40" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="44" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <circle cx="50" cy="100" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="104" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="100" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+              <text x="110" y="104" fill="#B45309" font-size="9" font-weight="bold" text-anchor="middle">B (+3)</text>
+              <circle cx="170" cy="100" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="104" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <!-- Hole -->
+              <circle cx="135" cy="100" r="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+              <text x="153" y="115" fill="#D97706" font-size="8" font-weight="bold">Hole (h+)</text>
+
+              <circle cx="50" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="50" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="110" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="110" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+              <circle cx="170" cy="160" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <text x="170" y="164" fill="#334155" font-size="9" font-weight="bold" text-anchor="middle">Si</text>
+
+              <text x="110" y="195" fill="#D97706" font-size="9" font-weight="bold" text-anchor="middle">Missing bond creates hole</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <h3 class="font-bold text-slate-900">Intrinsic Semiconductor (Pure)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li>Chemically pure semiconductor crystal (e.g., pure Si or Ge).</li>
+            <li>At 0 K, behaves as an insulator. At room temperature, covalent bonds break to generate electron-hole pairs (EHPs).</li>
+            <li>Electron concentration equals hole concentration: <span class="font-mono font-semibold">n = p = n<sub>i</sub></span>.</li>
+            <li>Fermi level (E<sub>F</sub>) lies near the exact middle of the forbidden gap.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-2">
+          <h3 class="font-bold text-sky-900">Extrinsic Semiconductor (Doped)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li><strong>n-type (Donor doped):</strong> Doped with <em>pentavalent</em> impurities (Group V: P, As, Sb). Majority carriers: <strong>electrons</strong>; minority: holes. E<sub>F</sub> shifts closer to CB.</li>
+            <li><strong>p-type (Acceptor doped):</strong> Doped with <em>trivalent</em> impurities (Group III: B, Al, Ga, In). Majority carriers: <strong>holes</strong>; minority: electrons. E<sub>F</sub> shifts closer to VB.</li>
+            <li>Under thermal equilibrium, the <strong>Mass-Action Law</strong> holds: <span class="font-mono font-semibold">n &middot; p = n<sub>i</sub><sup>2</sup></span>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Carrier Transport -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        3. Carrier Transport: Mobility, Drift &amp; Diffusion
+      </h2>
+
+      <!-- DIAGRAM 3: Drift vs Diffusion Mechanics -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 my-4 flex flex-col items-center">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Diagram 1.3: Drift Current vs. Diffusion Current Mechanisms</p>
+        <div class="w-full max-w-2xl">
+          <svg viewBox="0 0 700 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+            <!-- DRIFT MECHANISM -->
+            <g transform="translate(10, 10)">
+              <rect x="0" y="15" width="310" height="120" rx="8" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/>
+              <text x="155" y="35" fill="#1E3A8A" font-size="12" font-weight="bold" text-anchor="middle">DRIFT (Under Electric Field E)</text>
+              
+              <!-- Electric Field Arrow -->
+              <path d="M40 55 H270" stroke="#2563EB" stroke-width="2"/>
+              <polygon points="275,55 265,51 265,59" fill="#2563EB"/>
+              <text x="155" y="50" fill="#2563EB" font-size="10" font-weight="bold" text-anchor="middle">Electric Field (E) &rarr;</text>
+
+              <!-- Hole Drift -->
+              <circle cx="80" cy="85" r="5" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+              <path d="M85 85 H125" stroke="#059669" stroke-width="1.5"/>
+              <polygon points="128,85 122,82 122,88" fill="#059669"/>
+              <text x="145" y="88" fill="#059669" font-size="9" font-weight="bold">Hole drift &rarr;</text>
+
+              <!-- Electron Drift -->
+              <circle cx="230" cy="110" r="5" fill="#DC2626"/>
+              <path d="M225 110 H185" stroke="#DC2626" stroke-width="1.5"/>
+              <polygon points="182,110 188,107 188,113" fill="#DC2626"/>
+              <text x="105" y="113" fill="#DC2626" font-size="9" font-weight="bold">&larr; Electron drift</text>
+              
+              <text x="155" y="150" fill="#334155" font-size="10" font-weight="bold" text-anchor="middle">v_d = &mu; &middot; E (Both currents add to the right)</text>
+            </g>
+
+            <!-- DIFFUSION MECHANISM -->
+            <g transform="translate(360, 10)">
+              <rect x="0" y="15" width="310" height="120" rx="8" fill="#F8FAFC" stroke="#10B981" stroke-width="1.5"/>
+              <text x="155" y="35" fill="#065F46" font-size="12" font-weight="bold" text-anchor="middle">DIFFUSION (Concentration Gradient)</text>
+
+              <!-- Gradient Graph -->
+              <path d="M40 115 L120 50 L270 115" stroke="#94A3B8" stroke-width="1"/>
+              <path d="M40 115 H270" stroke="#64748B" stroke-width="1.5"/>
+              <path d="M40 50 V115" stroke="#64748B" stroke-width="1.5"/>
+
+              <!-- Concentration profile -->
+              <path d="M50 55 Q90 55 240 110" stroke="#059669" stroke-width="2"/>
+              <text x="50" y="47" fill="#059669" font-size="9" font-weight="bold">High Conc. (n_0)</text>
+              <text x="210" y="125" fill="#64748B" font-size="9" font-weight="bold">Low Conc.</text>
+
+              <!-- Diffusion arrows -->
+              <path d="M90 75 H160" stroke="#059669" stroke-width="2"/>
+              <polygon points="165,75 157,71 157,79" fill="#059669"/>
+              <text x="125" y="70" fill="#059669" font-size="9" font-weight="bold">Carrier Flux &rarr;</text>
+              
+              <text x="155" y="150" fill="#334155" font-size="10" font-weight="bold" text-anchor="middle">J_diff = &plusmn; q &middot;
