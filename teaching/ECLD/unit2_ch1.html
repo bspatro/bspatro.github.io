@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 2.1: Number Systems, Signed Binary &amp; Complement Arithmetic | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit II &mdash; Ch 2.1: Number Systems &amp; Complement Arithmetic
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT II &bull; CHAPTER 2.1</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Number Systems, Signed Binary &amp; Complement Arithmetic
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on positional number systems, radix conversions, signed magnitude representation, and 1&rsquo;s &amp; 2&rsquo;s complement binary arithmetic.
+      </p>
+    </section>
+
+    <!-- Section 1: Number Systems & Base Conversions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Positional Number Systems &amp; Base Conversions
+      </h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Every positional number system is defined by its <strong>base (radix, r)</strong>, which specifies the number of unique digits used (from <strong>0</strong> to <strong>r &minus; 1</strong>) and the weight of each digit position (<span class="font-mono font-semibold">r<sup>i</sup></span>):
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">Number System</th>
+              <th class="py-2.5 px-3 font-semibold">Base (r)</th>
+              <th class="py-2.5 px-3 font-semibold">Allowed Digits / Symbols</th>
+              <th class="py-2.5 px-3 font-semibold">Example (= 26<sub>10</sub>)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Binary</td>
+              <td class="py-2.5 px-3 font-mono">2</td>
+              <td class="py-2.5 px-3 font-mono">0, 1</td>
+              <td class="py-2.5 px-3 font-mono">11010<sub>2</sub></td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Octal</td>
+              <td class="py-2.5 px-3 font-mono">8</td>
+              <td class="py-2.5 px-3 font-mono">0 &ndash; 7</td>
+              <td class="py-2.5 px-3 font-mono">32<sub>8</sub></td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Decimal</td>
+              <td class="py-2.5 px-3 font-mono">10</td>
+              <td class="py-2.5 px-3 font-mono">0 &ndash; 9</td>
+              <td class="py-2.5 px-3 font-mono">26<sub>10</sub></td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Hexadecimal</td>
+              <td class="py-2.5 px-3 font-mono">16</td>
+              <td class="py-2.5 px-3 font-mono">0 &ndash; 9, A &ndash; F</td>
+              <td class="py-2.5 px-3 font-mono">1A<sub>16</sub></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Fig 2.1: Base Conversion Flowchart SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 190" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binary, Octal, Decimal, and Hexadecimal conversion flowchart">
+          <defs>
+            <marker id="arrEm" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#059669"/>
+            </marker>
+            <marker id="arrBl" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/>
+            </marker>
+          </defs>
+
+          <!-- Decimal Box -->
+          <rect x="28" y="66" width="145" height="60" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <text x="100" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">Decimal (r=10)</text>
+          <text x="100" y="110" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">Human-readable</text>
+
+          <!-- Binary Box -->
+          <rect x="305" y="66" width="150" height="60" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="380" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle">Binary (r=2)</text>
+          <text x="380" y="110" font-family="JetBrains Mono, monospace" font-size="10" fill="#047857" text-anchor="middle">Digital Hardware</text>
+
+          <!-- Octal Box -->
+          <rect x="578" y="20" width="155" height="56" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+          <text x="655" y="45" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#075985" text-anchor="middle">Octal (r=8)</text>
+          <text x="655" y="62" font-family="JetBrains Mono, monospace" font-size="10" fill="#0369a1" text-anchor="middle">3-bit groups (2&sup3;)</text>
+
+          <!-- Hex Box -->
+          <rect x="578" y="116" width="155" height="56" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="655" y="141" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#5b21b6" text-anchor="middle">Hex (r=16)</text>
+          <text x="655" y="158" font-family="JetBrains Mono, monospace" font-size="10" fill="#6d28d9" text-anchor="middle">4-bit groups (2&#x2074;)</text>
+
+          <!-- Arrows Decimal <-> Binary -->
+          <line x1="175" y1="84" x2="300" y2="84" stroke="#059669" stroke-width="2" marker-end="url(#arrEm)"/>
+          <text x="238" y="76" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#065f46" text-anchor="middle">&divide;2 (int), &times;2 (frac)</text>
+
+          <line x1="302" y1="108" x2="177" y2="108" stroke="#0284c7" stroke-width="2" marker-end="url(#arrBl)"/>
+          <text x="238" y="124" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">Sum of d_i &times; 2^i</text>
+
+          <!-- Arrows Binary <-> Octal -->
+          <line x1="458" y1="82" x2="574" y2="52" stroke="#0284c7" stroke-width="2" marker-end="url(#arrBl)"/>
+          <text x="512" y="54" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">Group 3 bits</text>
+
+          <!-- Arrows Binary <-> Hex -->
+          <line x1="458" y1="112" x2="574" y2="142" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrEm)"/>
+          <text x="512" y="142" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">Group 4 bits</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 2.1:</strong> Quick-reference conversion map between Decimal, Binary, Octal, and Hexadecimal systems.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Signed Binary Representation -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Signed Binary Representation (n-bit Numbers)
+      </h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        In signed binary systems, the <strong>Most Significant Bit (MSB)</strong> denotes the sign: <strong>0 = Positive (+)</strong> and <strong>1 = Negative (&minus;)</strong>.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+          <h3 class="font-bold text-slate-900">Sign-Magnitude</h3>
+          <p class="text-xs text-slate-600">MSB is sign; remaining (n&minus;1) bits hold magnitude.</p>
+          <p class="font-mono text-xs text-slate-900 pt-1">+5 = <strong>0</strong>101<br/>&minus;5 = <strong>1</strong>101</p>
+          <p class="text-[11px] text-amber-700 font-semibold pt-1">Two zeros (+0 &amp; &minus;0)</p>
+        </div>
+
+        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-sky-900">1&rsquo;s Complement</h3>
+          <p class="text-xs text-slate-600">Invert every bit (0 &harr; 1) to negate a number.</p>
+          <p class="font-mono text-xs text-slate-900 pt-1">+5 = 0101<br/>&minus;5 = 1010</p>
+          <p class="text-[11px] text-amber-700 font-semibold pt-1">Two zeros (0000 &amp; 1111)</p>
+        </div>
+
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-emerald-900">2&rsquo;s Complement (Standard)</h3>
+          <p class="text-xs text-slate-600">Take 1&rsquo;s complement and add <strong>1</strong> to LSB.</p>
+          <p class="font-mono text-xs text-slate-900 pt-1">+5 = 0101<br/>&minus;5 = 1011</p>
+          <p class="text-[11px] text-emerald-700 font-semibold pt-1">Unique zero (0000)</p>
+        </div>
+      </div>
+
+      <!-- Fig 2.2: 8-bit Signed Representation Bar SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <svg viewBox="0 0 680 95" class="w-full h-auto max-w-2xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8-bit signed binary layout showing MSB sign bit and 7 magnitude or value bits">
+          <rect x="40" y="20" width="75" height="44" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="77" y="40" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle">b7 (MSB)</text>
+          <text x="77" y="56" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#991b1b" text-anchor="middle">Sign Bit</text>
+
+          <rect x="122" y="20" width="518" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="381" y="40" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle">b6 &nbsp; b5 &nbsp; b4 &nbsp; b3 &nbsp; b2 &nbsp; b1 &nbsp; b0 (LSB)</text>
+          <text x="381" y="56" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">Magnitude / Value Bits (7 bits)</text>
+
+          <text x="340" y="84" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">0 = Positive (+) &nbsp;&bull;&nbsp; 1 = Negative (&minus;) &nbsp;&bull;&nbsp; 8-bit 2&rsquo;s Complement Range: &minus;128 to +127</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-1">
+          <strong>Fig 2.2:</strong> Bit layout of an 8-bit signed binary integer.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Complement Arithmetic -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        3. Subtraction Using 1&rsquo;s &amp; 2&rsquo;s Complement Arithmetic
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <h3 class="font-bold text-slate-900">1&rsquo;s Complement Subtraction (A &minus; B)</h3>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>Find the 1&rsquo;s complement of <strong>B</strong> and add it to <strong>A</strong>.</li>
+            <li><strong>If end-around carry = 1:</strong> add the carry back to the LSB. Result is <strong>positive</strong>.</li>
+            <li><strong>If no carry (0):</strong> result is <strong>negative</strong>; take 1&rsquo;s complement and attach a &minus; sign.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2">
+          <h3 class="font-bold text-emerald-900">2&rsquo;s Complement Subtraction (A &minus; B)</h3>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>Find the 2&rsquo;s complement of <strong>B</strong> and add it to <strong>A</strong>.</li>
+            <li><strong>If end carry = 1:</strong> <strong>discard</strong> the carry. Result is <strong>positive</strong>.</li>
+            <li><strong>If no carry (0):</strong> result is <strong>negative</strong>; take 2&rsquo;s complement and attach a &minus; sign.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick-Study Formula Box -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white space-y-4">
+      <h2 class="text-lg font-extrabold text-emerald-300">Quick-Study Range &amp; Formula Sheet (n-bit Signed)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-mono">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Unsigned Binary Range</p>
+          <p class="text-white font-bold">0 &nbsp;to&nbsp; (2<sup>n</sup> &minus; 1)</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Sign-Magnitude &amp; 1&rsquo;s Comp. Range</p>
+          <p class="text-white font-bold">&minus;(2<sup>n&minus;1</sup> &minus; 1) &nbsp;to&nbsp; +(2<sup>n&minus;1</sup> &minus; 1)</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">2&rsquo;s Complement Range</p>
+          <p class="text-white font-bold">&minus;2<sup>n&minus;1</sup> &nbsp;to&nbsp; +(2<sup>n&minus;1</sup> &minus; 1)</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Overflow Condition (2&rsquo;s Comp.)</p>
+          <p class="text-white font-bold">Same-sign inputs &rarr; Opposite-sign sum</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. Why do modern computers use 2&rsquo;s complement instead of sign-magnitude or 1&rsquo;s complement?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">It has only <strong>one representation for zero</strong> (0000), eliminates end-around carry during subtraction, and allows the same adder circuit to perform both addition and subtraction.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. Convert (11010110)<sub>2</sub> to Octal and Hexadecimal.</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600"><strong>Hex (4-bit groups):</strong> 1101 0110 &rarr; <strong>D6<sub>16</sub></strong>.<br/><strong>Octal (3-bit groups):</strong> 011 010 110 &rarr; <strong>326<sub>8</sub></strong>.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. Find (9 &minus; 6) using 4-bit 2&rsquo;s complement arithmetic.</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">9 = 1001, 6 = 0110 &rarr; 2&rsquo;s comp of 6 = 1010. Add: 1001 + 1010 = 10011. Discard end carry 1 &rarr; <strong>0011<sub>2</sub> (+3)</strong>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit1_ch6.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Unit I &mdash; Ch 1.6 (Op-Amp)
+      </a>
+      <a href="unit2_ch2.html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Next: Ch 2.2 (Logic Gates &amp; Binary Codes) &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>

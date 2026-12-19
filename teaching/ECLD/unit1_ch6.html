@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 1.6: Operational Amplifiers (Op-Amp) &amp; Applications | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(16, 185, 129, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Unit I &mdash; Ch 1.6: Operational Amplifiers (Op-Amp) &amp; Applications
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Chapter Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-semibold mb-3">
+        <span>UNIT I &bull; CHAPTER 1.6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Operational Amplifiers (Op-Amp) &amp; Applications
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Concise lecture notes and quick-study key points on ideal vs. practical Op-Amp characteristics, the virtual ground concept, and core linear applications: inverting, non-inverting, summing, and differential amplifiers.
+      </p>
+    </section>
+
+    <!-- Section 1: Ideal vs Practical Op-Amp -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        1. Ideal vs. Practical Op-Amp Characteristics
+      </h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        An <strong>Operational Amplifier (Op-Amp)</strong> (e.g., IC 741) is a high-gain, directly coupled differential amplifier with two inputs (<strong>inverting V<sub>&minus;</sub></strong> and <strong>non-inverting V<sub>+</sub></strong>) and one output (<strong>V<sub>out</sub></strong>). In negative feedback, it satisfies two golden rules:
+      </p>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><strong>Zero Input Current:</strong> <span class="font-mono font-semibold text-slate-900">I<sub>+</sub> = I<sub>&minus;</sub> = 0</span> (due to infinite input impedance).</li>
+        <li><strong>Virtual Short / Virtual Ground:</strong> <span class="font-mono font-semibold text-slate-900">V<sub>+</sub> &approx; V<sub>&minus;</sub></span>. If the non-inverting terminal is grounded (V<sub>+</sub> = 0), then V<sub>&minus;</sub> is also at 0 V (<em>virtual ground</em>).</li>
+      </ul>
+
+      <div class="overflow-x-auto pt-2">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">Parameter</th>
+              <th class="py-2.5 px-3 font-semibold">Ideal Op-Amp</th>
+              <th class="py-2.5 px-3 font-semibold">Practical Op-Amp (e.g., IC 741)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Open-Loop Gain (A<sub>OL</sub>)</td>
+              <td class="py-2.5 px-3 font-mono">&infin;</td>
+              <td class="py-2.5 px-3 font-mono">~10<sup>5</sup> (2 &times; 10<sup>5</sup>)</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Input Impedance (R<sub>in</sub>)</td>
+              <td class="py-2.5 px-3 font-mono">&infin;</td>
+              <td class="py-2.5 px-3 font-mono">~2 M&Omega;</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Output Impedance (R<sub>out</sub>)</td>
+              <td class="py-2.5 px-3 font-mono">0 &Omega;</td>
+              <td class="py-2.5 px-3 font-mono">~75 &Omega;</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Bandwidth (BW)</td>
+              <td class="py-2.5 px-3 font-mono">&infin;</td>
+              <td class="py-2.5 px-3 font-mono">~1 MHz (unity-gain)</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">CMRR</td>
+              <td class="py-2.5 px-3 font-mono">&infin;</td>
+              <td class="py-2.5 px-3 font-mono">~90 dB</td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">Slew Rate (SR)</td>
+              <td class="py-2.5 px-3 font-mono">&infin;</td>
+              <td class="py-2.5 px-3 font-mono">~0.5 V/&mu;s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Inverting & Non-Inverting Amplifiers -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        2. Inverting &amp; Non-Inverting Amplifiers
+      </h2>
+
+      <!-- Fig 1.15: Inverting & Non-Inverting Op-Amp SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 215" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inverting and Non-Inverting Op-Amp circuit schematics">
+          <!-- INVERTING PANEL -->
+          <rect x="18" y="14" width="352" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="194" y="34" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">Inverting Amplifier (180&deg; Phase Shift)</text>
+
+          <!-- Feedback Rf -->
+          <line x1="150" y1="58" x2="295" y2="58" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="198" y="50" width="46" height="16" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="221" y="45" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">Rf</text>
+          <line x1="150" y1="58" x2="150" y2="104" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="295" y1="58" x2="295" y2="118" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- Input Vin + R1 -->
+          <text x="48" y="108" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0284c7">Vin</text>
+          <line x1="70" y1="104" x2="88" y2="104" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="88" y="96" width="40" height="16" rx="2" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="108" y="90" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">R1</text>
+          <line x1="128" y1="104" x2="180" y2="104" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="150" cy="104" r="3" fill="#0f172a"/>
+
+          <!-- Non-inverting to Ground -->
+          <line x1="155" y1="132" x2="180" y2="132" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="155" y1="132" x2="155" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="143" y1="154" x2="167" y2="154" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="147" y1="159" x2="163" y2="159" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- Op-amp triangle -->
+          <polygon points="180,82 180,154 260,118" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="190" y="108" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#dc2626">&minus;</text>
+          <text x="190" y="136" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#16a34a">+</text>
+
+          <!-- Output Vout -->
+          <line x1="260" y1="118" x2="318" y2="118" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="295" cy="118" r="3" fill="#0f172a"/>
+          <text x="323" y="122" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#15803d">Vout</text>
+          <text x="194" y="185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">Vout = &minus;(Rf / R1) &middot; Vin</text>
+
+          <!-- NON-INVERTING PANEL -->
+          <rect x="390" y="14" width="352" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="566" y="34" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">Non-Inverting Amplifier (0&deg; Phase Shift)</text>
+
+          <!-- Feedback Rf -->
+          <line x1="522" y1="58" x2="667" y2="58" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="570" y="50" width="46" height="16" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="593" y="45" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">Rf</text>
+          <line x1="522" y1="58" x2="522" y2="104" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="667" y1="58" x2="667" y2="118" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- R1 to ground -->
+          <line x1="460" y1="104" x2="552" y2="104" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="460" y="96" width="40" height="16" rx="2" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="480" y="90" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">R1</text>
+          <circle cx="522" cy="104" r="3" fill="#0f172a"/>
+          <line x1="460" y1="104" x2="438" y2="104" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="438" y1="104" x2="438" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="426" y1="154" x2="450" y2="154" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="430" y1="159" x2="446" y2="159" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- Vin to non-inverting -->
+          <text x="478" y="136" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0284c7" text-anchor="end">Vin</text>
+          <line x1="484" y1="132" x2="552" y2="132" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- Op-amp triangle -->
+          <polygon points="552,82 552,154 632,118" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="562" y="108" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#dc2626">&minus;</text>
+          <text x="562" y="136" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#16a34a">+</text>
+
+          <!-- Output Vout -->
+          <line x1="632" y1="118" x2="690" y2="118" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="667" cy="118" r="3" fill="#0f172a"/>
+          <text x="695" y="122" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#15803d">Vout</text>
+          <text x="566" y="185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">Vout = (1 + Rf / R1) &middot; Vin</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 1.15:</strong> Circuit diagrams and closed-loop output equations for inverting and non-inverting Op-Amp amplifiers.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Summing & Differential Amplifiers -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+        3. Summing &amp; Differential Amplifiers
+      </h2>
+
+      <!-- Fig 1.16: Summing & Differential SVG -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <svg viewBox="0 0 760 205" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Op-Amp Summing Amplifier and Differential Amplifier schematics">
+          <!-- SUMMING PANEL -->
+          <rect x="18" y="14" width="352" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="194" y="34" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">Inverting Summing Amplifier</text>
+          <!-- Inputs V1, V2 -->
+          <text x="46" y="88" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0284c7">V1</text>
+          <rect x="68" y="78" width="34" height="14" rx="2" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.6"/>
+          <text x="85" y="74" font-family="JetBrains Mono, monospace" font-size="9" fill="#0369a1" text-anchor="middle">R1</text>
+          <line x1="102" y1="85" x2="148" y2="85" stroke="#0f172a" stroke-width="1.6"/>
+
+          <text x="46" y="116" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0284c7">V2</text>
+          <rect x="68" y="106" width="34" height="14" rx="2" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.6"/>
+          <text x="85" y="102" font-family="JetBrains Mono, monospace" font-size="9" fill="#0369a1" text-anchor="middle">R2</text>
+          <line x1="102" y1="113" x2="148" y2="113" stroke="#0f172a" stroke-width="1.6"/>
+
+          <!-- Summing node -->
+          <line x1="148" y1="56" x2="148" y2="113" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="148" y1="99" x2="182" y2="99" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="148" cy="99" r="3" fill="#dc2626"/>
+
+          <!-- Rf -->
+          <line x1="148" y1="56" x2="294" y2="56" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="198" y="48" width="44" height="15" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.6"/>
+          <text x="220" y="44" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">Rf</text>
+          <line x1="294" y1="56" x2="294" y2="113" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- Non-inverting GND -->
+          <line x1="158" y1="127" x2="182" y2="127" stroke="#0f172a" stroke-width="1.6"/>
+          <line x1="158" y1="127" x2="158" y2="146" stroke="#0f172a" stroke-width="1.6"/>
+          <line x1="148" y1="146" x2="168" y2="146" stroke="#0f172a" stroke-width="2"/>
+
+          <!-- Op-amp -->
+          <polygon points="182,78 182,148 260,113" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="192" y="103" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#dc2626">&minus;</text>
+          <text x="192" y="131" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#16a34a">+</text>
+          <line x1="260" y1="113" x2="318" y2="113" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="323" y="117" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#15803d">Vout</text>
+          <text x="194" y="175" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Vout = &minus;Rf (V1/R1 + V2/R2)</text>
+
+          <!-- DIFFERENTIAL PANEL -->
+          <rect x="390" y="14" width="352" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="566" y="34" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">Differential Amplifier (Subtractor)</text>
+          <!-- V1 to - -->
+          <text x="418" y="103" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0284c7">V1</text>
+          <rect x="440" y="92" width="34" height="14" rx="2" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.6"/>
+          <text x="457" y="88" font-family="JetBrains Mono, monospace" font-size="9" fill="#0369a1" text-anchor="middle">R1</text>
+          <line x1="474" y1="99" x2="552" y2="99" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Rf -->
+          <line x1="518" y1="56" x2="664" y2="56" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="568" y="48" width="44" height="15" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.6"/>
+          <text x="590" y="44" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">Rf</text>
+          <line x1="518" y1="56" x2="518" y2="99" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="664" y1="56" x2="664" y2="113" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- V2 to + -->
+          <text x="418" y="131" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0284c7">V2</text>
+          <rect x="440" y="120" width="34" height="14" rx="2" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.6"/>
+          <text x="457" y="146" font-family="JetBrains Mono, monospace" font-size="9" fill="#0369a1" text-anchor="middle">R1</text>
+          <line x1="474" y1="127" x2="552" y2="127" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Rf to GND on + -->
+          <line x1="518" y1="127" x2="518" y2="152" stroke="#0f172a" stroke-width="1.6"/>
+          <rect x="526" y="134" width="12" height="18" rx="1" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.2" opacity="0"/>
+          <text x="504" y="144" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#6d28d9" text-anchor="end">Rf</text>
+          <line x1="508" y1="152" x2="528" y2="152" stroke="#0f172a" stroke-width="2"/>
+          <!-- Op-amp -->
+          <polygon points="552,78 552,148 630,113" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="562" y="103" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#dc2626">&minus;</text>
+          <text x="562" y="131" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#16a34a">+</text>
+          <line x1="630" y1="113" x2="688" y2="113" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="693" y="117" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#15803d">Vout</text>
+          <text x="566" y="175" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Vout = (Rf / R1) &middot; (V2 &minus; V1)</text>
+        </svg>
+        <p class="text-center text-xs font-medium text-slate-600 mt-2">
+          <strong>Fig 1.16:</strong> Inverting summing amplifier and matched differential amplifier (subtractor) circuits.
+        </p>
+      </div>
+    </section>
+
+    <!-- Quick-Study Formula Box -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white space-y-4">
+      <h2 class="text-lg font-extrabold text-sky-300">Quick-Study Formula Sheet</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-mono">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Inverting Amplifier</p>
+          <p class="text-white font-bold">V<sub>out</sub> = &minus;(R<sub>f</sub> / R<sub>1</sub>) &middot; V<sub>in</sub></p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Non-Inverting Amplifier (Buffer if R<sub>f</sub>=0)</p>
+          <p class="text-white font-bold">V<sub>out</sub> = (1 + R<sub>f</sub> / R<sub>1</sub>) &middot; V<sub>in</sub></p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Inverting Summing Amplifier</p>
+          <p class="text-white font-bold">V<sub>out</sub> = &minus;R<sub>f</sub>(V<sub>1</sub>/R<sub>1</sub> + V<sub>2</sub>/R<sub>2</sub> + &hellip;)</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+          <p class="text-slate-400 text-[11px] font-sans mb-1">Matched Differential Amplifier</p>
+          <p class="text-white font-bold">V<sub>out</sub> = (R<sub>f</sub> / R<sub>1</sub>) &middot; (V<sub>2</sub> &minus; V<sub>1</sub>)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Questions -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Quick Review Questions</h2>
+      <div class="space-y-3 text-sm text-slate-700">
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">1. What is meant by &ldquo;virtual ground&rdquo; in an inverting Op-Amp circuit?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Because open-loop gain A<sub>OL</sub> is extremely high and negative feedback keeps the output finite, the differential input voltage (V<sub>+</sub> &minus; V<sub>&minus;</sub>) is nearly 0 V. Since V<sub>+</sub> is tied to ground, V<sub>&minus;</sub> is held at ~0 V even though it is not physically connected to ground.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">2. Calculate the output voltage of an inverting amplifier with R<sub>1</sub> = 10 k&Omega;, R<sub>f</sub> = 100 k&Omega;, and V<sub>in</sub> = 0.2 V.</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">V<sub>out</sub> = &minus;(100 / 10) &times; 0.2 = <strong>&minus;2.0 V</strong>.</p>
+        </details>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+          <summary class="font-semibold text-slate-900">3. What is a voltage follower and what is its closed-loop gain?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">A non-inverting amplifier with R<sub>f</sub> = 0 (direct feedback) and R<sub>1</sub> = &infin;. Its closed-loop voltage gain is <strong>A<sub>v</sub> = 1</strong>, used as an impedance-matching buffer.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Chapter Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="unit1_ch5.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Previous: Ch 1.5 (JFET Fundamentals)
+      </a>
+      <a href="unit2_ch1.html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Next: Unit II &mdash; Ch 2.1 (Number Systems) &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2026 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+</body>
+</html>
