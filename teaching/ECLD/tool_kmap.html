@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool 2: Interactive K-Map Solver | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+    .kmap-cell {
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+    .kmap-cell:hover {
+      transform: scale(1.03);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Interactive Tool 2 &mdash; Karnaugh Map (K-Map) Solver
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-semibold mb-3">
+        <span>EC 10005 &bull; INTERACTIVE LAB TOOL 2</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Interactive K-Map Solver (2, 3 &amp; 4 Variables)
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Click any K-map cell to cycle <strong>0 &rarr; 1 &rarr; X (Don&rsquo;t Care)</strong>, or type minterms directly. Instantly generates simplified <strong>SOP (Sum of Products)</strong> or <strong>POS (Product of Sums)</strong> Boolean expressions with step-by-step grouping details using Quine&ndash;McCluskey minimization.
+      </p>
+    </section>
+
+    <!-- Controls & Quick Input -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        <div>
+          <label for="varCount" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Variables</label>
+          <select id="varCount" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="2">2 Variables (A, B)</option>
+            <option value="3">3 Variables (A, B, C)</option>
+            <option value="4" selected>4 Variables (A, B, C, D)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="formMode" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Output Form</label>
+          <select id="formMode" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="SOP" selected>SOP (Sum of Products / &Sigma;m)</option>
+            <option value="POS">POS (Product of Sums / &Pi;M)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="mintermInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Minterms (&Sigma;m)</label>
+          <input id="mintermInput" type="text" placeholder="e.g., 0,1,2,5,8,9,10"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label for="dontCareInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Don&rsquo;t Cares (&Sigma;d)</label>
+          <input id="dontCareInput" type="text" placeholder="e.g., 3,7"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button onclick="applyTextInputs()" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer">
+          Apply Minterms
+        </button>
+        <button onclick="fillAll(1)" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+          Fill All 1s
+        </button>
+        <button onclick="fillAll(0)" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+          Clear (All 0s)
+        </button>
+        <button onclick="loadExample()" type="button" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold transition cursor-pointer">
+          Load Example
+        </button>
+        <span class="text-xs text-slate-400 ml-auto hidden sm:inline">Tip: Click cells directly to cycle 0 &rarr; 1 &rarr; X</span>
+      </div>
+
+      <!-- K-Map Grid + Results Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
+        <!-- Left: Interactive K-Map Grid -->
+        <div class="lg:col-span-7 overflow-x-auto">
+          <div id="kmapContainer" class="inline-block min-w-full sm:min-w-0 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6"></div>
+        </div>
+
+        <!-- Right: Simplified Output -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="exprLabel" class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Simplified SOP Expression</span>
+              <button onclick="copyExpr()" class="text-[11px] font-mono font-bold text-emerald-700 hover:underline cursor-pointer">Copy</button>
+            </div>
+            <p id="exprOutput" class="font-mono text-lg sm:text-xl font-extrabold text-slate-900 break-words leading-snug">F = 0</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs font-mono text-slate-700">
+            <p><strong class="font-sans text-slate-900">Canonical &Sigma;m:</strong> <span id="canonM">&mdash;</span></p>
+            <p><strong class="font-sans text-slate-900">Canonical &Pi;M:</strong> <span id="canonMax">&mdash;</span></p>
+            <p><strong class="font-sans text-slate-900">Don&rsquo;t Cares:</strong> <span id="canonD">&mdash;</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grouping Details Card -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold text-emerald-300">Essential Prime Implicants &amp; Group Breakdown</h2>
+        <span class="text-[11px] font-mono text-slate-400">Quine&ndash;McCluskey Minimizer</span>
+      </div>
+      <div id="groupsBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="index.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Back to EC 10005 Syllabus
+      </a>
+      <a href="unit2_ch3.html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Review Ch 2.3: K-Maps &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2027 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+  <script>
+    const VARS = ['A', 'B', 'C', 'D'];
+    const GRAY_1 = [0, 1];
+    const GRAY_2 = [0, 1, 3, 2];
+    const GRAY_LABELS_1 = ['0', '1'];
+    const GRAY_LABELS_2 = ['00', '01', '11', '10'];
+    const GROUP_COLORS = [
+      'border-emerald-400 bg-emerald-500/15 text-emerald-300',
+      'border-sky-400 bg-sky-500/15 text-sky-300',
+      'border-purple-400 bg-purple-500/15 text-purple-300',
+      'border-amber-400 bg-amber-500/15 text-amber-300',
+      'border-rose-400 bg-rose-500/15 text-rose-300',
+      'border-cyan-400 bg-cyan-500/15 text-cyan-300'
+    ];
+
+    let numVars = 4;
+    let cells = new Array(16).fill(0); // 0, 1, or 'X'
+
+    function getDims(n) {
+      if (n === 2) return { rowBits: 1, colBits: 1, rowGray: GRAY_1, colGray: GRAY_1, rowLabels: GRAY_LABELS_1, colLabels: GRAY_LABELS_1, rowName: 'A', colName: 'B' };
+      if (n === 3) return { rowBits: 1, colBits: 2, rowGray: GRAY_1, colGray: GRAY_2, rowLabels: GRAY_LABELS_1, colLabels: GRAY_LABELS_2, rowName: 'A', colName: 'BC' };
+      return { rowBits: 2, colBits: 2, rowGray: GRAY_2, colGray: GRAY_2, rowLabels: GRAY_LABELS_2, colLabels: GRAY_LABELS_2, rowName: 'AB', colName: 'CD' };
+    }
+
+    function renderGrid() {
+      const { rowGray, colGray, rowLabels, colLabels, rowName, colName, colBits } = getDims(numVars);
+      const container = document.getElementById('kmapContainer');
+
+      let html = `<table class="border-collapse mx-auto font-mono text-sm">`;
+      html += `<thead><tr>`;
+      html += `<th class="p-2 text-xs text-slate-500 border-b-2 border-r-2 border-slate-300 text-center">${rowName} \\ ${colName}</th>`;
+      for (let c = 0; c < colGray.length; c++) {
+        html += `<th class="px-4 py-2 text-xs font-extrabold text-sky-700 border-b-2 border-slate-300 text-center">${colLabels[c]}</th>`;
+      }
+      html += `</tr></thead><tbody>`;
+
+      for (let r = 0; r < rowGray.length; r++) {
+        html += `<tr>`;
+        html += `<th class="px-3 py-2 text-xs font-extrabold text-sky-700 border-r-2 border-slate-300 text-center">${rowLabels[r]}</th>`;
+        for (let c = 0; c < colGray.length; c++) {
+          const idx = (rowGray[r] << colBits) | colGray[c];
+          const val = cells[idx];
+          let cls = 'bg-white text-slate-400 border-slate-200';
+          if (val === 1) cls = 'bg-emerald-50 text-emerald-700 border-emerald-400 font-extrabold';
+          if (val === 'X') cls = 'bg-amber-50 text-amber-700 border-amber-400 font-extrabold';
+          html += `<td class="p-1">
+            <button type="button" onclick="toggleCell(${idx})"
+              class="kmap-cell relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl border-2 ${cls} flex items-center justify-center text-lg shadow-sm cursor-pointer">
+              <span>${val}</span>
+              <span class="absolute bottom-1 right-1.5 text-[9px] font-semibold text-slate-400">m${idx}</span>
+            </button>
+          </td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    function toggleCell(idx) {
+      if (cells[idx] === 0) cells[idx] = 1;
+      else if (cells[idx] === 1) cells[idx] = 'X';
+      else cells[idx] = 0;
+      syncInputsFromCells();
+      renderGrid();
+      solve();
+    }
+
+    function syncInputsFromCells() {
+      const m = [], d = [];
+      for (let i = 0; i < (1 << numVars); i++) {
+        if (cells[i] === 1) m.push(i);
+        else if (cells[i] === 'X') d.push(i);
+      }
+      document.getElementById('mintermInput').value = m.join(', ');
+      document.getElementById('dontCareInput').value = d.join(', ');
+    }
+
+    function parseList(str, maxVal) {
+      if (!str.trim()) return [];
+      return [...new Set(
+        str.split(/[\s,]+/)
+          .map(s => parseInt(s, 10))
+          .filter(n => !isNaN(n) && n >= 0 && n <= maxVal)
+      )].sort((a, b) => a - b);
+    }
+
+    function applyTextInputs() {
+      const maxVal = (1 << numVars) - 1;
+      const m = parseList(document.getElementById('mintermInput').value, maxVal);
+      const d = parseList(document.getElementById('dontCareInput').value, maxVal);
+      cells = new Array(1 << numVars).fill(0);
+      d.forEach(i => cells[i] = 'X');
+      m.forEach(i => cells[i] = 1);
+      renderGrid();
+      solve();
+    }
+
+    function fillAll(val) {
+      cells = new Array(1 << numVars).fill(val);
+      syncInputsFromCells();
+      renderGrid();
+      solve();
+    }
+
+    function loadExample() {
+      if (numVars === 2) cells = [1, 1, 0, 1];
+      else if (numVars === 3) cells = [0, 1, 0, 1, 0, 1, 'X', 1];
+      else {
+        cells = new Array(16).fill(0);
+        [0, 1, 2, 5, 8, 9, 10].forEach(i => cells[i] = 1);
+        [14].forEach(i => cells[i] = 'X');
+      }
+      syncInputsFromCells();
+      renderGrid();
+      solve();
+    }
+
+    // Quine-McCluskey minimizer (exact minimum SOP/POS)
+    function toPattern(num, n) {
+      return num.toString(2).padStart(n, '0');
+    }
+
+    function combine(p1, p2) {
+      let diff = 0, out = '';
+      for (let i = 0; i < p1.length; i++) {
+        if (p1[i] !== p2[i]) {
+          diff++;
+          out += '-';
+        } else {
+          out += p1[i];
+        }
+      }
+      return diff === 1 ? out : null;
+    }
+
+    function patternCovers(pat, num, n) {
+      const bin = toPattern(num, n);
+      for (let i = 0; i < n; i++) {
+        if (pat[i] !== '-' && pat[i] !== bin[i]) return false;
+      }
+      return true;
+    }
+
+    function minimize(targetOnes, dontCares, n) {
+      if (targetOnes.length === 0) return { implicants: [], isConst: 0 };
+      const allTerms = [...new Set([...targetOnes, ...dontCares])];
+      if (allTerms.length === (1 << n)) return { implicants: [], isConst: 1 };
+
+      let current = new Map();
+      allTerms.forEach(t => current.set(toPattern(t, n), new Set([t])));
+      const primes = new Map();
+
+      while (current.size > 0) {
+        const next = new Map();
+        const used = new Set();
+        const entries = [...current.entries()];
+
+        for (let i = 0; i < entries.length; i++) {
+          for (let j = i + 1; j < entries.length; j++) {
+            const c = combine(entries[i][0], entries[j][0]);
+            if (c) {
+              used.add(entries[i][0]);
+              used.add(entries[j][0]);
+              if (!next.has(c)) next.set(c, new Set());
+              entries[i][1].forEach(v => next.get(c).add(v));
+              entries[j][1].forEach(v => next.get(c).add(v));
+            }
+          }
+        }
+        for (const [pat, set] of entries) {
+          if (!used.has(pat)) primes.set(pat, set);
+        }
+        current = next;
+      }
+
+      // Filter primes that cover at least one target term
+      const piList = [...primes.entries()]
+        .map(([pat, set]) => ({
+          pat,
+          covered: targetOnes.filter(t => set.has(t)),
+          allCovered: [...set].sort((a, b) => a - b)
+        }))
+        .filter(p => p.covered.length > 0);
+
+      // Select Essential Prime Implicants
+      const uncovered = new Set(targetOnes);
+      const selected = [];
+      let changed = true;
+
+      while (changed && uncovered.size > 0) {
+        changed = false;
+        for (const t of [...uncovered]) {
+          const covering = piList.filter(p => p.covered.includes(t) && !selected.includes(p));
+          if (covering.length === 1) {
+            const epi = covering[0];
+            selected.push(epi);
+            epi.covered.forEach(v => uncovered.delete(v));
+            changed = true;
+          }
+        }
+      }
+
+      // Greedy cover for any remaining terms (prefers largest group / fewest literals)
+      while (uncovered.size > 0) {
+        piList.sort((a, b) => {
+          const ac = a.covered.filter(v => uncovered.has(v)).length;
+          const bc = b.covered.filter(v => uncovered.has(v)).length;
+          if (bc !== ac) return bc - ac;
+          const al = a.pat.split('').filter(x => x !== '-').length;
+          const bl = b.pat.split('').filter(x => x !== '-').length;
+          return al - bl;
+        });
+        const best = piList.find(p => p.covered.some(v => uncovered.has(v)) && !selected.includes(p));
+        if (!best) break;
+        selected.push(best);
+        best.covered.forEach(v => uncovered.delete(v));
+      }
+
+      return { implicants: selected, isConst: null };
+    }
+
+    function patternToSOP(pat) {
+      let term = '';
+      for (let i = 0; i < pat.length; i++) {
+        if (pat[i] === '1') term += VARS[i];
+        else if (pat[i] === '0') term += VARS[i] + '′';
+      }
+      return term || '1';
+    }
+
+    function patternToPOS(pat) {
+      const lits = [];
+      for (let i = 0; i < pat.length; i++) {
+        if (pat[i] === '0') lits.push(VARS[i]);
+        else if (pat[i] === '1') lits.push(VARS[i] + '′');
+      }
+      return lits.length ? `(${lits.join(' + ')})` : '0';
+    }
+
+    function solve() {
+      const mode = document.getElementById('formMode').value;
+      const ones = [], zeros = [], dcs = [];
+      for (let i = 0; i < (1 << numVars); i++) {
+        if (cells[i] === 1) ones.push(i);
+        else if (cells[i] === 0) zeros.push(i);
+        else dcs.push(i);
+      }
+
+      document.getElementById('canonM').textContent = ones.length ? `Σm(${ones.join(', ')})` : '—';
+      document.getElementById('canonMax').textContent = zeros.length ? `ΠM(${zeros.join(', ')})` : '—';
+      document.getElementById('canonD').textContent = dcs.length ? `Σd(${dcs.join(', ')})` : 'None';
+
+      const exprLabel = document.getElementById('exprLabel');
+      const exprOut = document.getElementById('exprOutput');
+      const groupsBox = document.getElementById('groupsBox');
+
+      if (mode === 'SOP') {
+        exprLabel.textContent = 'Simplified SOP Expression';
+        const res = minimize(ones, dcs, numVars);
+        if (res.isConst === 0) {
+          exprOut.textContent = 'F = 0';
+          groupsBox.innerHTML = `<div class="col-span-full text-slate-400 text-xs">No minterms (1s) selected. Output is constant 0.</div>`;
+        } else if (res.isConst === 1) {
+          exprOut.textContent = 'F = 1';
+          groupsBox.innerHTML = `<div class="col-span-full text-emerald-300 text-xs">All cells are 1 or X. Output is constant 1.</div>`;
+        } else {
+          const terms = res.implicants.map(p => patternToSOP(p.pat));
+          exprOut.textContent = `F = ${terms.join(' + ')}`;
+          groupsBox.innerHTML = res.implicants.map((p, idx) => {
+            const color = GROUP_COLORS[idx % GROUP_COLORS.length];
+            const size = 1 << p.pat.split('').filter(x => x === '-').length;
+            return `<div class="rounded-xl border ${color} p-3 space-y-1">
+              <div class="font-bold text-sm">Term ${idx + 1}: ${patternToSOP(p.pat)}</div>
+              <div class="text-[11px] opacity-90">Group size: ${size} (${p.pat})</div>
+              <div class="text-[11px] opacity-80">Cells: m(${p.allCovered.join(', ')})</div>
+            </div>`;
+          }).join('');
+        }
+      } else {
+        exprLabel.textContent = 'Simplified POS Expression';
+        const res = minimize(zeros, dcs, numVars);
+        if (res.isConst === 0) {
+          exprOut.textContent = 'F = 1';
+          groupsBox.innerHTML = `<div class="col-span-full text-emerald-300 text-xs">No maxterms (0s) selected. Output is constant 1.</div>`;
+        } else if (res.isConst === 1) {
+          exprOut.textContent = 'F = 0';
+          groupsBox.innerHTML = `<div class="col-span-full text-slate-400 text-xs">All cells are 0 or X. Output is constant 0.</div>`;
+        } else {
+          const terms = res.implicants.map(p => patternToPOS(p.pat));
+          exprOut.textContent = `F = ${terms.join(' · ')}`;
+          groupsBox.innerHTML = res.implicants.map((p, idx) => {
+            const color = GROUP_COLORS[idx % GROUP_COLORS.length];
+            const size = 1 << p.pat.split('').filter(x => x === '-').length;
+            return `<div class="rounded-xl border ${color} p-3 space-y-1">
+              <div class="font-bold text-sm">Factor ${idx + 1}: ${patternToPOS(p.pat)}</div>
+              <div class="text-[11px] opacity-90">Group size: ${size} (${p.pat})</div>
+              <div class="text-[11px] opacity-80">Cells: M(${p.allCovered.join(', ')})</div>
+            </div>`;
+          }).join('');
+        }
+      }
+    }
+
+    function copyExpr() {
+      const text = document.getElementById('exprOutput').textContent;
+      if (text) navigator.clipboard.writeText(text);
+    }
+
+    document.getElementById('varCount').addEventListener('change', (e) => {
+      numVars = parseInt(e.target.value, 10);
+      loadExample();
+    });
+    document.getElementById('formMode').addEventListener('change', solve);
+
+    // Initialize with 4-variable example
+    loadExample();
+  </script>
+</body>
+</html>
