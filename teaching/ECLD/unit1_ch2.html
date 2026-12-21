@@ -208,33 +208,27 @@
           <!-- Model 1: Ideal (Closed Switch) -->
           <rect x="18" y="18" width="220" height="105" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="128" y="40" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">1. Ideal Model</text>
-          <!-- Left lead wire -->
           <line x1="45" y1="78" x2="90" y2="78" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-          <!-- Left terminal dot -->
           <circle cx="90" cy="78" r="4" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
-          <!-- Closed switch bar (flat, touching both terminals) -->
           <line x1="90" y1="78" x2="166" y2="78" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
-          <!-- Right terminal dot -->
           <circle cx="166" cy="78" r="4" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
-          <!-- Right lead wire -->
           <line x1="166" y1="78" x2="211" y2="78" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
           <text x="128" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">CLOSED (ON)</text>
-          <text x="128" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle"> VD = 0 V &bull; Rf = 0 &Omega;</text>
+          <text x="128" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">V<tspan dy="3" font-size="7.5">D</tspan><tspan dy="-3" font-size="10.5"> = 0 V &bull; R</tspan><tspan dy="3" font-size="7.5">f</tspan><tspan dy="-3" font-size="10.5"> = 0 &Omega;</tspan></text>
 
           <!-- Model 2: Practical -->
           <rect x="270" y="18" width="220" height="105" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="380" y="40" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. Practical Model</text>
           <line x1="295" y1="78" x2="328" y2="78" stroke="#0f172a" stroke-width="2"/>
-          <!-- Ideal diode symbol -->
           <polygon points="328,67 328,89 348,78" fill="#dbeafe" stroke="#0284c7" stroke-width="2"/>
           <line x1="348" y1="67" x2="348" y2="89" stroke="#0284c7" stroke-width="2"/>
           <line x1="348" y1="78" x2="395" y2="78" stroke="#0f172a" stroke-width="2"/>
           <!-- Battery VK -->
           <line x1="395" y1="64" x2="395" y2="92" stroke="#dc2626" stroke-width="2.5"/>
           <line x1="406" y1="71" x2="406" y2="85" stroke="#dc2626" stroke-width="2.5"/>
-          <text x="400" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">VK</text>
+          <text x="400" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">V<tspan dy="2.5" font-size="7">K</tspan></text>
           <line x1="406" y1="78" x2="462" y2="78" stroke="#0f172a" stroke-width="2"/>
-          <text x="380" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">Ideal Diode + VK (0.7 V)</text>
+          <text x="380" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">Ideal Diode + V<tspan dy="3" font-size="7.5">K</tspan><tspan dy="-3" font-size="10.5"> (0.7 V)</tspan></text>
 
           <!-- Model 3: Piecewise-Linear -->
           <rect x="522" y="18" width="220" height="105" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -246,13 +240,13 @@
           <!-- Battery VK -->
           <line x1="606" y1="64" x2="606" y2="92" stroke="#dc2626" stroke-width="2.5"/>
           <line x1="616" y1="71" x2="616" y2="85" stroke="#dc2626" stroke-width="2.5"/>
-          <text x="611" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">VK</text>
+          <text x="611" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">V<tspan dy="2.5" font-size="7">K</tspan></text>
           <line x1="616" y1="78" x2="638" y2="78" stroke="#0f172a" stroke-width="2"/>
           <!-- Resistor rf -->
           <polyline points="638,78 643,70 651,86 659,70 667,86 675,70 680,78" fill="none" stroke="#7c3aed" stroke-width="2"/>
-          <text x="659" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="middle">rf</text>
+          <text x="659" y="59" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="middle">r<tspan dy="2.5" font-size="7">f</tspan></text>
           <line x1="680" y1="78" x2="722" y2="78" stroke="#0f172a" stroke-width="2"/>
-          <text x="632" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">Ideal + VK + rf (bulk res.)</text>
+          <text x="632" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">Ideal + V<tspan dy="3" font-size="7.5">K</tspan><tspan dy="-3" font-size="10.5"> + r</tspan><tspan dy="3" font-size="7.5">f</tspan><tspan dy="-3" font-size="10.5"> (bulk res.)</tspan></text>
         </svg>
         <p class="text-center text-xs font-medium text-slate-600 mt-2">
           <strong>Fig 1.6:</strong> Three standard equivalent circuit models of a forward-biased P-N junction diode.
