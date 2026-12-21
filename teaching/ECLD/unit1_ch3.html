@@ -315,85 +315,117 @@
         <li><strong>LC-&pi; (Pi) Filter:</strong> Combines an input shunt capacitor (C<sub>1</sub>), series inductor (L), and output shunt capacitor (C<sub>2</sub>) in a &pi;-shaped network to achieve the lowest ripple factor for steady DC loads.</li>
       </ul>
 
-      <!-- Fig 1.9: Overlapped Clipper/Filter Waveforms & Circuit with Zigzag RL -->
+     <!-- Fig 1.8 (or current Filter SVG): Shunt C, LC & LC-Pi Filters SVG -->
       <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-        <svg viewBox="0 0 760 205" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overlapped input and output waveforms and circuit with zigzag load resistor RL">
+        <svg viewBox="0 0 780 205" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shunt capacitor, LC choke-input, and LC-pi filter circuits">
 
-          <!-- ==================== 1. OVERLAPPED WAVEFORMS ==================== -->
-          <rect x="14" y="14" width="360" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="194" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">1. Overlapped Input &amp; Output Waveforms</text>
+          <!-- ==================== 1. SHUNT C FILTER ==================== -->
+          <rect x="10" y="10" width="242" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="131" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">1. Shunt C Filter</text>
 
-          <!-- Axes -->
-          <line x1="48" y1="108" x2="348" y2="108" stroke="#64748b" stroke-width="1.4"/>
-          <line x1="48" y1="54" x2="48" y2="156" stroke="#64748b" stroke-width="1.4"/>
-          <text x="355" y="111" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">t</text>
-          <text x="36" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">V</text>
+          <!-- Input & Return Rails -->
+          <line x1="28" y1="68" x2="226" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="28" y1="154" x2="226" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="48" y="61" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0284c7" text-anchor="middle">Rect. DC</text>
 
-          <!-- Input Waveform Vi (Dotted / Dashed Slate) -->
-          <path d="M48,108 Q83,46 118,108 T188,108 T258,108 T328,108"
-                fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- Shunt Capacitor C -->
+          <circle cx="116" cy="68" r="2.6" fill="#0f172a"/>
+          <line x1="116" y1="68" x2="116" y2="105" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="102" y1="105" x2="130" y2="105" stroke="#059669" stroke-width="2.6"/>
+          <line x1="102" y1="117" x2="130" y2="117" stroke="#059669" stroke-width="2.6"/>
+          <line x1="116" y1="117" x2="116" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="116" cy="154" r="2.6" fill="#0f172a"/>
+          <text x="86" y="115" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">C</text>
 
-          <!-- Output Waveform Vo (Solid Emerald, clipped at +Vref) -->
-          <!-- +ve half clipped at y=84; -ve half follows Vi -->
-          <path d="M48,108 L63,84 L103,84 L118,108 Q153,170 188,108 L203,84 L243,84 L258,108 Q293,170 328,108"
-                fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Load Resistor RL (Zigzag) -->
+          <circle cx="196" cy="68" r="2.6" fill="#0f172a"/>
+          <line x1="196" y1="68" x2="196" y2="83" stroke="#0f172a" stroke-width="1.8"/>
+          <polyline points="196,83 189,88 203,95 189,102 203,109 189,116 203,123 196,128" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+          <line x1="196" y1="128" x2="196" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="196" cy="154" r="2.6" fill="#0f172a"/>
+          <text x="220" y="115" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">R<tspan dy="2.5" font-size="7">L</tspan></text>
 
-          <!-- Clipping level reference line -->
-          <line x1="48" y1="84" x2="338" y2="84" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 3"/>
-          <text x="38" y="87" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#dc2626" text-anchor="end">V<tspan dy="2" font-size="6">r</tspan></text>
-
-          <!-- Legend -->
-          <line x1="68" y1="172" x2="96" y2="172" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="102" y="175" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#475569">Input V<tspan dy="2" font-size="7">i</tspan><tspan dy="-2" font-size="9.5"> (dotted)</tspan></text>
-
-          <line x1="208" y1="172" x2="236" y2="172" stroke="#059669" stroke-width="2.6"/>
-          <text x="242" y="175" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#059669">Output V<tspan dy="2" font-size="7">o</tspan><tspan dy="-2" font-size="9.5"> (solid)</tspan></text>
+          <text x="131" y="178" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">Charges to V<tspan dy="2" font-size="7">m</tspan><tspan dy="-2" font-size="9.5">; smooths peaks</tspan></text>
 
 
-          <!-- ==================== 2. CIRCUIT WITH ZIGZAG RL ==================== -->
-          <rect x="390" y="14" width="356" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="568" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">2. Circuit with Load Resistor R<tspan dy="2.5" font-size="8.5">L</tspan></text>
+          <!-- ==================== 2. LC (CHOKE-INPUT) FILTER ==================== -->
+          <rect x="269" y="10" width="242" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="390" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">2. LC (Choke-Input) Filter</text>
 
-          <!-- Input Terminals -->
-          <circle cx="430" cy="76" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-          <circle cx="430" cy="148" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-          <text x="415" y="80" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">V<tspan dy="2.5" font-size="7">i</tspan></text>
+          <!-- Input & Return Rails -->
+          <line x1="287" y1="68" x2="485" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="287" y1="154" x2="485" y2="154" stroke="#0f172a" stroke-width="1.8"/>
 
-          <!-- Top Rail with Series Resistor R -->
-          <line x1="433.5" y1="76" x2="482" y2="76" stroke="#0f172a" stroke-width="1.8"/>
-          <polyline points="482,76 487,68 495,84 503,68 511,84 519,68 524,76" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-          <text x="503" y="62" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0284c7" text-anchor="middle">R</text>
-          <line x1="524" y1="76" x2="652" y2="76" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Series Inductor L -->
+          <rect x="312" y="59" width="52" height="18" fill="#ffffff"/>
+          <path d="M312,68 C312,59 325,59 325,68 C325,59 338,59 338,68 C338,59 351,59 351,68 C351,59 364,59 364,68"
+                fill="none" stroke="#0284c7" stroke-width="2"/>
+          <text x="338" y="52" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">L</text>
 
-          <!-- Bottom Return Rail -->
-          <line x1="433.5" y1="148" x2="652" y2="148" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Shunt Capacitor C -->
+          <circle cx="408" cy="68" r="2.6" fill="#0f172a"/>
+          <line x1="408" y1="68" x2="408" y2="105" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="394" y1="105" x2="422" y2="105" stroke="#059669" stroke-width="2.6"/>
+          <line x1="394" y1="117" x2="422" y2="117" stroke="#059669" stroke-width="2.6"/>
+          <line x1="408" y1="117" x2="408" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="408" cy="154" r="2.6" fill="#0f172a"/>
+          <text x="382" y="115" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">C</text>
 
-          <!-- Diode Branch -->
-          <circle cx="576" cy="76" r="2.8" fill="#0f172a"/>
-          <line x1="576" y1="76" x2="576" y2="100" stroke="#0f172a" stroke-width="1.8"/>
-          <polygon points="566,100 586,100 576,118" fill="#dbeafe" stroke="#0284c7" stroke-width="1.8"/>
-          <line x1="566" y1="118" x2="586" y2="118" stroke="#0284c7" stroke-width="1.8"/>
-          <text x="556" y="114" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0284c7" text-anchor="end">D</text>
-          <line x1="576" y1="118" x2="576" y2="148" stroke="#0f172a" stroke-width="1.8"/>
-          <circle cx="576" cy="148" r="2.8" fill="#0f172a"/>
+          <!-- Load Resistor RL (Zigzag) -->
+          <circle cx="462" cy="68" r="2.6" fill="#0f172a"/>
+          <line x1="462" y1="68" x2="462" y2="83" stroke="#0f172a" stroke-width="1.8"/>
+          <polyline points="462,83 455,88 469,95 455,102 469,109 455,116 469,123 462,128" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+          <line x1="462" y1="128" x2="462" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="462" cy="154" r="2.6" fill="#0f172a"/>
+          <text x="486" y="115" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">R<tspan dy="2.5" font-size="7">L</tspan></text>
 
-          <!-- Zigzag Load Resistor RL -->
-          <circle cx="652" cy="76" r="2.8" fill="#0f172a"/>
-          <line x1="652" y1="76" x2="652" y2="90" stroke="#0f172a" stroke-width="1.8"/>
-          <polyline points="652,90 645,95 659,102 645,109 659,116 645,123 659,130 652,135" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
-          <line x1="652" y1="135" x2="652" y2="148" stroke="#0f172a" stroke-width="1.8"/>
-          <circle cx="652" cy="148" r="2.8" fill="#0f172a"/>
-          <text x="672" y="116" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="start">R<tspan dy="2.5" font-size="7">L</tspan></text>
+          <text x="390" y="178" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0284c7" text-anchor="middle">L blocks AC; C bypasses</text>
 
-          <!-- Output Voltage Vo Indicator -->
-          <line x1="652" y1="76" x2="706" y2="76" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="652" y1="148" x2="706" y2="148" stroke="#0f172a" stroke-width="1.5"/>
-          <circle cx="706" cy="76" r="3.5" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
-          <circle cx="706" cy="148" r="3.5" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
-          <text x="720" y="116" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#059669" text-anchor="middle">V<tspan dy="2.5" font-size="7.5">o</tspan></text>
+
+          <!-- ==================== 3. LC-PI (&Pi;) FILTER ==================== -->
+          <rect x="528" y="10" width="242" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="649" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">3. LC-&pi; (Pi) Filter</text>
+
+          <!-- Input & Return Rails -->
+          <line x1="546" y1="68" x2="744" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="546" y1="154" x2="744" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- Shunt Capacitor C1 -->
+          <circle cx="574" cy="68" r="2.6" fill="#0f172a"/>
+          <line x1="574" y1="68" x2="574" y2="105" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="562" y1="105" x2="586" y2="105" stroke="#059669" stroke-width="2.4"/>
+          <line x1="562" y1="117" x2="586" y2="117" stroke="#059669" stroke-width="2.4"/>
+          <line x1="574" y1="117" x2="574" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="574" cy="154" r="2.6" fill="#0f172a"/>
+          <text x="556" y="115" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#059669" text-anchor="middle">C<tspan dy="2" font-size="6.5">1</tspan></text>
+
+          <!-- Series Inductor L -->
+          <rect x="598" y="59" width="48" height="18" fill="#ffffff"/>
+          <path d="M598,68 C598,59 610,59 610,68 C610,59 622,59 622,68 C622,59 634,59 634,68 C634,59 646,59 646,68"
+                fill="none" stroke="#0284c7" stroke-width="2"/>
+          <text x="622" y="52" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">L</text>
+
+          <!-- Shunt Capacitor C2 -->
+          <circle cx="670" cy="68" r="2.6" fill="#0f172a"/>
+          <line x1="670" y1="68" x2="670" y2="105" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="658" y1="105" x2="682" y2="105" stroke="#059669" stroke-width="2.4"/>
+          <line x1="658" y1="117" x2="682" y2="117" stroke="#059669" stroke-width="2.4"/>
+          <line x1="670" y1="117" x2="670" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="670" cy="154" r="2.6" fill="#0f172a"/>
+          <text x="692" y="115" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#059669" text-anchor="middle">C<tspan dy="2" font-size="6.5">2</tspan></text>
+
+          <!-- Load Resistor RL (Zigzag) -->
+          <circle cx="722" cy="68" r="2.6" fill="#0f172a"/>
+          <line x1="722" y1="68" x2="722" y2="83" stroke="#0f172a" stroke-width="1.8"/>
+          <polyline points="722,83 715,88 729,95 715,102 729,109 715,116 729,123 722,128" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+          <line x1="722" y1="128" x2="722" y2="154" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="722" cy="154" r="2.6" fill="#0f172a"/>
+          <text x="745" y="115" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">R<tspan dy="2.5" font-size="7">L</tspan></text>
+
+          <text x="649" y="178" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">Lowest ripple for DC load</text>
         </svg>
         <p class="text-center text-xs font-medium text-slate-600 mt-2">
-          <strong>Fig 1.9:</strong> Overlapped input (dotted) vs. output (solid) waveforms and equivalent circuit with standard zigzag load resistor R<sub>L</sub>.
+          <strong>Filter Topologies:</strong> Shunt C, LC (choke-input), and LC-&pi; filters with zigzag load resistor R<sub>L</sub> and closed return loops.
         </p>
       </div>
     </section>
