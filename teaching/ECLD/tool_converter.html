@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool 1: Universal Number Base Converter | EC 10005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .academic-grid {
+      background-color: #09111e;
+      background-image:
+        radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-950 text-white py-4 px-6 shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>EC 10005 Syllabus</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <span class="font-bold text-sm sm:text-base tracking-tight hidden sm:inline">
+          Interactive Tool 1 &mdash; Universal Number Base Converter
+        </span>
+      </div>
+      <a href="../../index.html" class="text-xs font-semibold text-slate-300 hover:text-white transition hidden sm:inline">
+        Main Portal
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-grow w-full">
+
+    <!-- Hero Banner -->
+    <section class="academic-grid rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-semibold mb-3">
+        <span>EC 10005 &bull; INTERACTIVE LAB TOOL 1</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        Universal Number Base Converter
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+        Convert between <strong>Binary (Base-2)</strong>, <strong>Octal (Base-8)</strong>, <strong>Decimal (Base-10)</strong>, and <strong>Hexadecimal (Base-16)</strong> in real time&mdash;including fractional &amp; negative numbers, <strong>Gray Code</strong>, <strong>8421 BCD</strong>, <strong>Excess-3</strong>, and full step-by-step integer + fractional working.
+      </p>
+    </section>
+
+    <!-- Main Converter Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div>
+          <label for="inputBase" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Input Base</label>
+          <select id="inputBase" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="2" selected>Binary (Base 2)</option>
+            <option value="8">Octal (Base 8)</option>
+            <option value="10">Decimal (Base 10)</option>
+            <option value="16">Hexadecimal (Base 16)</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="inputVal" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Enter Value (supports negative &amp; fractional numbers)</label>
+          <div class="flex gap-2">
+            <input id="inputVal" type="text" value="11.011" placeholder="e.g., 11.011 or 42.625 or 2A.8"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button id="clearBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error message -->
+      <div id="errorBox" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs sm:text-sm font-semibold text-rose-700"></div>
+
+      <!-- Primary Base Outputs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Binary (2)</span>
+            <button onclick="copyText('outBin')" class="text-[10px] font-mono text-emerald-700 hover:underline cursor-pointer">Copy</button>
+          </div>
+          <p id="outBin" class="font-mono text-base font-extrabold text-slate-900 break-all">11.011</p>
+        </div>
+
+        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-800">Octal (8)</span>
+            <button onclick="copyText('outOct')" class="text-[10px] font-mono text-sky-700 hover:underline cursor-pointer">Copy</button>
+          </div>
+          <p id="outOct" class="font-mono text-base font-extrabold text-slate-900 break-all">3.3</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Decimal (10)</span>
+            <button onclick="copyText('outDec')" class="text-[10px] font-mono text-slate-700 hover:underline cursor-pointer">Copy</button>
+          </div>
+          <p id="outDec" class="font-mono text-base font-extrabold text-slate-900 break-all">3.375</p>
+        </div>
+
+        <div class="rounded-xl border border-purple-200 bg-purple-50/40 p-4 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800">Hexadecimal (16)</span>
+            <button onclick="copyText('outHex')" class="text-[10px] font-mono text-purple-700 hover:underline cursor-pointer">Copy</button>
+          </div>
+          <p id="outHex" class="font-mono text-base font-extrabold text-slate-900 break-all">3.6</p>
+        </div>
+      </div>
+
+      <!-- Digital Codes Row (for integer part) -->
+      <div class="border-t border-slate-100 pt-5 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Digital Codes (Integer Magnitude)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <span class="text-[11px] font-bold text-slate-500 uppercase">Gray Code</span>
+            <p id="outGray" class="font-mono text-sm font-bold text-slate-900 mt-1 break-all">10</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <span class="text-[11px] font-bold text-slate-500 uppercase">8421 BCD</span>
+            <p id="outBCD" class="font-mono text-sm font-bold text-slate-900 mt-1 break-all">0011</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <span class="text-[11px] font-bold text-slate-500 uppercase">Excess-3 Code</span>
+            <p id="outXS3" class="font-mono text-sm font-bold text-slate-900 mt-1 break-all">0110</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Working Card -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl text-white space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="stepsHeading" class="text-lg font-extrabold text-emerald-300">Step-by-Step Conversion Working</h2>
+        <span class="text-[11px] font-mono text-slate-400">Integer + Fractional</span>
+      </div>
+      <div id="stepsBox" class="font-mono text-xs sm:text-sm text-slate-200 bg-slate-800/70 border border-slate-700 rounded-xl p-4 whitespace-pre-wrap leading-relaxed"></div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="flex items-center justify-between gap-4 pt-2">
+      <a href="index.html" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold transition">
+        &larr; Back to EC 10005 Syllabus
+      </a>
+      <a href="unit2_ch1.html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Review Ch 2.1: Number Systems &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 space-y-1">
+    <p>&copy; 2027 Dr. B. Shivalal Patro. All rights reserved.</p>
+    <p>School of Electronics Engineering, KIIT Deemed to be University, Bhubaneswar</p>
+  </footer>
+
+  <script>
+    const inputBaseEl  = document.getElementById('inputBase');
+    const inputValEl   = document.getElementById('inputVal');
+    const errorBox     = document.getElementById('errorBox');
+    const stepsBox     = document.getElementById('stepsBox');
+    const stepsHeading = document.getElementById('stepsHeading');
+
+    const validRegex = {
+      2:  /^-?[01]+(\.[01]+)?$/,
+      8:  /^-?[0-7]+(\.[0-7]+)?$/,
+      10: /^-?[0-9]+(\.[0-9]+)?$/,
+      16: /^-?[0-9a-fA-F]+(\.[0-9a-fA-F]+)?$/
+    };
+
+    function parseToDecimal(str, base) {
+      const negative = str.startsWith('-');
+      const clean = negative ? str.slice(1) : str;
+      const [intStr, fracStr = ''] = clean.split('.');
+      const intVal = parseInt(intStr, base);
+      let fracVal = 0;
+      for (let i = 0; i < fracStr.length; i++) {
+        fracVal += parseInt(fracStr[i], base) / Math.pow(base, i + 1);
+      }
+      return { negative, intStr, fracStr, intVal, fracVal, total: (negative ? -1 : 1) * (intVal + fracVal) };
+    }
+
+    function formatInBase(intVal, fracVal, base, negative) {
+      const intPart = intVal.toString(base).toUpperCase();
+      if (fracVal === 0) return (negative && intVal !== 0 ? '-' : '') + intPart;
+      let f = fracVal;
+      let fracStr = '';
+      for (let i = 0; i < 8 && f > 1e-12; i++) {
+        f *= base;
+        const digit = Math.floor(f + 1e-12);
+        fracStr += digit.toString(base).toUpperCase();
+        f -= digit;
+      }
+      return (negative ? '-' : '') + intPart + '.' + fracStr;
+    }
+
+    function binaryToGray(binStr) {
+      if (!binStr || binStr === '0') return '0';
+      let g = binStr[0];
+      for (let i = 1; i < binStr.length; i++) {
+        g += (parseInt(binStr[i - 1], 10) ^ parseInt(binStr[i], 10)).toString();
+      }
+      return g;
+    }
+
+    function decimalToBCD(decInt, offset = 0) {
+      return decInt.toString().split('').map(d => {
+        const val = parseInt(d, 10) + offset;
+        return val.toString(2).padStart(4, '0');
+      }).join(' ');
+    }
+
+    function buildPositionalSteps(intStr, fracStr, base, negative) {
+      const lines = [];
+      const intTerms = [];
+      const intLen = intStr.length;
+      for (let i = 0; i < intLen; i++) {
+        const d = parseInt(intStr[i], base);
+        const p = intLen - 1 - i;
+        intTerms.push(`${d}×${base}^${p}`);
+      }
+      const intSum = parseInt(intStr, base);
+      lines.push(`1) Integer Part (${intStr})_${base} → Decimal:`);
+      lines.push(`   ${intTerms.join(' + ')} = ${intSum}`);
+
+      let fracSum = 0;
+      if (fracStr.length > 0) {
+        const fracTerms = [];
+        for (let i = 0; i < fracStr.length; i++) {
+          const d = parseInt(fracStr[i], base);
+          const p = -(i + 1);
+          fracSum += d * Math.pow(base, p);
+          fracTerms.push(`${d}×${base}^(${p})`);
+        }
+        lines.push('');
+        lines.push(`2) Fractional Part (.${fracStr})_${base} → Decimal:`);
+        lines.push(`   ${fracTerms.join(' + ')} = ${Number(fracSum.toFixed(8))}`);
+      }
+
+      const sign = negative && (intSum + fracSum) !== 0 ? '-' : '';
+      lines.push('');
+      lines.push(`Final Decimal Value = ${sign}${Number((intSum + fracSum).toFixed(8))}`);
+      return lines.join('\n');
+    }
+
+    function buildDecimalToBinarySteps(intVal, fracVal, negative) {
+      const lines = [];
+      lines.push(`1) Integer Part (${intVal})₁₀ → Binary (Repeated Division by 2):`);
+      if (intVal === 0) {
+        lines.push(`   0 ÷ 2 = 0   Remainder: 0`);
+        lines.push(`   Integer Binary = 0`);
+      } else {
+        let n = intVal;
+        const remainders = [];
+        while (n > 0) {
+          const q = Math.floor(n / 2);
+          const r = n % 2;
+          lines.push(`   ${n.toString().padStart(6)} ÷ 2 = ${q.toString().padStart(6)}   Remainder: ${r}`);
+          remainders.push(r);
+          n = q;
+        }
+        lines.push(`   Read bottom-to-top → Integer Binary: ${remainders.reverse().join('')}`);
+      }
+
+      let fracBits = '';
+      if (fracVal > 0) {
+        lines.push('');
+        lines.push(`2) Fractional Part (0.${fracVal.toFixed(8).split('.')[1].replace(/0+$/, '')})₁₀ → Binary (Repeated Multiplication by 2):`);
+        let f = fracVal;
+        for (let i = 0; i < 8 && f > 1e-12; i++) {
+          const prod = f * 2;
+          const bit = Math.floor(prod + 1e-12);
+          lines.push(`   ${f.toFixed(6)} × 2 = ${prod.toFixed(6)}   Carry bit: ${bit}`);
+          fracBits += bit.toString();
+          f = prod - bit;
+        }
+        lines.push(`   Read top-to-bottom → Fractional Binary: .${fracBits}`);
+      }
+
+      const sign = negative && (intVal + fracVal) !== 0 ? '-' : '';
+      const fullBin = intVal.toString(2) + (fracBits ? '.' + fracBits : '');
+      lines.push('');
+      lines.push(`Final Binary Value = ${sign}${fullBin}`);
+      return lines.join('\n');
+    }
+
+    function convert() {
+      const base = parseInt(inputBaseEl.value, 10);
+      const raw  = inputValEl.value.trim();
+
+      if (!raw) {
+        errorBox.classList.add('hidden');
+        ['outBin', 'outOct', 'outDec', 'outHex', 'outGray', 'outBCD', 'outXS3'].forEach(id => {
+          document.getElementById(id).textContent = '—';
+        });
+        stepsHeading.textContent = 'Step-by-Step Conversion Working';
+        stepsBox.textContent = 'Enter a number above to view step-by-step integer and fractional working.';
+        return;
+      }
+
+      if (!validRegex[base].test(raw)) {
+        errorBox.textContent = `Invalid Base-${base} number. Please use only valid digits for Base ${base}.`;
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      errorBox.classList.add('hidden');
+
+      const { negative, intStr, fracStr, intVal, fracVal } = parseToDecimal(raw, base);
+      const binInt = intVal.toString(2);
+
+      document.getElementById('outBin').textContent  = formatInBase(intVal, fracVal, 2, negative);
+      document.getElementById('outOct').textContent  = formatInBase(intVal, fracVal, 8, negative);
+      document.getElementById('outDec').textContent  = formatInBase(intVal, fracVal, 10, negative);
+      document.getElementById('outHex').textContent  = formatInBase(intVal, fracVal, 16, negative);
+      document.getElementById('outGray').textContent = (negative ? '-' : '') + binaryToGray(binInt);
+      document.getElementById('outBCD').textContent  = (negative ? '-' : '') + decimalToBCD(intVal, 0);
+      document.getElementById('outXS3').textContent  = (negative ? '-' : '') + decimalToBCD(intVal, 3);
+
+      if (base === 10) {
+        stepsHeading.textContent = 'Step-by-Step Working (Decimal → Binary)';
+        stepsBox.textContent = buildDecimalToBinarySteps(intVal, fracVal, negative);
+      } else {
+        stepsHeading.textContent = `Step-by-Step Working (Base-${base} → Decimal)`;
+        stepsBox.textContent = buildPositionalSteps(intStr.toUpperCase(), fracStr.toUpperCase(), base, negative);
+      }
+    }
+
+    function copyText(id) {
+      const text = document.getElementById(id).textContent;
+      if (text && text !== '—') navigator.clipboard.writeText(text);
+    }
+
+    inputBaseEl.addEventListener('change', convert);
+    inputValEl.addEventListener('input', convert);
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      inputValEl.value = '';
+      convert();
+      inputValEl.focus();
+    });
+
+    convert();
+  </script>
+</body>
+</html>
