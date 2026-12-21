@@ -469,7 +469,163 @@
       convert();
       inputValEl.focus();
     });
+// --- Extension Tabs (1's/2's Complement & Arithmetic) ---
+    function switchExtTab(tab) {
+      const isComp = tab === 'comp';
+      document.getElementById('panelComp').classList.toggle('hidden', !isComp);
+      document.getElementById('panelArith').classList.toggle('hidden', isComp);
+      const compBtn = document.getElementById('tabCompBtn');
+      const arithBtn = document.getElementById('tabArithBtn');
+      compBtn.className = isComp
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      arithBtn.className = !isComp
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+    }
 
+    function invertBits(bin) {
+      return bin.split('').map(b => (b === '0' ? '1' : '0')).join('');
+    }
+
+    function addOne(bin) {
+      const bits = bin.length;
+      const val = (parseInt(bin, 2) + 1) & ((1 << bits) - 1);
+      return val.toString(2).padStart(bits, '0');
+    }
+
+    function updateComplement() {
+      const bits = parseInt(document.getElementById('compBits').value, 10);
+      const fmt  = document.getElementById('compFormat').value;
+      const raw  = document.getElementById('compInput').value.trim();
+      const err  = document.getElementById('compError');
+
+      if (!raw) {
+        err.classList.add('hidden');
+        ['outSM', 'out1s', 'out2s'].forEach(id => document.getElementById(id).textContent = '—');
+        document.getElementById('compSteps').textContent = 'Enter a value above.';
+        return;
+      }
+
+      const regex = fmt === '10' ? /^-?[0-9]+$/ : /^-?[01]+$/;
+      if (!regex.test(raw)) {
+        err.textContent = fmt === '10' ? 'Enter a valid integer decimal number.' : 'Enter a valid binary integer (0s and 1s only).';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const negative = raw.startsWith('-');
+      const mag = parseInt(negative ? raw.slice(1) : raw, fmt === '10' ? 10 : 2);
+      const maxPos = (1 << (bits - 1)) - 1;
+      const maxNeg = 1 << (bits - 1);
+
+      if ((!negative && mag > maxPos) || (negative && mag > maxNeg)) {
+        err.textContent = `Out of ${bits}-bit signed range (-${maxNeg} to +${maxPos}). Increase bit width.`;
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+
+      const magBin = mag.toString(2).padStart(bits, '0');
+      const sm = negative && mag > 0 ? '1' + mag.toString(2).padStart(bits - 1, '0') : magBin;
+      const ones = negative ? invertBits(magBin) : magBin;
+      const twos = negative ? addOne(ones) : magBin;
+
+      document.getElementById('outSM').textContent = (negative && mag === maxNeg) ? 'N/A' : sm;
+      document.getElementById('out1s').textContent = (negative && mag === maxNeg) ? 'N/A' : ones;
+      document.getElementById('out2s').textContent = twos;
+
+      const lines = [];
+      if (!negative) {
+        lines.push(`Positive number (+${mag}) in ${bits}-bit binary:`);
+        lines.push(`  Sign-Magnitude = 1's Comp = 2's Comp = ${magBin}`);
+      } else {
+        lines.push(`1) Magnitude (+${mag}) in ${bits}-bit binary: ${magBin}`);
+        lines.push(`2) Invert all bits (1's Complement):      ${ones}`);
+        lines.push(`3) Add 1 (2's Complement):                ${ones} + 1 = ${twos}`);
+      }
+      document.getElementById('compSteps').textContent = lines.join('\n');
+    }
+
+    function updateArithmetic() {
+      const bits   = parseInt(document.getElementById('arithBits').value, 10);
+      const aVal   = parseInt(document.getElementById('arithA').value, 10);
+      const bVal   = parseInt(document.getElementById('arithB').value, 10);
+      const op     = document.getElementById('arithOp').value;
+      const method = document.getElementById('arithMethod').value;
+      const err    = document.getElementById('arithError');
+
+      if (isNaN(aVal) || isNaN(bVal)) {
+        err.textContent = 'Please enter valid integers for A and B.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const mask = (1 << bits) - 1;
+      const aBin = (aVal & mask).toString(2).padStart(bits, '0');
+      const effB = op === 'sub' ? -bVal : bVal;
+      const bMag = Math.abs(bVal);
+
+      let bEncoded, encodeNote;
+      if (op === 'add' && bVal >= 0) {
+        bEncoded = (bVal & mask).toString(2).padStart(bits, '0');
+        encodeNote = `B (+${bVal}) in binary`;
+      } else if (method === '1s') {
+        const baseB = ((op === 'sub' ? bVal : bMag) & mask).toString(2).padStart(bits, '0');
+        bEncoded = (op === 'sub' && bVal < 0) ? ((-bVal) & mask).toString(2).padStart(bits, '0') : invertBits(baseB);
+        encodeNote = op === 'sub' ? `1's complement of B` : `1's complement of |B|`;
+      } else {
+        bEncoded = (effB & mask).toString(2).padStart(bits, '0');
+        encodeNote = op === 'sub' ? `2's complement of B (-B)` : `2's complement of B`;
+      }
+
+      err.classList.add('hidden');
+      const rawSum = parseInt(aBin, 2) + parseInt(bEncoded, 2);
+      const carryOut = (rawSum >> bits) & 1;
+      let finalBits = (rawSum & mask).toString(2).padStart(bits, '0');
+
+      const lines = [];
+      lines.push(`  A (${aVal >= 0 ? '+' + aVal : aVal})`.padEnd(28) + `:  ${aBin}`);
+      lines.push(`+ ${encodeNote}`.padEnd(28) + `:  ${bEncoded}`);
+      lines.push(`  ` + `-`.repeat(29 + bits));
+
+      let statusText = '';
+      if (method === '1s') {
+        if (carryOut === 1) {
+          lines.push(`  Raw Sum (carry = 1)`.padEnd(28) + `: ${carryOut} ${finalBits}`);
+          finalBits = addOne(finalBits);
+          lines.push(`  Add end-around carry (+1)`.padEnd(28) + `:  ${finalBits}`);
+          statusText = 'End-around carry added';
+        } else {
+          lines.push(`  Sum (carry = 0)`.padEnd(28) + `:  ${finalBits}`);
+          statusText = 'No end-around carry (negative in 1\'s comp)';
+        }
+      } else {
+        lines.push(`  Raw Sum (carry = ${carryOut})`.padEnd(28) + `: ${carryOut ? '1 ' : '  '}${finalBits}`);
+        statusText = carryOut ? 'End carry discarded' : 'No end carry';
+      }
+
+      const trueResult = aVal + effB;
+      const maxPos = (1 << (bits - 1)) - 1;
+      const minNeg = -(1 << (bits - 1));
+      const overflow = trueResult > maxPos || trueResult < minNeg;
+      statusText += overflow ? ' • OVERFLOW' : ' • No Overflow';
+
+      const signStr = trueResult >= 0 ? `+${trueResult}` : `${trueResult}`;
+      document.getElementById('arithBinRes').textContent = `${finalBits} (Decimal: ${signStr})`;
+      document.getElementById('arithStatus').textContent = statusText;
+      document.getElementById('arithSteps').textContent = lines.join('\n');
+    }
+
+    ['compBits', 'compFormat', 'compInput'].forEach(id =>
+      document.getElementById(id).addEventListener('input', updateComplement)
+    );
+    ['arithBits', 'arithA', 'arithB', 'arithOp', 'arithMethod'].forEach(id =>
+      document.getElementById(id).addEventListener('input', updateArithmetic)
+    );
+
+    updateComplement();
+    updateArithmetic();
     convert();
   </script>
 </body>
