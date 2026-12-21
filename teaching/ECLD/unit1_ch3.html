@@ -315,51 +315,85 @@
         <li><strong>LC-&pi; (Pi) Filter:</strong> Combines an input shunt capacitor (C<sub>1</sub>), series inductor (L), and output shunt capacitor (C<sub>2</sub>) in a &pi;-shaped network to achieve the lowest ripple factor for steady DC loads.</li>
       </ul>
 
-      <!-- Fig 1.9: Filter Circuits SVG -->
+      <!-- Fig 1.9: Overlapped Clipper/Filter Waveforms & Circuit with Zigzag RL -->
       <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-        <svg viewBox="0 0 760 175" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shunt capacitor filter smoothed waveform and LC-Pi filter topology">
-          <!-- Shunt C Filter & Smoothed Waveform -->
-          <rect x="18" y="16" width="350" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="193" y="38" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Shunt Capacitor Filter Output</text>
-          <!-- Dashed pulsating FWR -->
-          <line x1="45" y1="128" x2="340" y2="128" stroke="#94a3b8" stroke-width="1.2"/>
-          <path d="M 50 128 Q 85 52 120 128 Q 155 52 190 128 Q 225 52 260 128 Q 295 52 330 128" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <!-- Smoothed capacitor discharge curve -->
-          <path d="M 78 96 Q 82 72 88 68 L 135 84 Q 146 72 155 68 L 205 84 Q 216 72 225 68 L 275 84 Q 286 72 295 68 L 330 82" fill="none" stroke="#16a34a" stroke-width="2.6"/>
-          <text x="193" y="144" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#15803d" text-anchor="middle">Charges to Vm &bull; Discharges slowly via RL</text>
+        <svg viewBox="0 0 760 205" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overlapped input and output waveforms and circuit with zigzag load resistor RL">
 
-          <!-- LC-Pi Filter Topology -->
-          <rect x="392" y="16" width="350" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="567" y="38" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">LC-&pi; (Pi) Filter Topology</text>
-          <!-- Top rail -->
-          <line x1="420" y1="70" x2="518" y2="70" stroke="#0f172a" stroke-width="2"/>
-          <!-- Inductor L coils -->
-          <path d="M 518 70 Q 528 54 538 70 Q 548 54 558 70 Q 568 54 578 70 Q 588 54 598 70" fill="none" stroke="#0284c7" stroke-width="2.2"/>
-          <text x="558" y="54" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">L</text>
-          <line x1="598" y1="70" x2="710" y2="70" stroke="#0f172a" stroke-width="2"/>
-          <!-- Bottom rail -->
-          <line x1="420" y1="125" x2="710" y2="125" stroke="#0f172a" stroke-width="2"/>
-          <!-- C1 -->
-          <line x1="472" y1="70" x2="472" y2="92" stroke="#0f172a" stroke-width="1.8"/>
-          <line x1="460" y1="92" x2="484" y2="92" stroke="#16a34a" stroke-width="2.4"/>
-          <line x1="460" y1="100" x2="484" y2="100" stroke="#16a34a" stroke-width="2.4"/>
-          <line x1="472" y1="100" x2="472" y2="125" stroke="#0f172a" stroke-width="1.8"/>
-          <text x="450" y="100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#15803d" text-anchor="end">C1</text>
-          <!-- C2 -->
-          <line x1="636" y1="70" x2="636" y2="92" stroke="#0f172a" stroke-width="1.8"/>
-          <line x1="624" y1="92" x2="648" y2="92" stroke="#16a34a" stroke-width="2.4"/>
-          <line x1="624" y1="100" x2="648" y2="100" stroke="#16a34a" stroke-width="2.4"/>
-          <line x1="636" y1="100" x2="636" y2="125" stroke="#0f172a" stroke-width="1.8"/>
-          <text x="616" y="100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#15803d" text-anchor="end">C2</text>
-          <!-- RL -->
-          <line x1="692" y1="70" x2="692" y2="82" stroke="#0f172a" stroke-width="1.8"/>
-          <rect x="684" y="82" width="16" height="31" rx="2" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.8"/>
-          <line x1="692" y1="113" x2="692" y2="125" stroke="#0f172a" stroke-width="1.8"/>
-          <text x="716" y="101" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#6d28d9">RL</text>
-          <text x="567" y="144" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569" text-anchor="middle">Rectifier In &rarr; C1 &ndash; L &ndash; C2 &rarr; Low-Ripple DC</text>
+          <!-- ==================== 1. OVERLAPPED WAVEFORMS ==================== -->
+          <rect x="14" y="14" width="360" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="194" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">1. Overlapped Input &amp; Output Waveforms</text>
+
+          <!-- Axes -->
+          <line x1="48" y1="108" x2="348" y2="108" stroke="#64748b" stroke-width="1.4"/>
+          <line x1="48" y1="54" x2="48" y2="156" stroke="#64748b" stroke-width="1.4"/>
+          <text x="355" y="111" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">t</text>
+          <text x="36" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">V</text>
+
+          <!-- Input Waveform Vi (Dotted / Dashed Slate) -->
+          <path d="M48,108 Q83,46 118,108 T188,108 T258,108 T328,108"
+                fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <!-- Output Waveform Vo (Solid Emerald, clipped at +Vref) -->
+          <!-- +ve half clipped at y=84; -ve half follows Vi -->
+          <path d="M48,108 L63,84 L103,84 L118,108 Q153,170 188,108 L203,84 L243,84 L258,108 Q293,170 328,108"
+                fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Clipping level reference line -->
+          <line x1="48" y1="84" x2="338" y2="84" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="38" y="87" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#dc2626" text-anchor="end">V<tspan dy="2" font-size="6">r</tspan></text>
+
+          <!-- Legend -->
+          <line x1="68" y1="172" x2="96" y2="172" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="102" y="175" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#475569">Input V<tspan dy="2" font-size="7">i</tspan><tspan dy="-2" font-size="9.5"> (dotted)</tspan></text>
+
+          <line x1="208" y1="172" x2="236" y2="172" stroke="#059669" stroke-width="2.6"/>
+          <text x="242" y="175" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#059669">Output V<tspan dy="2" font-size="7">o</tspan><tspan dy="-2" font-size="9.5"> (solid)</tspan></text>
+
+
+          <!-- ==================== 2. CIRCUIT WITH ZIGZAG RL ==================== -->
+          <rect x="390" y="14" width="356" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="568" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">2. Circuit with Load Resistor R<tspan dy="2.5" font-size="8.5">L</tspan></text>
+
+          <!-- Input Terminals -->
+          <circle cx="430" cy="76" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="430" cy="148" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="415" y="80" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">V<tspan dy="2.5" font-size="7">i</tspan></text>
+
+          <!-- Top Rail with Series Resistor R -->
+          <line x1="433.5" y1="76" x2="482" y2="76" stroke="#0f172a" stroke-width="1.8"/>
+          <polyline points="482,76 487,68 495,84 503,68 511,84 519,68 524,76" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="503" y="62" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0284c7" text-anchor="middle">R</text>
+          <line x1="524" y1="76" x2="652" y2="76" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- Bottom Return Rail -->
+          <line x1="433.5" y1="148" x2="652" y2="148" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- Diode Branch -->
+          <circle cx="576" cy="76" r="2.8" fill="#0f172a"/>
+          <line x1="576" y1="76" x2="576" y2="100" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="566,100 586,100 576,118" fill="#dbeafe" stroke="#0284c7" stroke-width="1.8"/>
+          <line x1="566" y1="118" x2="586" y2="118" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="556" y="114" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0284c7" text-anchor="end">D</text>
+          <line x1="576" y1="118" x2="576" y2="148" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="576" cy="148" r="2.8" fill="#0f172a"/>
+
+          <!-- Zigzag Load Resistor RL -->
+          <circle cx="652" cy="76" r="2.8" fill="#0f172a"/>
+          <line x1="652" y1="76" x2="652" y2="90" stroke="#0f172a" stroke-width="1.8"/>
+          <polyline points="652,90 645,95 659,102 645,109 659,116 645,123 659,130 652,135" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+          <line x1="652" y1="135" x2="652" y2="148" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="652" cy="148" r="2.8" fill="#0f172a"/>
+          <text x="672" y="116" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="start">R<tspan dy="2.5" font-size="7">L</tspan></text>
+
+          <!-- Output Voltage Vo Indicator -->
+          <line x1="652" y1="76" x2="706" y2="76" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="652" y1="148" x2="706" y2="148" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="706" cy="76" r="3.5" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+          <circle cx="706" cy="148" r="3.5" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+          <text x="720" y="116" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#059669" text-anchor="middle">V<tspan dy="2.5" font-size="7.5">o</tspan></text>
         </svg>
         <p class="text-center text-xs font-medium text-slate-600 mt-2">
-          <strong>Fig 1.9:</strong> Smoothed output waveform of a shunt capacitor filter and circuit topology of an LC-&pi; filter.
+          <strong>Fig 1.9:</strong> Overlapped input (dotted) vs. output (solid) waveforms and equivalent circuit with standard zigzag load resistor R<sub>L</sub>.
         </p>
       </div>
     </section>
